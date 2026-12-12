@@ -25,7 +25,7 @@ const colors = {
   cyan: "\u001b[36m",
   green: "\u001b[32m",
   white: "\u001b[37m",
-  gray: "\u001b[90m",
+  gray: "\u001b[37m",
   yellow: "\u001b[33m",
   reset: "\u001b[0m",
 };

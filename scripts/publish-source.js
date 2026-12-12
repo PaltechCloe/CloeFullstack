@@ -10,7 +10,7 @@ const useHostGit = existsSync("/run/host") && existsSync("/usr/bin/flatpak-spawn
 const useColors = process.env.NO_COLOR === undefined;
 const colors = {
   green: "\u001b[32m",
-  gray: "\u001b[90m",
+  gray: "\u001b[37m",
   yellow: "\u001b[33m",
   reset: "\u001b[0m",
 };
