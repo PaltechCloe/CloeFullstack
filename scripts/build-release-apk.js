@@ -177,8 +177,11 @@ try {
   console.log();
   const deviceId = await run(adb, ["get-serialno"], { quiet: true });
   print(`Installing release APK on Android device ${deviceId} using ADB streaming...`, "white");
-  await run(adb, ["install", "--streaming", "-r", apkPath]);
-  print("Release APK installed successfully.", "green");
+  const installOutput = await run(adb, ["install", "--streaming", "-r", apkPath], { quiet: true });
+  for (const line of installOutput.split(/\r?\n/).filter(Boolean)) {
+    print(line, line === "Success" ? "cyan" : "gray");
+  }
+  print("Release APK installed successfully.", "cyan");
 
   console.log();
   print("Updating the existing GitHub Cloe release APK...", "green");
