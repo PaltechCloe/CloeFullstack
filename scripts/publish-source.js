@@ -53,6 +53,7 @@ try {
     throw new Error("The Cloe workspace is not the Git repository root.");
   }
 
+  print("Connecting to GitHub...", "gray");
   let remoteUrlFromGit;
   try {
     remoteUrlFromGit = git(["remote", "get-url", "origin"]);
@@ -64,19 +65,24 @@ try {
     throw new Error(`Git origin is ${remoteUrlFromGit}, expected ${remoteUrl}.`);
   }
 
-  print(`Connected to ${repository} (main).`, "green");
+  git(["ls-remote", "origin", "refs/heads/main"]);
+  print(`✅ Connected to ${repository} (main).`, "green");
   git(["add", "-A"]);
   const stagedPaths = git(["diff", "--cached", "--name-only"]);
+  if (!stagedPaths) {
+    print("↪️ No file changes found.");
+  } else {
+    print("Source file changes found.");
+  }
   verifySafePaths(stagedPaths);
-  print("Sensitive-file check passed.", "green");
+  print("✅ Sensitive-file check passed.", "green");
 
   if (!stagedPaths) {
-    print("No file changes found.");
-    print("Nothing to commit or push.", "green");
+    print("✅ Nothing to commit or push.", "green");
   } else {
     git(["commit", "-m", "Publish Cloe source changes"]);
     git(["push", "--set-upstream", "origin", "main"]);
-    print("Source changes committed and pushed.", "green");
+    print("✅ Source changes committed and pushed.", "green");
   }
 } catch (error) {
   console.error(error.message);
