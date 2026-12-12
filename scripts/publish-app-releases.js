@@ -10,6 +10,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const home = homedir();
 const configuration = { ...loadEnv("production", root, ""), ...process.env };
 const repository = configuration.CLOE_RELEASE_REPOSITORY || "";
+const githubUser = configuration.CLOE_RELEASE_GITHUB_USER || repository.split("/")[0];
 const cloeApk = process.argv[2]
   ? path.resolve(process.argv[2])
   : path.join(root, "android/app/build/outputs/apk/release/app-release.apk");
@@ -71,7 +72,7 @@ function ensureGithubRelease(tag, title) {
 }
 
 function getGithubToken() {
-  return executeHost("gh", ["auth", "token"]);
+  return executeHost("gh", ["auth", "token", "--hostname", "github.com", "--user", githubUser]);
 }
 
 function githubJson(token, method, requestPath, body) {
@@ -207,13 +208,11 @@ async function main() {
   if (!/^[^/\s]+\/[^/\s]+$/.test(repository)) {
     throw new Error("Set CLOE_RELEASE_REPOSITORY to the GitHub owner/repository for Cloe releases.");
   }
-  executeHost("gh", ["auth", "status", "--hostname", "github.com"]);
+  const token = getGithubToken();
 
   if (!existsSync(cloeApk) || statSync(cloeApk).size === 0) {
     throw new Error(`Cloe release APK was not found: ${cloeApk}`);
   }
-
-  const token = getGithubToken();
 
   console.log(useColors
     ? `\n${terminalColors.yellow}Publishing Cloe/Cloe.apk...${terminalColors.reset}`
