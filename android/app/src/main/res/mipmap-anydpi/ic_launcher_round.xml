@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/cloe_icon_background" />
+    <item android:drawable="@drawable/cloe_launcher_foreground_scaled" />
+</layer-list>

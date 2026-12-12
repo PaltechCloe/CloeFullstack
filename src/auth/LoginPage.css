@@ -1,0 +1,77 @@
+.cloe-login-page {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: flex;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px 24px;
+  overflow: hidden;
+  background: #111820;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.cloe-login-logo {
+  position: absolute;
+  top: calc(128px + env(safe-area-inset-top));
+  left: 50%;
+  width: min(240px, calc(100vw - 48px));
+  height: 120px;
+  flex: 0 0 120px;
+  margin: 0;
+  object-fit: contain;
+  transform: translateX(-50%);
+}
+
+.cloe-login-google-button {
+  position: absolute;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  align-self: auto;
+  display: flex;
+  box-sizing: border-box;
+  width: min(390px, calc(100% - 32px));
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: translateX(-50%);
+  font-size: 14px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  margin: 0;
+}
+
+.cloe-login-google-button:hover,
+.cloe-login-google-button:active,
+.cloe-login-google-button:focus,
+.cloe-login-google-button:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  outline: none;
+}
+
+.cloe-login-google-button svg {
+  width: 34px;
+  height: 34px;
+}

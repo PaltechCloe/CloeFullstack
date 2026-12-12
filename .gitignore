@@ -1,0 +1,14 @@
+android/.gradle/
+android/.gradle/
+android/local.properties
+android/release-signing.properties
+android/release-key.jks
+android/cloe-release-signing.properties
+android/cloe-release-key.jks
+android/ota-signing-private.pem
+android/app/build/
+node_modules/
+dist/
+release-assets/
+.env*
+!.env.example

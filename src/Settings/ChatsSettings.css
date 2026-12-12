@@ -1,0 +1,153 @@
+/* ChatsSettings.css - Optimized Fixed Version with Updated Color Scheme */
+
+/* Base Container */
+.chats-settings-container {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    max-height: 100%;
+    overflow: hidden;
+    margin: 0 auto;
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    color: #e9edef;
+    background-color: #111820;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+/* Wallpaper Modal - Fixed Position */
+.wallpaper-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: #0b1216;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: slideUp 0.3s ease;
+    border: 1px solid #2a3942;
+}
+
+/* Settings Section - Compact Layout */
+.chats-settings-container .settings-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+}
+
+.chats-settings-container .settings-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #0b1216;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    min-height: 60px;
+    border-bottom: 1px solid #2a3942;
+}
+
+.chats-settings-container .settings-item.clickable {
+    cursor: pointer;
+}
+
+.chats-settings-container .settings-item.clickable:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.chats-settings-container .settings-icon {
+    margin-right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #8696a0;
+}
+
+.chats-settings-container .settings-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.chats-settings-container .settings-content h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #e9edef;
+}
+
+.chats-settings-container .settings-content p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: #8696a0;
+}
+
+.chats-settings-container .settings-arrow {
+    margin-left: 0.5rem;
+    color: #8696a0;
+    flex-shrink: 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); }
+    to { transform: translateY(0); }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .chats-settings-container {
+        padding: 0.75rem;
+    }
+    
+    .chats-settings-container .settings-item {
+        padding: 0.6rem 0.8rem;
+        min-height: 56px;
+    }
+    
+    .chats-settings-container .settings-content h3 {
+        font-size: 0.9rem;
+    }
+    
+    .chats-settings-container .settings-content p {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .chats-settings-container {
+        padding: 0.5rem;
+    }
+    
+    .chats-settings-container .settings-item {
+        padding: 0.5rem 0.75rem;
+        min-height: 52px;
+    }
+    
+    .chats-settings-container .settings-icon {
+        margin-right: 0.75rem;
+        width: 20px;
+        height: 20px;
+    }
+}

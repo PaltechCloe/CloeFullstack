@@ -1,0 +1,356 @@
+/* * ------------------------------------------------------------------
+ * ENHANCED NOTIFICATION MODAL STYLES
+ * ------------------------------------------------------------------
+ */
+
+/* Notification Modal Styles - Enhanced */
+.chatme-modal-overlay {
+  position: fixed;
+  top: 8%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* Slightly darker overlay for focus */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  backdrop-filter: blur(8px);
+  /* Increased blur for a premium feel */
+}
+
+.chatme-modal {
+  background: #1e252d;
+  /* Slightly lighter dark background for better contrast with the overlay */
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: hidden;
+  /* Hide main modal scrollbar, content handles its own */
+  border: 1px solid #3d4a54;
+  /* Subtler border */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  /* Enhanced box shadow */
+  animation: chatme-modalSlideIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Smoother animation */
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes chatme-modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chatme-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid #3d4a54;
+  /* Matches new border color */
+  flex-shrink: 0;
+  /* Prevents header from shrinking */
+}
+
+.chatme-modal-header h3 {
+  margin: 0;
+  color: #e9edef;
+  font-size: 19px;
+  /* Slightly larger title */
+  font-weight: 700;
+  /* Bolder title */
+}
+
+.chatme-modal-close {
+  background: none;
+  border: none;
+  color: #8696a0;
+  cursor: pointer;
+  font-size: 22px;
+  /* Slightly larger icon */
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chatme-modal-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #e9edef;
+  /* Highlight color on hover */
+}
+
+.chatme-modal-content {
+  padding: 0;
+  /* Remove padding here, move to directive and list */
+  overflow-y: auto;
+  /* Scrollable content area */
+  flex-grow: 1;
+}
+
+/* Scrollbar for modal content */
+.chatme-modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chatme-modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatme-modal-content::-webkit-scrollbar-thumb {
+  background: #555555;
+  border-radius: 4px;
+}
+
+.directive-text {
+  color: #aebac1;
+  /* Lighter grey for readability */
+  font-size: 13px;
+  text-align: left;
+  /* Aligned left, padding handles spacing */
+  margin: 0;
+  padding: 15px 20px 20px 20px;
+  /* Top padding for separation */
+  line-height: 1.5;
+  border-bottom: 1px solid #3d4a54;
+  /* Separate directive from list */
+}
+
+.notification-user-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  /* Generous padding */
+  border-radius: 0;
+  /* Keep it list-like */
+  transition: background-color 0.2s ease;
+  gap: 12px;
+}
+
+.notification-user-item:not(:last-child) {
+  border-bottom: 1px solid #2a3942;
+  /* Separator for list items */
+}
+
+.notification-user-item:hover {
+  background-color: rgba(0, 168, 132, 0.05);
+  /* Subtle hover effect with primary color */
+}
+
+.notification-avatar {
+  width: 50px;
+  /* Slightly larger avatar */
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00a884;
+  /* Small border to make it pop */
+  flex-shrink: 0;
+  margin-right: 0;
+  /* Use gap for spacing */
+}
+
+.notification-info {
+  flex-grow: 1;
+  min-width: 0;
+  /* Allows content to shrink */
+}
+
+.notification-info h4 {
+  margin: 0 0 2px 0;
+  color: #e9edef;
+  font-size: 17px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notification-info p {
+  margin: 0 0 4px 0;
+  color: #aebac1;
+  /* Lighter grey */
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unread-count {
+  color: #00a884;
+  font-size: 12px;
+  font-weight: 600;
+  /* Bolder count */
+  background-color: rgba(0, 168, 132, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.notification-actions {
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  /* Stack buttons vertically for better clickability */
+  gap: 6px;
+  /* Reduced gap for stacked buttons */
+  flex-shrink: 0;
+}
+
+.add-btn,
+.seen-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  /* Slightly more rounded buttons */
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  min-width: 80px;
+  /* Ensure buttons have a minimum width */
+  text-align: center;
+  touch-action: manipulation;
+  /* Added for mobile responsiveness */
+}
+
+.add-btn {
+  background: #00a884;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 168, 132, 0.3);
+}
+
+.add-btn:hover {
+  background: #008c6d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 168, 132, 0.4);
+}
+
+.seen-btn {
+  background: #3d4a54;
+  /* Darker background for secondary action */
+  color: #e9edef;
+  border: none;
+}
+
+.seen-btn:hover {
+  background: #4a5964;
+  transform: translateY(-1px);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  /* More vertical padding */
+  color: #8696a0;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* Archived toggle is now handled by header buttons, keeping this for backwards compatibility */
+.chatme-archived-toggle {
+  display: none;
+}
+
+/* Offline Banner */
+.chatme-offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 24px;
+  background-color: rgba(255, 68, 68, 0.1);
+  color: #ff4444;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 68, 68, 0.2);
+}
+
+/* Notification Banner - Legacy, now using button in header */
+.chatme-notification-banner {
+  display: none;
+}
+
+/* Confirmation Modal */
+.confirm-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.confirm-modal {
+  background-color: #0b1216;
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  color: #e9edef;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid #2a3942;
+}
+
+.confirm-modal p {
+  margin: 0 0 20px 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.confirm-buttons button {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  max-width: 120px;
+}
+
+.confirm-buttons button:first-child {
+  background-color: #2a3942;
+  color: #e9edef;
+}
+
+.confirm-buttons button:first-child:hover {
+  background-color: #3a4b56;
+}
+
+.delete-btn {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #ff5252;
+}
+

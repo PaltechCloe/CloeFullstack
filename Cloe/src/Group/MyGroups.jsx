@@ -1,0 +1,4 @@
+  onDelete,
+  onAddToFolders,
+  selected = false,
+}) => {

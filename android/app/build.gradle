@@ -1,0 +1,130 @@
+import java.util.Properties
+
+plugins {
+    id 'com.android.application'
+}
+
+def signingProperties = new Properties()
+def signingPropertiesFile = rootProject.file('release-signing.properties')
+if (signingPropertiesFile.exists()) {
+    signingPropertiesFile.withInputStream { signingProperties.load(it) }
+}
+def googleWebClientId = providers.gradleProperty('GOOGLE_WEB_CLIENT_ID')
+        .orElse(providers.environmentVariable('GOOGLE_WEB_CLIENT_ID'))
+        .getOrElse('')
+def escapedGoogleWebClientId = googleWebClientId.replace('\\', '\\\\').replace('"', '\\"')
+def otaSupabaseUrl = providers.gradleProperty('OTA_SUPABASE_URL')
+    .orElse(providers.environmentVariable('VITE_SUPABASE_URL'))
+    .getOrElse('')
+def escapedOtaSupabaseUrl = otaSupabaseUrl.replace('\\', '\\\\').replace('"', '\\"')
+def otaPublicKeyFile = rootProject.file('ota-signing-public.pem')
+def otaPublicKey = otaPublicKeyFile.exists()
+    ? otaPublicKeyFile.readLines().findAll { !it.startsWith('-----') }.join('')
+    : ''
+def escapedOtaPublicKey = otaPublicKey.replace('\\', '\\\\').replace('"', '\\"')
+
+android {
+    namespace 'com.cloe.contacts'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.paltech.cloe'
+        minSdk 23
+        targetSdk 34
+        versionCode 7
+        versionName '1.2'
+        manifestPlaceholders = [allowCleartextTraffic: 'false']
+        buildConfigField 'String', 'GOOGLE_WEB_CLIENT_ID', '"' + escapedGoogleWebClientId + '"'
+        buildConfigField 'String', 'OTA_SUPABASE_URL', '"' + escapedOtaSupabaseUrl + '"'
+        buildConfigField 'String', 'OTA_SIGNING_PUBLIC_KEY', '"' + escapedOtaPublicKey + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (!signingProperties.isEmpty()) {
+            release {
+                storeFile rootProject.file(signingProperties['storeFile'])
+                storePassword signingProperties['storePassword']
+                keyAlias signingProperties['keyAlias']
+                keyPassword signingProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            buildConfigField 'String', 'WEB_APP_URL', '"http://127.0.0.1:5173/"'
+            manifestPlaceholders = [allowCleartextTraffic: 'true']
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        release {
+            buildConfigField 'String', 'WEB_APP_URL', '""'
+            manifestPlaceholders = [allowCleartextTraffic: 'false']
+            if (!signingProperties.isEmpty()) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+}
+
+def webAppDir = rootProject.projectDir.parentFile
+
+tasks.register('bundleWebApp', Exec) {
+    workingDir webAppDir
+    commandLine 'npm', 'run', 'build'
+    onlyIf { !project.hasProperty('webAssetsPrebuilt') }
+}
+
+tasks.register('syncWebAssets', Sync) {
+    dependsOn tasks.named('bundleWebApp')
+    from(new File(webAppDir, 'dist'))
+    from(webAppDir) {
+        include 'fonts/**', 'Logo/**'
+    }
+    into layout.projectDirectory.dir('src/main/assets/www')
+}
+
+tasks.named('preBuild').configure {
+    dependsOn tasks.named('syncWebAssets')
+}
+
+tasks.register('verifyCloeReleaseSigning') {
+    doLast {
+        if (!signingPropertiesFile.exists()) {
+            throw new GradleException('Create android/release-signing.properties from the example before building a Cloe release APK.')
+        }
+        ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].each { propertyName ->
+            if (!signingProperties.getProperty(propertyName)?.trim()) {
+                throw new GradleException("Missing ${propertyName} in android/release-signing.properties.")
+            }
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name == 'preReleaseBuild') {
+        dependsOn tasks.named('verifyCloeReleaseSigning')
+    }
+}

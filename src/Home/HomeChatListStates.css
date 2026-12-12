@@ -1,0 +1,218 @@
+/* Skeleton Loading - Exact Chat List Item Dimensions */
+.chatme-chat-item.skeleton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin: 0;  /* Remove margin to match real chat items */
+  border: none;
+  border-bottom: 1px solid rgba(42, 57, 66, 0.2);
+  background-color: transparent;
+  height: 72px; /* Exact height of chat items */
+}
+
+.chatme-chat-item.skeleton .skeleton-avatar {
+  width: 45px;  /* Match chat avatar size */
+  height: 45px;
+  border-radius: 50%;  /* Circle like real avatars */
+  flex-shrink: 0;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Name and timestamp skeleton */
+.chatme-chat-item.skeleton .skeleton-text.name {
+  height: 16px;
+  width: 130px;  /* Common name width */
+  border-radius: 4px;
+}
+
+.chatme-chat-item.skeleton .skeleton-text.time {
+  height: 12px;
+  width: 45px;  /* Time width */
+  border-radius: 4px;
+}
+
+/* Message preview skeleton */
+.chatme-chat-item.skeleton .skeleton-text.preview {
+  height: 14px;
+  width: 85%;  /* Message preview width */
+  margin-top: 2px;
+  border-radius: 4px;
+}
+
+/* Skeleton pulse animation */
+.chatme-chat-item.skeleton .skeleton-text,
+.chatme-chat-item.skeleton .skeleton-avatar {
+  background: linear-gradient(90deg, 
+    rgba(42, 57, 66, 0.2) 25%,
+    rgba(42, 57, 66, 0.3) 37%,
+    rgba(42, 57, 66, 0.2) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Light mode skeleton adjustments */
+@media (prefers-color-scheme: light) {
+  .chatme-chat-item.skeleton .skeleton-text,
+  .chatme-chat-item.skeleton .skeleton-avatar {
+    background: linear-gradient(90deg, 
+      rgba(0, 0, 0, 0.06) 25%,
+      rgba(0, 0, 0, 0.08) 37%,
+      rgba(0, 0, 0, 0.06) 63%
+    );
+  }
+  
+  .chatme-chat-item.skeleton {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+}
+
+.chatme-chat-item.skeleton + .chatme-chat-item.skeleton {
+  margin-top: 6px;
+}
+
+.chatme-chat-item.skeleton .chatme-avatar-container {
+  flex-shrink: 0;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-name {
+  flex: 1;
+}
+
+.chatme-chat-item.skeleton .chatme-timestamp {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-preview {
+  display: flex;
+  align-items: center;
+}
+
+.chatme-chat-item.skeleton .chatme-message-preview {
+  flex: 1;
+}
+
+.chatme-chat-item.skeleton .chatme-menu-btn {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  flex-shrink: 0;
+}
+
+/* Light Mode Skeleton Adjustments */
+@media (prefers-color-scheme: light) {
+
+  .chatme-chat-item.skeleton .skeleton-text,
+  .chatme-chat-item.skeleton .skeleton-avatar {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  }
+
+  .chatme-chat-item.skeleton {
+    background-color: rgba(0,0,0,0.02);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+}
+
+.offline-indicator {
+  display: flex;
+  align-items: center;
+  color: #ff4d4f; /* Red color for visibility */
+  margin-left: 10px;
+}
+
+.offline-icon {
+  font-size: 20px;
+}
+
+/* Online/Offline Dots for ChatItem Avatar (add to ChatItem CSS or inline) */
+.chatme-avatar-container {
+  position: relative;
+}
+
+.online-dot,
+.offline-dot {
+  /* position: absolute; */
+  bottom: -2px;
+  right: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #0b1216; /* Match background */
+  transition: background-color 0.3s ease;
+}
+
+.online-dot {
+  background-color: #00a884; /* Green for online */
+}
+
+.offline-dot {
+  background-color: #ff4444; /* Red for offline */
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+  .online-dot,
+  .offline-dot {
+    border-color: #ffffff;
+  }
+}
+
+/* Selected Chat Item Highlight */
+.chatme-chat-item.selected {
+  background-color: rgba(0, 168, 132, 0.1);
+  border-radius: 0;
+}
+
+.chatme-chat-item.selected:hover {
+  background-color: rgba(0, 168, 132, 0.15);
+}
+
+/* Light Mode Selected Highlight */
+@media (prefers-color-scheme: light) {
+  .chatme-chat-item.selected {
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .chatme-chat-item.selected:hover {
+    background-color: rgba(37, 211, 102, 0.15);
+  }
+}

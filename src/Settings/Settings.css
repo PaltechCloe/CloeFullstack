@@ -1,0 +1,160 @@
+.settings-page {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: #e9edef;
+  background: #111820;
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.settings-page-sidebar {
+  display: flex;
+  flex: 0 0 300px;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid rgba(134, 150, 160, 0.16);
+}
+
+.settings-page-header,
+.settings-page-mobile-header {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+}
+
+.settings-page-header h1,
+.settings-page-mobile-header h2 {
+  margin: 0;
+  color: #e9edef;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.settings-page-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  overflow: hidden;
+}
+
+.settings-page-tab {
+  display: flex;
+  min-height: 62px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #e9edef;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-page-tab:hover,
+.settings-page-tab.active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.settings-page-tab.active .settings-page-tab-label {
+  color: #35c99a;
+}
+
+.settings-page-tab-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settings-page-tab-description {
+  color: #8696a0;
+  font-size: 12px;
+}
+
+.settings-page-panel {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.settings-page-panel-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  overflow-y: hidden;
+}
+
+.settings-page-panel-content:has(.app-lock-settings-content) {
+  overflow: hidden;
+  overflow-y: hidden;
+}
+
+.app-lock-settings-content {
+  height: auto;
+  max-height: 100%;
+  overflow: hidden;
+  overflow-y: hidden;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: auto;
+}
+
+.settings-page-panel-content:has(.apps-settings-content) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.settings-page-panel-content:has(.apps-settings-content)::-webkit-scrollbar,
+.apps-settings-content::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.settings-page-back {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #35c99a;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.settings-page-back:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 768px) {
+  .settings-page-mobile {
+    display: block;
+  }
+
+  .settings-page-mobile .settings-page-sidebar,
+  .settings-page-mobile .settings-page-panel {
+    width: 100%;
+    height: 100%;
+    border-right: 0;
+  }
+
+  .settings-page-mobile .settings-page-tabs {
+    padding: 8px 16px;
+  }
+}

@@ -1,0 +1,61 @@
+.app-lock-page {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--canvas);
+}
+
+.app-lock-page[hidden] {
+  display: none;
+}
+
+.app-lock-content {
+  display: flex;
+  width: min(280px, calc(100vw - 48px));
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.app-lock-content h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 20px/1.2 "Manrope", "DM Sans", sans-serif;
+}
+
+.app-lock-content button {
+  min-height: 48px;
+  margin-top: 32px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #e8f2fd;
+  color: #1d67ae;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app-lock-content button:hover {
+  background: #dcecff;
+}
+
+.app-lock-content button:active {
+  background: #d0e3fa;
+}
+
+.app-lock-content button:focus-visible {
+  outline: 3px solid #78b7f4;
+  outline-offset: 3px;
+}
+
+:root[data-theme="dark"] .app-lock-content button {
+  background: #243648;
+  color: #a6d0f7;
+}
+
+:root[data-theme="dark"] .app-lock-content button:hover,
+:root[data-theme="dark"] .app-lock-content button:active {
+  background: #2b4257;
+}

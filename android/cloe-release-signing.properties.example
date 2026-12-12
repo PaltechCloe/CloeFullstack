@@ -1,0 +1,4 @@
+storeFile=cloe-release-key.jks
+storePassword=
+keyAlias=cloe
+keyPassword=

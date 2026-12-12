@@ -1,0 +1,2414 @@
+/* src/KissMe/App.css - Integrated ConnectMe + ChatList */
+
+@font-face {
+  font-family: "Dancing Script";
+  src: url("/fonts/DancingScript.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.cloe-brand-name {
+  font-family: "Dancing Script", cursive;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chatme-header .cloe-brand-name {
+  font-size: 34px;
+}
+
+/* ===== ROOT CONTAINER ===== */
+.connect-me-containerConnect {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  background-color: #111820;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== DESKTOP SIDEBAR ===== */
+.desktop-sidebarConnect {
+  background-color: #111820;
+  box-shadow: 1px 0 1px 1px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-top: 120px;
+  box-sizing: border-box;
+}
+
+.desktop-sidebarConnect.fullheight {
+  top: 0;
+  padding-top: 120px;
+}
+
+.desktop-sidebarConnect.collapsed {
+  width: 80px;
+}
+
+.desktop-sidebarConnect.expanded {
+  width: 250px;
+}
+
+.sidebar-toggleConnect {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 70px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #8696a0;
+  cursor: pointer;
+  border-radius: 10px;
+  z-index: 1001;
+}
+
+.sidebar-tabsConnect {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0 1px;
+}
+
+.sidebar-bottomConnect {
+  margin-top: auto;
+  width: 100%;
+}
+
+.sidebar-spacerConnect {
+  flex: 1 1 auto;
+}
+
+.sidebar-tabConnect {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 15px;
+  cursor: pointer;
+  color: #8696a0;
+  transition: color 0.2s ease;
+  position: relative;
+  border: none;
+  background: transparent;
+}
+
+.desktop-sidebarConnect.collapsed .sidebar-tabConnect {
+  justify-content: center;
+}
+
+.desktop-sidebarConnect.collapsed .sidebar-tab-labelConnect {
+  display: none;
+}
+
+.desktop-sidebarConnect.expanded .sidebar-tab-labelConnect {
+  display: inline;
+  max-width: fit-content;
+}
+
+.sidebar-tabConnect:hover {
+  color: #e9edef;
+}
+
+.sidebar-tabConnect.active {
+  color: #00a884;
+}
+
+.sidebar-tabConnect.active svg,
+.sidebar-tabConnect.active img,
+.sidebar-tabConnect.active .default-profile-tab-avatarConnect,
+.sidebar-tabConnect.active .sidebar-tab-labelConnect {
+  color: #00a884;
+}
+
+.sidebar-tabConnect img,
+.sidebar-tabConnect .default-profile-tab-avatarConnect {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.default-profile-tab-avatarConnect {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #4285F4;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.sidebar-tab-labelConnect {
+  margin-left: 15px;
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* ===== APP HEADER (Sticky) ===== */
+.app-headerConnect {
+  height: 60px;
+  background-color: #111820;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  z-index: 900;
+  transition: left 0.3s ease, width 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.desktop-sidebarConnect.collapsed ~ .app-headerConnect {
+  left: 80px;
+  width: calc(100% - 80px);
+}
+
+.desktop-sidebarConnect.expanded ~ .app-headerConnect {
+  left: 250px;
+  width: calc(100% - 250px);
+}
+
+.header-contentConnect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.search-barConnect {
+  flex: 1;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  background-color: #2a3942;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.search-barConnect input {
+  background: transparent;
+  border: none;
+  color: #e9edef;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+}
+
+.search-iconConnect {
+  color: #8696a0;
+  margin-right: 10px;
+}
+
+.header-profileConnect {
+  display: flex;
+  align-items: center;
+}
+
+/* ===== MAIN CONTENT → CHAT LIST ===== */
+.main-contentConnect {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #111820;
+  position: relative;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  box-sizing: border-box;
+}
+
+.connect-me-containerConnect:has(.desktop-sidebarConnect.collapsed) .main-contentConnect,
+.desktop-sidebarConnect.collapsed ~ .main-contentConnect {
+  margin-left: 80px;
+  width: calc(100% - 80px);
+}
+
+.connect-me-containerConnect:has(.desktop-sidebarConnect.expanded) .main-contentConnect,
+.desktop-sidebarConnect.expanded ~ .main-contentConnect {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+}
+
+/* Tab Content Wrapper */
+.tab-contentConnect {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  background-color: #111820;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* ===== CHAT LIST CONTAINER (Replaces old .chats-content) ===== */
+.chatme-chat-list-containerConnect {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #111820;
+  overflow: hidden;
+  padding-top: 60px; /* Space for sticky header */
+}
+
+/* ===== CHATLIST HEADER ===== */
+.chatme-headerConnect {
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #111820;
+  position: sticky;
+  top: 0;
+  min-height: 64px;
+  z-index: 100;
+  margin-bottom: 40px;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.chatme-headerConnect h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #e9edef;
+}
+
+.chatme-header-topConnect {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatme-search-inputConnect {
+  flex: 1;
+  min-width: 35%;
+  max-width: 35%;
+  padding: 8px 12px;
+  background-color: transparent !important;
+  border: none;
+  box-shadow: 0 1px 0 rgba(42, 57, 66, 0.5);
+  font-size: 12px;
+  color: #e9edef;
+  max-height: 27px;
+  outline: none;
+  transition: max-width 0.3s ease, box-shadow 0.2s ease;
+}
+
+.chatme-search-inputConnect:focus {
+  max-width: 40%;
+  box-shadow: 0 1px 0 #00a884;
+}
+
+.chatme-search-inputConnect::placeholder {
+  color: #8696a0;
+  font-size: 12px;
+}
+
+.chatme-header-buttonsConnect {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+.chatme-all-btnConnect,
+.chatme-archive-btnConnect {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  color: #9c9999;
+  font-size: 10px;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+.chatme-archive-btnConnect {
+  color: #00a884;
+}
+
+.chatme-all-btnConnect:hover,
+.chatme-archive-btnConnect:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.chatme-notification-btnConnect {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  color: #00a884;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.chatme-notification-btnConnect:hover {
+  background-color: rgba(0, 168, 132, 0.1);
+}
+
+.chatme-notification-btnConnect .notification-badgeConnect {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #f15e6c;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 9px;
+  min-width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+/* ===== CHAT LIST ITEMS ===== */
+.chatme-chat-list-itemsConnect {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 10px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.chatme-chat-list-itemsConnect .chatme-chat-itemConnect:first-of-type {
+  margin-top: 12px;
+}
+
+/* ===== MOBILE BOTTOM NAV ===== */
+.mobile-bottom-navConnect {
+  position: fixed;
+  bottom: max(env(safe-area-inset-bottom, 0px), 28px);
+  left: 0;
+  right: 0;
+  height: 60px;
+  padding-bottom: 0;
+  box-sizing: border-box;
+  background-color: #111820 !important;
+  display: flex;
+  z-index: 100;
+}
+
+.mobile-tabConnect {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #e9edef;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  position: relative;
+  border: none;
+}
+
+.mobile-tabConnect.active {
+  color: #00a884;
+}
+
+.mobile-tabConnect.active svg,
+.mobile-tabConnect.active img,
+.mobile-tabConnect.active .mobile-tab-labelConnect {
+  color: #00a884;
+}
+
+.mobile-tabConnect:hover {
+  color: #e9edef;
+}
+
+.mobile-tabConnect svg,
+.mobile-tabConnect img {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 3px;
+}
+
+.mobile-tabConnect span {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .desktop-sidebarConnect.expanded {
+    width: 220px;
+  }
+  .connect-me-containerConnect:has(.desktop-sidebarConnect.expanded) .main-contentConnect,
+  .desktop-sidebarConnect.expanded ~ .main-contentConnect {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .desktop-sidebarConnect.expanded {
+    width: 200px;
+  }
+  .connect-me-containerConnect:has(.desktop-sidebarConnect.expanded) .main-contentConnect,
+  .desktop-sidebarConnect.expanded ~ .main-contentConnect {
+    margin-left: 200px;
+    width: calc(100% - 200px);
+  }
+}
+
+@media (max-width: 768px) {
+  .connect-me-containerConnect {
+    flex-direction: column;
+    background-color: #111820;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+
+  .connect-me-containerConnect:has(.profile-contentConnect) {
+    padding-top: 0;
+  }
+
+  .desktop-sidebarConnect,
+  .app-headerConnect {
+    display: none !important;
+  }
+
+  .main-contentConnect {
+    margin-left: 0 !important;
+    width: 100% !important;
+    background-color: #111820;
+    padding: 0;
+  }
+
+  .tab-contentConnect,
+  .chatme-chat-list-containerConnect {
+    background-color: #111820;
+    padding-top: 0;
+  }
+
+  .chatme-headerConnect {
+    padding: 16px 20px;
+    margin-top: 0;
+  }
+
+  .mobile-bottom-navConnect {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatme-headerConnect {
+    padding: 12px 16px;
+  }
+
+  .chatme-search-inputConnect {
+    max-width: 120px;
+  }
+
+  .chatme-search-inputConnect:focus {
+    max-width: 140px;
+  }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555555;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+
+/* Chat-list page styles */
+/* Add these styles to your existing ChatMe.css file */
+
+/* Main ChatMe Container for Layout Control */
+.chatme-main-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background-color: #111820;
+}
+
+/* Desktop View: Side-by-side layout */
+.chatme-main-container.desktop-view {
+  flex-direction: row;
+}
+
+/* Mobile View: Full height, stack vertically if needed */
+.chatme-main-container.mobile-view {
+  flex-direction: column;
+}
+
+/* ChatList Styles - Base (desktop-focused) */
+.chatme-chat-list {
+  width: 30%;
+  min-width: 380px;
+  max-width: 440px;
+  height: 100%;
+  background-color: #111820;
+  /* Solid background for visibility */
+  border-right: 1px solid #2a3942;
+  /* Visible border for separation on desktop */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+  /* Smooth slide on mobile */
+}
+
+/* MOBILE-SPECIFIC OVERRIDES: Full width for chatlist on small screens */
+@media (max-width: 768px) {
+  .chatme-main-container.mobile-view .chatme-chat-list {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    position: fixed !important;
+    /* top: 12% !important; */
+    left: 0;
+    z-index: 10;
+    transform: translateX(0);
+    /* Start visible */
+    border-right: none !important;
+    /* No border on mobile */
+    background-color: #111820;
+    /* Solid background to cover full width */
+  }
+
+  /* When chat selected on mobile, slide/hide chatlist */
+  .chatme-main-container.mobile-view:has(.chatme-chat-window.full-width) .chatme-chat-list {
+    transform: translateX(-100%) !important;
+  }
+
+  /* Ensure chat window takes full space on mobile */
+  .chatme-main-container.mobile-view .chatme-chat-window.full-width {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    height: 100vh;
+  }
+}
+
+/* Fallback: On mobile, when chat is selected, hide ChatList with transform */
+.chatme-main-container.mobile-view .chatme-chat-list {
+  transform: translateX(-100%);
+}
+
+/* Chat Window Styles for Side-by-Side */
+.chatme-chat-window {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #111820;
+  /* Match your chat background */
+}
+
+/* Full width on mobile */
+.chatme-chat-window.full-width {
+  width: 100%;
+}
+
+/* Side-by-side on desktop */
+.chatme-chat-window.side-by-side {
+  width: 70%;
+  min-width: 0;
+  /* Allow flex shrink */
+  border-left: 1px solid #2a3942;
+  /* Subtle divider */
+}
+
+/* Ensure Chat component fills the window */
+.chatme-chat-window .whatsapp-chat-container {
+  height: 100vh;
+  /* Full viewport height */
+  position: relative;
+}
+
+/* Hide ChatList on mobile when chat selected (via parent class) */
+.chatme-main-container.mobile-view:has(.chatme-chat-window.full-width) .chatme-chat-list {
+  display: none;
+  /* Fully hide after animation for perf */
+}
+
+/* FAB positioning adjustments */
+.chatme-main-container.desktop-view .chatme-fab {
+  position: absolute;
+  bottom: 70px;
+  right: 20px;
+  /* Position in chatlist area */
+  z-index: 110;
+  text-align: center;
+  background-color: #083f5e2f;
+  font-size: larger;
+  border-radius: 50;
+}
+
+/* On mobile, FAB only shows when no chat selected */
+.chatme-main-container.mobile-view .chatme-fab {
+  position: fixed;
+  bottom: 84px;
+  right: 20px;
+  z-index: 110;
+  text-align: center;
+  background-color: #083f5e2f;
+  font-size: larger;
+  border-radius: 50;
+}
+
+/* In-folder FAB should sit at bottosm-right of the list pane on desktop */
+.chatme-chat-list .in-folder-fab {
+  position: absolute;
+  right: 16px;
+  bottom: 70px;
+  z-index: 1010;
+}
+
+/* On mobile, make it fixed like other FABs */
+@media (max-width: 768px) {
+  .in-folder-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 80px;
+    z-index: 110;
+  }
+}
+
+
+/* Responsive: On very small desktop, adjust widths */
+@media (min-width: 1200px) {
+  .chatme-chat-list {
+    max-width: 500px;
+  }
+
+  .chatme-chat-window.side-by-side {
+    width: 70%;
+  }
+}
+
+@media (max-width: 768px) {
+  .chatme-main-container.mobile-view .chatme-chat-list {
+    width: 100%;
+    min-width: 100%;
+    /* override fixed desktop width */
+    max-width: 100%;
+    transform: translateX(0);
+    /* visible by default */
+    top: calc(env(safe-area-inset-top, 0px) - 32px);
+    bottom: calc(60px + 4vh + env(safe-area-inset-bottom, 0px));
+    height: auto;
+    left: 0;
+    z-index: 10;
+  }
+
+}
+
+/* Chat list component styles */
+/* src/KissMe/Components/ChatList.css */
+
+/* ===== CHATLIST CONTAINER ===== */
+.chatme-chat-list-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #111820;
+  overflow-y: auto;
+  padding-top: 0px;
+  margin-top: 0;
+}
+
+/* ===== CHATLIST HEADER ===== */
+.chatme-header {
+  padding: 26px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #111820;
+  margin-top: 0 !important;
+  position: sticky;
+  top: var(--navbar-height, 20px);
+  min-height: var(--chatlist-header-height, 64px);
+  z-index: 100;
+  border-bottom: 0;
+  margin-bottom: var(--chatlist-header-gap, 12px);
+}
+
+.chatme-header h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 600;
+  background-color: transparent;
+  color: #e9edef;
+  text-align: left;
+}
+
+/* Full-width list area under the header */
+.chatme-chat-list-items {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 -10px 16px 10px;
+}
+
+/* Ensure first list item starts below sticky header */
+.chatme-chat-list-items .chatme-chat-item:first-of-type {
+  margin-top: var(--chatlist-header-gap, 4px);
+}
+
+/* Header Top Section */
+.chatme-header-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #111820;
+  transition: all 0.3s ease;
+}
+
+/* Search Input - matching Groups style */
+.chatme-search-input {
+  flex: 1;
+  min-width: 35%;
+  max-width: 35%;
+  padding: 8px 12px;
+  background-color: transparent !important;
+  border: none;
+  box-shadow: 0 1px 0 rgba(42, 57, 66, 0.5);
+  font-size: 12px;
+  color: #e9edef;
+  max-height: 27px;
+  outline: none;
+  transition: max-width 0.3s ease, box-shadow 0.2s ease;
+  opacity: 1;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.chatme-search-input:focus {
+  min-width: 35%;
+  max-width: 40%;
+  box-shadow: 0 1px 0 #00a884;
+  background-color: transparent !important;
+}
+
+.chatme-header-top .chatme-search-input.is-open,
+.chatme-header-top .chatme-search-input.is-open:focus {
+  flex: 0 1 180px;
+  width: 180px;
+  min-width: 80px;
+  max-width: 180px;
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.chatme-search-input::placeholder {
+  color: #8696a0;
+  font-size: 12px;
+}
+
+.chatme-search-toggle {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #aebac1;
+}
+
+.chatme-search-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Header Buttons */
+.chatme-header-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+.chatme-all-btn{
+  display: flex;
+  align-items: center; 
+  gap: 8px;
+  background: none;
+  color: rgb(156, 153, 153);
+  font-size: 10px !important;
+  font-weight: 300 !important;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-left: -10px;
+  border: none;
+}
+.chatme-archive-btn {
+ display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  color: #00a884;
+  font-size: 10px !important;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-right: -10px;
+  border-radius: 4px;
+  border: none;
+}
+
+.chatme-archive-btn {
+  color: #00a884;
+}
+
+.chatme-all-btn:hover,
+.chatme-archive-btn:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Notification Button in Header */
+.chatme-notification-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  color: #00a884;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.chatme-notification-btn:hover {
+  background-color: rgba(0, 168, 132, 0.1);
+}
+
+.chatme-notification-btn .notification-badge {
+  position: relative;
+  top: 0;
+  right: 0;
+  background: #ff4444;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  min-width: 16px;
+  height: 16px;
+}
+
+/* Bulk Selection Bar */
+.chatme-bulk-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background-color: #111820;
+}
+
+.bulk-count {
+  font-weight: 500;
+  font-size: 14px;
+  color: #00a884;
+}
+
+.bulk-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.bulk-btn {
+  background: none;
+  border: none;
+  color: #e9edef;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+  font-weight: 500;
+}
+
+.bulk-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.bulk-btn.danger {
+  color: #ff6b6b;
+}
+
+.bulk-btn.danger:hover {
+  background-color: rgba(255, 107, 107, 0.1);
+}
+
+/* ===== CHATS CONTAINER ===== */
+.chatme-chats-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: #111820;
+  padding-bottom: 20px;
+}
+
+/* Section Header Styles */
+.chatme-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  font-size: 12px;
+  color: #8696a0;
+  background-color: #111820;
+}
+
+.chatme-pin-icon {
+  margin-right: 8px;
+  font-size: 16px;
+  color: #8696a0;
+}
+
+.chatme-all-chats-section {
+  flex: 1;
+  overflow-y: auto;
+  background-color: #111820;
+  border-bottom: 1px solid #2a3942;
+}
+
+/* Empty State - Centered */
+.chatme-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  text-align: center;
+  color: #8696a0;
+  min-height: 400px;
+}
+
+.chatme-empty-state p {
+  margin: 0;
+  font-size: 15px;
+  color: #8696a0;
+  line-height: 1.5;
+}
+
+/* No Chats Found Styles */
+.chatme-no-chats-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 24px;
+  text-align: center;
+  background-color: #111820;
+}
+
+.chatme-search-icon-large {
+  font-size: 52px;
+  color: #8696a0;
+  margin-bottom: 2px;
+}
+
+.chatme-no-chats-found p {
+  margin: 0;
+  color: #8696a0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Toggle Archive Button */
+.chatme-toggle-archive-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  color: #00a884;
+  font-size: 11px;
+  font-weight: 400;
+  cursor: pointer;
+  margin-right: -15px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+.chatme-toggle-archive-button:hover {
+  background-color: rgba(0, 168, 132, 0.2);
+}
+
+/* Scrollbar Styles */
+.chatme-all-chats-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatme-all-chats-section::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatme-all-chats-section::-webkit-scrollbar-thumb {
+  background: #555555;
+  border-radius: 4px;
+}
+
+/* Encryption Notice */
+.chatme-encryption-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  font-size: 12px;
+  color: #8696a0;
+  border-top: 1px solid #2a3942;
+  margin-top: 8px;
+  background-color: #111820;
+}
+
+.chatme-encryption-icon {
+  font-size: 12px;
+  margin-right: 4px;
+  color: #8696a0;
+}
+
+/* Delete Confirmation Dialog Styles */
+.chatme-delete-confirmation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  backdrop-filter: blur(4px);
+}
+
+.chatme-delete-confirm-content {
+  background: #111b21;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 320px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid #2a3942;
+  animation: chatme-confirmSlideIn 0.2s ease-out;
+}
+
+@keyframes chatme-confirmSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chatme-delete-confirm-icon {
+  width: 48px;
+  height: 48px;
+  color: #e53e3e;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chatme-delete-confirm-content h3 {
+  margin: 0 0 8px 0;
+  color: #e9edef;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.chatme-delete-confirm-content p {
+  margin: 0 0 20px 0;
+  color: #8696a0;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.chatme-delete-confirm-content strong {
+  color: #e9edef;
+}
+
+.chatme-delete-confirm-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.chatme-confirm-cancel-btn,
+.chatme-confirm-delete-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+}
+
+.chatme-confirm-cancel-btn {
+  background: #182229;
+  color: #e9edef;
+  border: 1px solid #2a3942;
+}
+
+.chatme-confirm-cancel-btn:hover {
+  background: #2a3942;
+  border-color: #4a5568;
+}
+
+.chatme-confirm-delete-btn {
+  background: #e53e3e;
+  color: white;
+  border: 1px solid #c53030;
+}
+
+.chatme-confirm-delete-btn:hover {
+  background: #c53030;
+  border-color: #9b2c2c;
+  transform: translateY(-1px);
+}
+
+/* * ------------------------------------------------------------------
+ * ENHANCED NOTIFICATION MODAL STYLES
+ * ------------------------------------------------------------------
+ */
+
+/* Notification Modal Styles - Enhanced */
+.chatme-modal-overlay {
+  position: fixed;
+  top: 8%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* Slightly darker overlay for focus */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  backdrop-filter: blur(8px);
+  /* Increased blur for a premium feel */
+}
+
+.chatme-modal {
+  background: #1e252d;
+  /* Slightly lighter dark background for better contrast with the overlay */
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: hidden;
+  /* Hide main modal scrollbar, content handles its own */
+  border: 1px solid #3d4a54;
+  /* Subtler border */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  /* Enhanced box shadow */
+  animation: chatme-modalSlideIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Smoother animation */
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes chatme-modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chatme-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid #3d4a54;
+  /* Matches new border color */
+  flex-shrink: 0;
+  /* Prevents header from shrinking */
+}
+
+.chatme-modal-header h3 {
+  margin: 0;
+  color: #e9edef;
+  font-size: 19px;
+  /* Slightly larger title */
+  font-weight: 700;
+  /* Bolder title */
+}
+
+.chatme-modal-close {
+  background: none;
+  border: none;
+  color: #8696a0;
+  cursor: pointer;
+  font-size: 22px;
+  /* Slightly larger icon */
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chatme-modal-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #e9edef;
+  /* Highlight color on hover */
+}
+
+.chatme-modal-content {
+  padding: 0;
+  /* Remove padding here, move to directive and list */
+  overflow-y: auto;
+  /* Scrollable content area */
+  flex-grow: 1;
+}
+
+/* Scrollbar for modal content */
+.chatme-modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chatme-modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatme-modal-content::-webkit-scrollbar-thumb {
+  background: #555555;
+  border-radius: 4px;
+}
+
+.directive-text {
+  color: #aebac1;
+  /* Lighter grey for readability */
+  font-size: 13px;
+  text-align: left;
+  /* Aligned left, padding handles spacing */
+  margin: 0;
+  padding: 15px 20px 20px 20px;
+  /* Top padding for separation */
+  line-height: 1.5;
+  border-bottom: 1px solid #3d4a54;
+  /* Separate directive from list */
+}
+
+.notification-user-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  /* Generous padding */
+  border-radius: 0;
+  /* Keep it list-like */
+  transition: background-color 0.2s ease;
+  gap: 12px;
+}
+
+.notification-user-item:not(:last-child) {
+  border-bottom: 1px solid #2a3942;
+  /* Separator for list items */
+}
+
+.notification-user-item:hover {
+  background-color: rgba(0, 168, 132, 0.05);
+  /* Subtle hover effect with primary color */
+}
+
+.notification-avatar {
+  width: 50px;
+  /* Slightly larger avatar */
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00a884;
+  /* Small border to make it pop */
+  flex-shrink: 0;
+  margin-right: 0;
+  /* Use gap for spacing */
+}
+
+.notification-info {
+  flex-grow: 1;
+  min-width: 0;
+  /* Allows content to shrink */
+}
+
+.notification-info h4 {
+  margin: 0 0 2px 0;
+  color: #e9edef;
+  font-size: 17px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notification-info p {
+  margin: 0 0 4px 0;
+  color: #aebac1;
+  /* Lighter grey */
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unread-count {
+  color: #00a884;
+  font-size: 12px;
+  font-weight: 600;
+  /* Bolder count */
+  background-color: rgba(0, 168, 132, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.notification-actions {
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  /* Stack buttons vertically for better clickability */
+  gap: 6px;
+  /* Reduced gap for stacked buttons */
+  flex-shrink: 0;
+}
+
+.add-btn,
+.seen-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  /* Slightly more rounded buttons */
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  min-width: 80px;
+  /* Ensure buttons have a minimum width */
+  text-align: center;
+  touch-action: manipulation;
+  /* Added for mobile responsiveness */
+}
+
+.add-btn {
+  background: #00a884;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 168, 132, 0.3);
+}
+
+.add-btn:hover {
+  background: #008c6d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 168, 132, 0.4);
+}
+
+.seen-btn {
+  background: #3d4a54;
+  /* Darker background for secondary action */
+  color: #e9edef;
+  border: none;
+}
+
+.seen-btn:hover {
+  background: #4a5964;
+  transform: translateY(-1px);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  /* More vertical padding */
+  color: #8696a0;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* Archived toggle is now handled by header buttons, keeping this for backwards compatibility */
+.chatme-archived-toggle {
+  display: none;
+}
+
+/* Offline Banner */
+.chatme-offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 24px;
+  background-color: rgba(255, 68, 68, 0.1);
+  color: #ff4444;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 68, 68, 0.2);
+}
+
+/* Notification Banner - Legacy, now using button in header */
+.chatme-notification-banner {
+  display: none;
+}
+
+/* Confirmation Modal */
+.confirm-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.confirm-modal {
+  background-color: #0b1216;
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  color: #e9edef;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid #2a3942;
+}
+
+.confirm-modal p {
+  margin: 0 0 20px 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.confirm-buttons button {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  max-width: 120px;
+}
+
+.confirm-buttons button:first-child {
+  background-color: #2a3942;
+  color: #e9edef;
+}
+
+.confirm-buttons button:first-child:hover {
+  background-color: #3a4b56;
+}
+
+.delete-btn {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #ff5252;
+}
+
+/* * ------------------------------------------------------------------
+ * RESPONSIVE & LIGHT MODE STYLES (Adjusted)
+ * ------------------------------------------------------------------
+ */
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .chatme-chat-list-container {
+    padding-top: 0px;
+  }
+
+  .chatme-chats-container {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .chatme-header {
+    padding: 16px 20px;
+    margin-top: 0;
+  }
+
+  .chatme-search-input {
+    max-width: 150px;
+  }
+
+  .chatme-search-input:focus {
+    max-width: 180px;
+  }
+
+  .chatme-section-header {
+    padding: 10px 16px;
+  }
+
+  .chatme-delete-confirm-content {
+    padding: 20px;
+    max-width: 280px;
+  }
+
+  .chatme-confirm-cancel-btn,
+  .chatme-confirm-delete-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .chatme-all-btn,
+  .chatme-archive-btn {
+    font-size: 13px;
+    padding: 3px 6px;
+  }
+
+  .chatme-empty-state {
+    padding: 40px 20px;
+    min-height: 350px;
+  }
+
+  /* Modal Responsiveness */
+  .chatme-modal {
+    width: 95%;
+    max-width: 380px;
+    /* Slightly increased max-width */
+    margin: 20px auto;
+    /* Centered with margin */
+  }
+
+  .chatme-modal-header {
+    padding: 16px 18px;
+  }
+
+  .chatme-modal-header h3 {
+    font-size: 18px;
+    /* Adjusted to new base size */
+  }
+
+  .chatme-modal-close {
+    font-size: 20px;
+    padding: 6px;
+  }
+
+  .directive-text {
+    padding: 15px 18px 20px 18px;
+    /* Adjusted padding */
+  }
+
+  .notification-user-item {
+    padding: 12px 18px;
+    /* Adjusted padding */
+    flex-wrap: nowrap;
+    /* Prevent wrapping here */
+  }
+
+  .notification-avatar {
+    width: 44px;
+    height: 44px;
+    border-width: 2px;
+  }
+
+  .notification-info h4 {
+    font-size: 16px;
+  }
+
+  .notification-info p {
+    font-size: 13px;
+  }
+
+  .notification-actions {
+    margin-top: 0;
+    /* Reset margin top */
+    margin-left: 10px;
+    /* Keep margin for separation */
+    width: auto;
+    justify-content: flex-end;
+    flex-direction: row;
+    /* Horizontal buttons for this range */
+    gap: 8px;
+  }
+
+  .add-btn,
+  .seen-btn {
+    flex: none;
+    /* Do not force flex grow */
+    min-width: 70px;
+    padding: 8px 12px;
+    font-size: 13px;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatme-header {
+    top: 0;
+    padding: 0 16px;
+    margin-top: 0;
+  }
+
+  .chatme-search-input {
+    max-width: 120px;
+  }
+
+  .chatme-search-input:focus {
+    max-width: 140px;
+  }
+
+  .chatme-delete-confirm-content {
+    padding: 16px;
+    max-width: 260px;
+    margin: 20px;
+  }
+
+  .chatme-delete-confirm-content h3 {
+    font-size: 18px;
+  }
+
+  .chatme-delete-confirm-content p {
+    font-size: 13px;
+  }
+
+  .chatme-delete-confirm-buttons {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .chatme-confirm-cancel-btn,
+  .chatme-confirm-delete-btn {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .chatme-header-buttons {
+    gap: 8px;
+  }
+
+  .chatme-all-btn,
+  .chatme-archive-btn {
+    font-size: 12px;
+    padding: 2px 4px;
+  }
+
+  .confirm-modal {
+    margin: 20px;
+    width: calc(100% - 40px);
+  }
+
+  .chatme-empty-state {
+    padding: 30px 16px;
+    min-height: 300px;
+  }
+
+  /* Enhanced Mobile Modal Responsiveness */
+  .chatme-modal {
+    width: 100%;
+    height: 100%;
+    max-height: 100vh;
+    max-width: none;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .chatme-modal-header {
+    padding: 14px 16px;
+  }
+
+  .chatme-modal-header h3 {
+    font-size: 18px;
+  }
+
+  .chatme-modal-content {
+    padding: 0;
+    /* Reset */
+    overflow-y: auto;
+  }
+
+  .directive-text {
+    font-size: 13px;
+    padding: 15px 16px 20px 16px;
+    /* Adjusted padding */
+    text-align: center;
+    /* Center directive on small screens */
+  }
+
+  .notification-user-item {
+    padding: 12px 16px;
+    flex-direction: row;
+    /* Keep it horizontal if possible */
+    align-items: center;
+    gap: 10px;
+  }
+
+  .notification-avatar {
+    width: 40px;
+    height: 40px;
+    margin-right: 0;
+    align-self: center;
+  }
+
+  .notification-info {
+    flex-grow: 1;
+    text-align: left;
+  }
+
+  .notification-actions {
+    margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+    /* Stacked buttons for tighter space */
+    width: auto;
+    gap: 6px;
+  }
+
+  .add-btn,
+  .seen-btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+    min-width: 70px;
+    /* Min width ensures legibility */
+    min-height: 40px;
+    /* Touch-friendly height */
+  }
+}
+
+/* NEW: Current-user "you" avatar badge (+) */
+/* Targets common container variants to be robust with existing markup */
+.chatme-avatar-container.current-user,
+.chatme-avatar-container.you {
+  position: relative; /* ensure pseudo-element can be positioned over avatar */
+}
+
+/* The small circular '+' badge */
+.chatme-avatar-container.current-user::after,
+.chatme-avatar-container.you::after {
+  content: '+';
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #00a884;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--avatar-badge-border, #0b1216);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  z-index: 5;
+  pointer-events: none; /* do not block clicks on avatar */
+  line-height: 1;
+}
+
+/* Slightly adjust placement if avatars are large or have thick borders */
+.chatme-chat-item .chatme-avatar-container.current-user::after,
+.chatme-chat-item .chatme-avatar-container.you::after {
+  right: -4px;
+  bottom: -4px;
+}
+
+/* Light mode adjustments so the border blends with light background */
+@media (prefers-color-scheme: light) {
+  .chatme-avatar-container.current-user::after,
+  .chatme-avatar-container.you::after {
+    border-color: #ffffff;
+  }
+}
+
+/* Smaller badge on narrow screens */
+@media (max-width: 480px) {
+  .chatme-avatar-container.current-user::after,
+  .chatme-avatar-container.you::after {
+    width: 14px;
+    height: 14px;
+    font-size: 10px;
+    right: -2px;
+    bottom: -2px;
+  }
+}
+
+/* Light Mode Styles */
+@media (prefers-color-scheme: light) {
+  .chatme-chats-container,
+  .chatme-chat-list-container {
+    background-color: #111820;
+  }
+
+  .chatme-header,
+  .chatme-header-top {
+    background-color: #111820;
+  }
+
+  .chatme-header h2 {
+    color: #e9edef;
+  }
+
+  .chatme-search-input {
+    box-shadow: 0 1px 0 rgba(42, 57, 66, 0.5);
+    color: #e9edef;
+  }
+
+  .chatme-search-input::placeholder {
+    color: #8696a0;
+  }
+
+  .chatme-search-input:focus {
+    box-shadow: 0 1px 0 #25D366;
+  }
+
+  .chatme-all-btn,
+  .chatme-archive-btn {
+    color: #25D366;
+  }
+
+  .chatme-all-btn:hover,
+  .chatme-archive-btn:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .chatme-section-header {
+    background-color: #111820;
+    color: #e9edef;
+  }
+
+  .chatme-all-chats-section {
+    background-color: #111820;
+    border-bottom: 1px solid #2a3942;
+  }
+
+  .chatme-empty-state {
+    background-color: #111820;
+    color: #aebac1;
+  }
+
+  .chatme-empty-state p {
+    color: #aebac1;
+  }
+
+  .chatme-no-chats-found {
+    background-color: #111820;
+  }
+
+  .chatme-no-chats-found p {
+    color: #aebac1;
+  }
+
+  .chatme-search-icon-large {
+    color: #6b7280;
+  }
+
+  .chatme-toggle-archive-button {
+    color: #25D366;
+  }
+
+  .chatme-toggle-archive-button:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .chatme-encryption-notice {
+    background-color: #111820;
+    border-top: 1px solid #2a3942;
+    color: #aebac1;
+  }
+
+  .chatme-encryption-icon {
+    color: #aebac1;
+  }
+
+  .chatme-bulk-bar {
+    background-color: #111820;
+  }
+
+  .bulk-count {
+    color: #25D366;
+  }
+
+  .bulk-btn {
+    color: #e9edef;
+  }
+
+  .bulk-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  .bulk-btn.danger {
+    color: #dc2626;
+  }
+
+  .bulk-btn.danger:hover {
+    background-color: rgba(220, 38, 38, 0.1);
+  }
+
+  .chatme-notification-btn {
+    color: #25D366;
+  }
+
+  .chatme-notification-btn:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .chatme-delete-confirm-content {
+    background: #ffffff;
+    border-color: #e5e7eb;
+  }
+
+  .chatme-delete-confirm-content h3 {
+    color: #111827;
+  }
+
+  .chatme-delete-confirm-content p {
+    color: #6b7280;
+  }
+
+  .chatme-delete-confirm-content strong {
+    color: #111827;
+  }
+
+  .chatme-confirm-cancel-btn {
+    background: #f9fafb;
+    color: #374151;
+    border-color: #d1d5db;
+  }
+
+  .chatme-confirm-cancel-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+  }
+
+  .chatme-confirm-delete-btn {
+    background: #dc2626;
+    border-color: #b91c1c;
+  }
+
+  .chatme-confirm-delete-btn:hover {
+    background: #b91c1c;
+    border-color: #991b1b;
+  }
+
+  /* Light Mode Modal - ENHANCED */
+  .chatme-modal-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .chatme-modal {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+
+  .chatme-modal-header {
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .chatme-modal-header h3 {
+    color: #111827;
+  }
+
+  .chatme-modal-close {
+    color: #6b7280;
+  }
+
+  .chatme-modal-close:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #374151;
+  }
+
+  .directive-text {
+    color: #6b7280;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .notification-user-item:not(:last-child) {
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .notification-user-item:hover {
+    background-color: rgba(37, 211, 102, 0.05);
+  }
+
+  .notification-avatar {
+    border: 2px solid #25D366;
+  }
+
+  .notification-info h4 {
+    color: #111827;
+  }
+
+  .notification-info p {
+    color: #6b7280;
+  }
+
+  .unread-count {
+    color: #10b981;
+    /* A slightly deeper green for contrast */
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .seen-btn {
+    background: #f3f4f6;
+    /* Light grey for secondary action */
+    color: #374151;
+    border: none;
+    /* Removed border to match dark mode secondary button */
+  }
+
+  .seen-btn:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+  }
+
+  .chatme-modal-content::-webkit-scrollbar-thumb {
+    background: #c7c7c7;
+  }
+
+  .empty-state {
+    color: #6b7280;
+  }
+
+  .confirm-modal {
+    background-color: #f8f9fa;
+    color: #111827;
+    border-color: #e5e7eb;
+  }
+
+  .confirm-modal p {
+    color: #111827;
+  }
+
+  .confirm-buttons button:first-child {
+    background-color: #f3f4f6;
+    color: #111827;
+  }
+
+  .confirm-buttons button:first-child:hover {
+    background-color: #e5e7eb;
+  }
+
+  .delete-btn {
+    background-color: #dc2626;
+    color: white;
+  }
+
+  .delete-btn:hover {
+    background-color: #b91c1c;
+  }
+}
+
+/* Skeleton Loading - Exact Chat List Item Dimensions */
+.chatme-chat-item.skeleton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin: 0;  /* Remove margin to match real chat items */
+  border: none;
+  border-bottom: 1px solid rgba(42, 57, 66, 0.2);
+  background-color: transparent;
+  height: 72px; /* Exact height of chat items */
+}
+
+.chatme-chat-item.skeleton .skeleton-avatar {
+  width: 45px;  /* Match chat avatar size */
+  height: 45px;
+  border-radius: 50%;  /* Circle like real avatars */
+  flex-shrink: 0;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Name and timestamp skeleton */
+.chatme-chat-item.skeleton .skeleton-text.name {
+  height: 16px;
+  width: 130px;  /* Common name width */
+  border-radius: 4px;
+}
+
+.chatme-chat-item.skeleton .skeleton-text.time {
+  height: 12px;
+  width: 45px;  /* Time width */
+  border-radius: 4px;
+}
+
+/* Message preview skeleton */
+.chatme-chat-item.skeleton .skeleton-text.preview {
+  height: 14px;
+  width: 85%;  /* Message preview width */
+  margin-top: 2px;
+  border-radius: 4px;
+}
+
+/* Skeleton pulse animation */
+.chatme-chat-item.skeleton .skeleton-text,
+.chatme-chat-item.skeleton .skeleton-avatar {
+  background: linear-gradient(90deg, 
+    rgba(42, 57, 66, 0.2) 25%,
+    rgba(42, 57, 66, 0.3) 37%,
+    rgba(42, 57, 66, 0.2) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Light mode skeleton adjustments */
+@media (prefers-color-scheme: light) {
+  .chatme-chat-item.skeleton .skeleton-text,
+  .chatme-chat-item.skeleton .skeleton-avatar {
+    background: linear-gradient(90deg, 
+      rgba(0, 0, 0, 0.06) 25%,
+      rgba(0, 0, 0, 0.08) 37%,
+      rgba(0, 0, 0, 0.06) 63%
+    );
+  }
+  
+  .chatme-chat-item.skeleton {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+}
+
+.chatme-chat-item.skeleton + .chatme-chat-item.skeleton {
+  margin-top: 6px;
+}
+
+.chatme-chat-item.skeleton .chatme-avatar-container {
+  flex-shrink: 0;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-name {
+  flex: 1;
+}
+
+.chatme-chat-item.skeleton .chatme-timestamp {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.chatme-chat-item.skeleton .chatme-chat-preview {
+  display: flex;
+  align-items: center;
+}
+
+.chatme-chat-item.skeleton .chatme-message-preview {
+  flex: 1;
+}
+
+.chatme-chat-item.skeleton .chatme-menu-btn {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  flex-shrink: 0;
+}
+
+/* Light Mode Skeleton Adjustments */
+@media (prefers-color-scheme: light) {
+
+  .chatme-chat-item.skeleton .skeleton-text,
+  .chatme-chat-item.skeleton .skeleton-avatar {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  }
+
+  .chatme-chat-item.skeleton {
+    background-color: rgba(0,0,0,0.02);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+}
+
+.offline-indicator {
+  display: flex;
+  align-items: center;
+  color: #ff4d4f; /* Red color for visibility */
+  margin-left: 10px;
+}
+
+.offline-icon {
+  font-size: 20px;
+}
+
+/* Online/Offline Dots for ChatItem Avatar (add to ChatItem CSS or inline) */
+.chatme-avatar-container {
+  position: relative;
+}
+
+.online-dot,
+.offline-dot {
+  /* position: absolute; */
+  bottom: -2px;
+  right: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #0b1216; /* Match background */
+  transition: background-color 0.3s ease;
+}
+
+.online-dot {
+  background-color: #00a884; /* Green for online */
+}
+
+.offline-dot {
+  background-color: #ff4444; /* Red for offline */
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+  .online-dot,
+  .offline-dot {
+    border-color: #ffffff;
+  }
+}
+
+/* Selected Chat Item Highlight */
+.chatme-chat-item.selected {
+  background-color: rgba(0, 168, 132, 0.1);
+  border-radius: 0;
+}
+
+.chatme-chat-item.selected:hover {
+  background-color: rgba(0, 168, 132, 0.15);
+}
+
+/* Light Mode Selected Highlight */
+@media (prefers-color-scheme: light) {
+  .chatme-chat-item.selected {
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .chatme-chat-item.selected:hover {
+    background-color: rgba(37, 211, 102, 0.15);
+  }
+}

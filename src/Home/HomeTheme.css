@@ -1,0 +1,268 @@
+/* Light Mode Styles */
+@media (prefers-color-scheme: light) {
+  .chatme-chats-container,
+  .chatme-chat-list-container {
+    background-color: #111820;
+  }
+
+  .chatme-header,
+  .chatme-header-top {
+    background-color: #111820;
+  }
+
+  .chatme-header h2 {
+    color: #e9edef;
+  }
+
+  .chatme-search-input {
+    box-shadow: 0 1px 0 rgba(42, 57, 66, 0.5);
+    color: #e9edef;
+  }
+
+  .chatme-search-input::placeholder {
+    color: #8696a0;
+  }
+
+  .chatme-search-input:focus {
+    box-shadow: 0 1px 0 #25D366;
+  }
+
+  .chatme-all-btn,
+  .chatme-archive-btn {
+    color: #25D366;
+  }
+
+  .chatme-all-btn:hover,
+  .chatme-archive-btn:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .chatme-section-header {
+    background-color: #111820;
+    color: #e9edef;
+  }
+
+  .chatme-all-chats-section {
+    background-color: #111820;
+    border-bottom: 1px solid #2a3942;
+  }
+
+  .chatme-empty-state {
+    background-color: #111820;
+    color: #aebac1;
+  }
+
+  .chatme-empty-state p {
+    color: #aebac1;
+  }
+
+  .chatme-no-chats-found {
+    background-color: #111820;
+  }
+
+  .chatme-no-chats-found p {
+    color: #aebac1;
+  }
+
+  .chatme-search-icon-large {
+    color: #6b7280;
+  }
+
+  .chatme-toggle-archive-button {
+    color: #25D366;
+  }
+
+  .chatme-toggle-archive-button:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .chatme-encryption-notice {
+    background-color: #111820;
+    border-top: 1px solid #2a3942;
+    color: #aebac1;
+  }
+
+  .chatme-encryption-icon {
+    color: #aebac1;
+  }
+
+  .chatme-bulk-bar {
+    background-color: #111820;
+  }
+
+  .bulk-count {
+    color: #25D366;
+  }
+
+  .bulk-btn {
+    color: #e9edef;
+  }
+
+  .bulk-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  .bulk-btn.danger {
+    color: #dc2626;
+  }
+
+  .bulk-btn.danger:hover {
+    background-color: rgba(220, 38, 38, 0.1);
+  }
+
+  .chatme-notification-btn {
+    color: #25D366;
+  }
+
+  .chatme-notification-btn:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .chatme-delete-confirm-content {
+    background: #ffffff;
+    border-color: #e5e7eb;
+  }
+
+  .chatme-delete-confirm-content h3 {
+    color: #111827;
+  }
+
+  .chatme-delete-confirm-content p {
+    color: #6b7280;
+  }
+
+  .chatme-delete-confirm-content strong {
+    color: #111827;
+  }
+
+  .chatme-confirm-cancel-btn {
+    background: #f9fafb;
+    color: #374151;
+    border-color: #d1d5db;
+  }
+
+  .chatme-confirm-cancel-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+  }
+
+  .chatme-confirm-delete-btn {
+    background: #dc2626;
+    border-color: #b91c1c;
+  }
+
+  .chatme-confirm-delete-btn:hover {
+    background: #b91c1c;
+    border-color: #991b1b;
+  }
+
+  /* Light Mode Modal - ENHANCED */
+  .chatme-modal-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .chatme-modal {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+
+  .chatme-modal-header {
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .chatme-modal-header h3 {
+    color: #111827;
+  }
+
+  .chatme-modal-close {
+    color: #6b7280;
+  }
+
+  .chatme-modal-close:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #374151;
+  }
+
+  .directive-text {
+    color: #6b7280;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .notification-user-item:not(:last-child) {
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .notification-user-item:hover {
+    background-color: rgba(37, 211, 102, 0.05);
+  }
+
+  .notification-avatar {
+    border: 2px solid #25D366;
+  }
+
+  .notification-info h4 {
+    color: #111827;
+  }
+
+  .notification-info p {
+    color: #6b7280;
+  }
+
+  .unread-count {
+    color: #10b981;
+    /* A slightly deeper green for contrast */
+    background-color: rgba(37, 211, 102, 0.1);
+  }
+
+  .seen-btn {
+    background: #f3f4f6;
+    /* Light grey for secondary action */
+    color: #374151;
+    border: none;
+    /* Removed border to match dark mode secondary button */
+  }
+
+  .seen-btn:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+  }
+
+  .chatme-modal-content::-webkit-scrollbar-thumb {
+    background: #c7c7c7;
+  }
+
+  .empty-state {
+    color: #6b7280;
+  }
+
+  .confirm-modal {
+    background-color: #f8f9fa;
+    color: #111827;
+    border-color: #e5e7eb;
+  }
+
+  .confirm-modal p {
+    color: #111827;
+  }
+
+  .confirm-buttons button:first-child {
+    background-color: #f3f4f6;
+    color: #111827;
+  }
+
+  .confirm-buttons button:first-child:hover {
+    background-color: #e5e7eb;
+  }
+
+  .delete-btn {
+    background-color: #dc2626;
+    color: white;
+  }
+
+  .delete-btn:hover {
+    background-color: #b91c1c;
+  }
+}
+

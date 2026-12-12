@@ -1,0 +1,321 @@
+/* AccountManagement.css - Updated Color Scheme */
+
+.account-management {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #e9edef;
+  background-color: #111820;
+  box-sizing: border-box;
+}
+
+/* Header */  
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  margin-bottom: 0.75rem;
+}
+
+.account-header h2 {
+  font-size: 1.25rem;
+  margin: 0;
+  color: #e9edef;
+  font-weight: 500;
+}
+
+/* Tabs */
+.account-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem;
+  background-color: #111820;
+  border-radius: 8px;
+}
+
+.account-tabs button {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: #8696a0;
+  white-space: nowrap;
+}
+
+.account-tabs button.active {
+  background: #00a884;
+  color: #0b1216;
+}
+
+/* Action Cards */
+.action-card {
+  background: #0b1216;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid #2a3942;
+}
+
+.action-card h3 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #e9edef;
+}
+
+.action-card p {
+  margin: 0 0 0.75rem 0;
+  color: #8696a0;
+  line-height: 1.4;
+  font-size: 0.85rem;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #8696a0;
+  font-size: 0.85rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #2a3942;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: #0b1216;
+  color: #e9edef;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #00a884;
+  box-shadow: 0 0 0 2px rgba(0, 168, 132, 0.2);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #2a3942;
+  transition: 0.2s;
+  border-radius: 34px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.2s;
+  border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+  background-color: #00a884;
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(16px);
+}
+
+/* Buttons */
+.btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  height: 40px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.btn-primary {
+  background: #00a884;
+  color: #0b1216;
+  font-weight: 500;
+}
+
+.btn-secondary {
+  background: #2a3942;
+  color: #e9edef;
+}
+
+/* Session Items */
+.session-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #2a3942;
+}
+
+.session-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #8696a0;
+}
+
+.session-info span {
+  font-size: 0.75rem;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Checkbox styles */
+.form-group.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-group.checkbox input[type="checkbox"] {
+  width: auto;
+  height: auto;
+}
+
+/* Warning and danger cards */
+.action-card.warning {
+  border-left: 6px solid #ff9800;
+}
+
+.action-card.danger {
+  border-left: 6px solid #f15e6c;
+}
+
+/* Select multiple styles */
+.deletion-select {
+  height: auto;
+  min-height: 100px;
+}
+
+.deletion-select option {
+  padding: 0.4rem;
+}
+
+/* No items messages */
+.no-sessions, .no-data-types {
+  color: #8696a0;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .account-management {
+    padding: 1rem;
+  }
+  
+  .account-header h2 {
+    font-size: 1.1rem;
+  }
+  
+  .account-tabs button {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.6rem;
+  }
+  
+  .action-card h3 {
+    font-size: 0.9rem;
+  }
+  
+  .action-card p {
+    font-size: 0.75rem;
+  }
+  
+  .form-group label,
+  .form-group input,
+  .form-group select,
+  .btn {
+    font-size: 0.75rem;
+    height: 36px;
+    padding: 0.4rem 0.6rem;
+  }
+  
+  .toggle-switch {
+    width: 30px;
+    height: 16px;
+  }
+  
+  .toggle-slider:before {
+    height: 12px;
+    width: 12px;
+  }
+  
+  input:checked + .toggle-slider:before {
+    transform: translateX(12px);
+  }
+}
+
+@media (max-width: 480px) {
+  .account-management {
+    padding: 0.75rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .btn:last-child {
+    margin-bottom: 0;
+  }
+} 

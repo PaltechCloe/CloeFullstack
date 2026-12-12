@@ -1,0 +1,340 @@
+/* ===== MOBILE BOTTOM NAV ===== */
+.mobile-bottom-navConnect {
+  position: fixed;
+  bottom: max(env(safe-area-inset-bottom, 0px), 28px);
+  left: 0;
+  right: 0;
+  height: 60px;
+  padding-bottom: 0;
+  box-sizing: border-box;
+  background-color: #111820 !important;
+  display: flex;
+  z-index: 100;
+}
+
+.mobile-tabConnect {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #e9edef;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  position: relative;
+  border: none;
+}
+
+.mobile-tabConnect.active {
+  color: #00a884;
+}
+
+.mobile-tabConnect.active svg,
+.mobile-tabConnect.active img,
+.mobile-tabConnect.active .mobile-tab-labelConnect {
+  color: #00a884;
+}
+
+.mobile-tabConnect:hover {
+  color: #e9edef;
+}
+
+.mobile-tabConnect svg,
+.mobile-tabConnect img {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 3px;
+}
+
+.mobile-tabConnect span {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .desktop-sidebarConnect.expanded {
+    width: 220px;
+  }
+  .connect-me-containerConnect:has(.desktop-sidebarConnect.expanded) .main-contentConnect,
+  .desktop-sidebarConnect.expanded ~ .main-contentConnect {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .desktop-sidebarConnect.expanded {
+    width: 200px;
+  }
+  .connect-me-containerConnect:has(.desktop-sidebarConnect.expanded) .main-contentConnect,
+  .desktop-sidebarConnect.expanded ~ .main-contentConnect {
+    margin-left: 200px;
+    width: calc(100% - 200px);
+  }
+}
+
+@media (max-width: 768px) {
+  .connect-me-containerConnect {
+    flex-direction: column;
+    background-color: #111820;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+
+  .connect-me-containerConnect:has(.profile-contentConnect) {
+    padding-top: 0;
+  }
+
+  .desktop-sidebarConnect,
+  .app-headerConnect {
+    display: none !important;
+  }
+
+  .main-contentConnect {
+    margin-left: 0 !important;
+    width: 100% !important;
+    background-color: #111820;
+    padding: 0;
+  }
+
+  .tab-contentConnect,
+  .chatme-chat-list-containerConnect {
+    background-color: #111820;
+    padding-top: 0;
+  }
+
+  .chatme-headerConnect {
+    padding: 16px 20px;
+    margin-top: 0;
+  }
+
+  .mobile-bottom-navConnect {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatme-headerConnect {
+    padding: 12px 16px;
+  }
+
+  .chatme-search-inputConnect {
+    max-width: 120px;
+  }
+
+  .chatme-search-inputConnect:focus {
+    max-width: 140px;
+  }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555555;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+
+/* Chat-list page styles */
+/* Add these styles to your existing ChatMe.css file */
+
+/* Main ChatMe Container for Layout Control */
+.chatme-main-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background-color: #111820;
+}
+
+/* Desktop View: Side-by-side layout */
+.chatme-main-container.desktop-view {
+  flex-direction: row;
+}
+
+/* Mobile View: Full height, stack vertically if needed */
+.chatme-main-container.mobile-view {
+  flex-direction: column;
+}
+
+/* ChatList Styles - Base (desktop-focused) */
+.chatme-chat-list {
+  width: 30%;
+  min-width: 380px;
+  max-width: 440px;
+  height: 100%;
+  background-color: #111820;
+  /* Solid background for visibility */
+  border-right: 1px solid #2a3942;
+  /* Visible border for separation on desktop */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+  /* Smooth slide on mobile */
+}
+
+/* MOBILE-SPECIFIC OVERRIDES: Full width for chatlist on small screens */
+@media (max-width: 768px) {
+  .chatme-main-container.mobile-view .chatme-chat-list {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    position: fixed !important;
+    /* top: 12% !important; */
+    left: 0;
+    z-index: 10;
+    transform: translateX(0);
+    /* Start visible */
+    border-right: none !important;
+    /* No border on mobile */
+    background-color: #111820;
+    /* Solid background to cover full width */
+  }
+
+  /* When chat selected on mobile, slide/hide chatlist */
+  .chatme-main-container.mobile-view:has(.chatme-chat-window.full-width) .chatme-chat-list {
+    transform: translateX(-100%) !important;
+  }
+
+  /* Ensure chat window takes full space on mobile */
+  .chatme-main-container.mobile-view .chatme-chat-window.full-width {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    height: 100vh;
+  }
+}
+
+/* Fallback: On mobile, when chat is selected, hide ChatList with transform */
+.chatme-main-container.mobile-view .chatme-chat-list {
+  transform: translateX(-100%);
+}
+
+/* Chat Window Styles for Side-by-Side */
+.chatme-chat-window {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #111820;
+  /* Match your chat background */
+}
+
+/* Full width on mobile */
+.chatme-chat-window.full-width {
+  width: 100%;
+}
+
+/* Side-by-side on desktop */
+.chatme-chat-window.side-by-side {
+  width: 70%;
+  min-width: 0;
+  /* Allow flex shrink */
+  border-left: 1px solid #2a3942;
+  /* Subtle divider */
+}
+
+/* Ensure Chat component fills the window */
+.chatme-chat-window .whatsapp-chat-container {
+  height: 100vh;
+  /* Full viewport height */
+  position: relative;
+}
+
+/* Hide ChatList on mobile when chat selected (via parent class) */
+.chatme-main-container.mobile-view:has(.chatme-chat-window.full-width) .chatme-chat-list {
+  display: none;
+  /* Fully hide after animation for perf */
+}
+
+/* FAB positioning adjustments */
+.chatme-main-container.desktop-view .chatme-fab {
+  position: absolute;
+  bottom: 70px;
+  right: 20px;
+  /* Position in chatlist area */
+  z-index: 110;
+  text-align: center;
+  background-color: #083f5e2f;
+  font-size: larger;
+  border-radius: 50;
+}
+
+/* On mobile, FAB only shows when no chat selected */
+.chatme-main-container.mobile-view .chatme-fab {
+  position: fixed;
+  bottom: 84px;
+  right: 20px;
+  z-index: 110;
+  text-align: center;
+  background-color: #083f5e2f;
+  font-size: larger;
+  border-radius: 50;
+}
+
+/* In-folder FAB should sit at bottosm-right of the list pane on desktop */
+.chatme-chat-list .in-folder-fab {
+  position: absolute;
+  right: 16px;
+  bottom: 70px;
+  z-index: 1010;
+}
+
+/* On mobile, make it fixed like other FABs */
+@media (max-width: 768px) {
+  .in-folder-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 80px;
+    z-index: 110;
+  }
+}
+
+
+/* Responsive: On very small desktop, adjust widths */
+@media (min-width: 1200px) {
+  .chatme-chat-list {
+    max-width: 500px;
+  }
+
+  .chatme-chat-window.side-by-side {
+    width: 70%;
+  }
+}
+
+@media (max-width: 768px) {
+  .chatme-main-container.mobile-view .chatme-chat-list {
+    width: 100%;
+    min-width: 100%;
+    /* override fixed desktop width */
+    max-width: 100%;
+    transform: translateX(0);
+    /* visible by default */
+    top: calc(env(safe-area-inset-top, 0px) - 32px);
+    bottom: calc(60px + max(env(safe-area-inset-bottom, 0px), 28px));
+    height: auto;
+    left: 0;
+    z-index: 10;
+  }
+
+}
+
