@@ -11,10 +11,10 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: transparent;
+  background-color: #0b1216;
   color:#0eecc0;
   border: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -30,15 +30,15 @@
 
 .fab-main.open {
   transform: rotate(45deg);
-  background-color: transparent;
+  background-color: #0b1216;
 }
 
 .fab-main.open:hover {
-  background-color: transparent;
+  background-color: #0b1216;
 }
 
 .fab-main:active {
-  background-color: transparent;
+  background-color: #0b1216;
 }
 
 .fab-menu {
@@ -64,7 +64,7 @@
   display: flex;
   align-items: center;
   padding: 10px 12px;
-  background: none;
+  background: #2a3942;
   border: none;
   cursor: pointer;
   text-align: left;
@@ -726,8 +726,7 @@
 }
 
 /* === Dark Theme Support === */
-@media (prefers-color-scheme: dark) {
-  :root {
+:root {
     --chatlock-bg: #1e1e1e;
     --chatlock-text: #f1f1f1;
     --chatlock-muted: #aaa;
@@ -738,7 +737,6 @@
     --chatlock-accent-hover: #1eb15a;
     --chatlock-error: #ff5c5c;
   }
-}
 
 /* === Animations === */
 @keyframes slideUp {

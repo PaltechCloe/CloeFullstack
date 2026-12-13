@@ -24,22 +24,20 @@
 }
 
 .settings-headerprof {
-  position: relative;
-  min-height: 56px;
-  padding: 24px 16px 12px;
+  min-height: 64px;
+  padding: 12px 16px;
   background-color: #111820;
   text-decoration: none !important;
   border: none !important;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  gap: 12px;
 }
 
 .profile-page-backprof {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
+  transform: translateY(12px);
   width: 36px;
   height: 36px;
   padding: 6px;
@@ -69,6 +67,7 @@
   font-weight: 550;
   color: #e9edef;
   margin-top: 0;
+  transform: translateY(12px);
 }
 
 .profile-header-sectionprof {
@@ -221,8 +220,10 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  box-sizing: border-box;
   background: #111820;
   height: 100%;
+  padding-top: 24px;
   overflow: hidden; /* Changed from auto to hidden */
   position: relative;
 }
@@ -314,6 +315,128 @@
   margin: 0 16px;
 }
 
+.profile-theme-settings {
+  width: 100%;
+  max-width: 720px;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 8px 24px;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.profile-theme-option {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.profile-theme-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.profile-theme-copy strong {
+  color: #e9edef;
+  font-size: 13px;
+}
+
+.profile-theme-copy span {
+  color: #8696a0;
+  font-size: 12px;
+}
+
+.profile-theme-option input {
+  display: block;
+  width: 18px;
+  height: 18px;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  flex: 0 0 18px;
+  margin: 0;
+  appearance: none;
+  border: 1px solid #87939b;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform .16s ease;
+}
+
+.profile-theme-option input:checked {
+  border-color: #87939b;
+  background: #16875d;
+  transform: scale(1.2);
+}
+
+.profile-theme-option input:focus-visible {
+  outline: 2px solid #35c99a;
+  outline-offset: 3px;
+}
+
+:root[data-theme="light"] .profile-managementprof,
+:root[data-theme="light"] .profile-sidebarprof,
+:root[data-theme="light"] .profile-contentprof,
+:root[data-theme="light"] .settings-headerprof,
+:root[data-theme="light"] .profile-header-sectionprof,
+:root[data-theme="light"] .tab-contentprof,
+:root[data-theme="light"] .mobile-content-headerprof {
+  background: #f5f7f8;
+  color: #17212b;
+}
+
+:root[data-theme="light"] .settings-headerprof h2,
+:root[data-theme="light"] .profile-header-nameprof,
+:root[data-theme="light"] .profile-tabprof,
+:root[data-theme="light"] .mobile-content-titleprof,
+:root[data-theme="light"] .profile-theme-copy strong {
+  color: #17212b;
+}
+
+:root[data-theme="light"] .profile-tabprof.activeprof {
+  background: #e8f6ef;
+  color: #087f5b;
+}
+
+:root[data-theme="light"] .profile-header-phoneprof,
+:root[data-theme="light"] .profile-header-bioprof,
+:root[data-theme="light"] .tab-subtitleprof,
+:root[data-theme="light"] .profile-theme-copy span,
+:root[data-theme="light"] .profile-theme-option,
+:root[data-theme="light"] .profile-contentprof .account-management .account-tabs button,
+:root[data-theme="light"] .profile-contentprof .privacy-management .privacy-tabs button,
+:root[data-theme="light"] .profile-contentprof .account-management .action-card p,
+:root[data-theme="light"] .profile-contentprof .privacy-management .setting-info p,
+:root[data-theme="light"] .profile-contentprof .chats-settings-container .settings-content p,
+:root[data-theme="light"] .profile-contentprof .profile-info-container .field-value,
+:root[data-theme="light"] .profile-contentprof .profile-info-container .field-icon,
+:root[data-theme="light"] .section-icon {
+  color: #53636d;
+}
+
+:root[data-theme="light"] .profile-contentprof .account-management .action-card h3,
+:root[data-theme="light"] .profile-contentprof .privacy-management .setting-info h3,
+:root[data-theme="light"] .profile-contentprof .chats-settings-container .settings-content h3,
+:root[data-theme="light"] .profile-contentprof .profile-info-container .field-content label,
+:root[data-theme="light"] .profile-contentprof .profile-info-container .profile-field.email-field .field-content label {
+  color: #17212b;
+}
+
+:root[data-theme="light"] .profile-contentprof .profile-info-container .profile-input,
+:root[data-theme="light"] .profile-contentprof .profile-info-container .profile-textarea {
+  background: #ffffff;
+  color: #17212b;
+  box-shadow: inset 0 0 0 1px #cbd5da;
+}
+
+:root[data-theme="light"] .profile-contentprof .profile-info-container .profile-input::placeholder,
+:root[data-theme="light"] .profile-contentprof .profile-info-container .profile-textarea::placeholder {
+  color: #53636d;
+}
+
 /* Mobile styles */
 @media (max-width: 768px) {
   .profile-managementprof {
@@ -335,6 +458,8 @@
     top: 0;
     z-index: 10;
     transform: translateX(-100%);
+    box-sizing: border-box;
+    padding-top: 16px;
     overflow: hidden; /* Added to prevent scrolling */
   }
   
@@ -344,9 +469,20 @@
   
   .profile-contentprof {
     width: 100%;
-    height: 100%;
-    padding: 0;
+    height: auto;
+    min-height: 0;
+    padding: 24px 0 0;
     background-color: #111820;
+  }
+
+  .profile-contentprof > .account-management,
+  .profile-contentprof > .privacy-management,
+  .profile-contentprof > .chats-settings-container,
+  .profile-contentprof > .profile-info-container,
+  .profile-contentprof > .settings-page-content,
+  .profile-contentprof > .apps-settings-content {
+    height: auto;
+    max-height: none;
   }
   
   .profile-header-sectionprof {
@@ -795,7 +931,7 @@
   padding: 8px 24px 25px;
   overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: none;
   -webkit-overflow-scrolling: touch;
   scrollbar-gutter: stable;
   box-sizing: border-box;
@@ -869,7 +1005,7 @@
     min-height: 0;
     padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: none;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -906,7 +1042,7 @@
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: none;
   -webkit-overflow-scrolling: touch;
   scrollbar-gutter: stable;
 }

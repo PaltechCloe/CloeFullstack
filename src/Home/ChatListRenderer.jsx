@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 
-import "./Home.css";
 import { db } from '../supabase/index.js';
 import {
   collection,
@@ -24,7 +23,7 @@ import {
 import { FiArrowLeft } from 'react-icons/fi';
 
 import PropTypes from 'prop-types';
-import { FiSearch, FiX, FiTrash2, FiLock, FiBell, FiWifiOff } from 'react-icons/fi';
+import { FiX, FiTrash2, FiLock, FiBell, FiWifiOff } from 'react-icons/fi';
 import { BiArchiveIn, BiArchiveOut } from 'react-icons/bi';
 import { ChatItem } from '../Chat/ChatItem';
 
@@ -57,11 +56,11 @@ export const ChatList = ({
   activeTab,
   activeFolderName,
   onAddToFolders,
+  onProfileClick,
+  user,
 }) => {
   const [showChatOptions, setShowChatOptions] = useState(null);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchInputRef = useRef(null);
-  const [searchFocused, setSearchFocused] = useState(false);
   const [selectedUserIds, setSelectedUserIds] = useState([]);
   const [isSelectionMode, setIsSelectionMode] = useState(false);
   const [showBatchDeleteConfirm, setShowBatchDeleteConfirm] = useState(false);
@@ -71,10 +70,6 @@ export const ChatList = ({
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   
   const currentUserUid = currentUser?.uid;
-
-  useEffect(() => {
-    if (isSearchOpen) searchInputRef.current?.focus();
-  }, [isSearchOpen]);
 
   const archivedUsersCount = useMemo(() => {
     return chats.filter((chat) => chat.isArchived).length;
@@ -372,7 +367,7 @@ export const ChatList = ({
       return 'Search folders ...';
     }
     if (showArchived) return 'Search archived ...';
-    return 'Search chat ...';
+    return 'Search chats...';
   }, [activeTab, showArchived, activeFolderName]);
 
   // Handle chat options
@@ -409,13 +404,14 @@ export const ChatList = ({
   const view = {
     isSelectionMode, selectedUserIds, onAddToFolders, onArchive, onDelete,
     setIsSelectionMode, setSelectedUserIds, setShowBatchDeleteConfirm, cancelSelection,
-    notificationCount, setShowNotificationModal, isSearchOpen, searchInputRef, searchPlaceholder,
-    searchQuery, setSearchQuery, setSearchFocused, setIsSearchOpen, showArchived, setShowArchived,
+    notificationCount, setShowNotificationModal, searchInputRef, searchPlaceholder,
+    searchQuery, setSearchQuery, showArchived, setShowArchived,
     onShowAll, activeTab, hasFolders, onShowFolders, activeFolderName, hasArchivedChats, isOnline,
     isLoading, filteredChats, handleChatItemClick, onAvatarClick, handleOptionsClick, showChatOptions,
     onUnarchive, onToggleMute, onTogglePin, db, doc, updateDoc,
     serverTimestamp, currentUserUid, handleLongPress, handleSelect, selectedChat,
     showBatchDeleteConfirm, showNotificationModal, notifications, addUserToChatList, markAsSeen,
+    onProfileClick, user,
   };
   return <ChatListView view={view} />;
 };
@@ -443,4 +439,7 @@ ChatList.propTypes = {
   hasArchivedChats: PropTypes.bool,
   activeFolderName: PropTypes.string,
   onAddToFolders: PropTypes.func,
+  onProfileClick: PropTypes.func,
+  user: PropTypes.object,
+  isMobileView: PropTypes.bool,
 };

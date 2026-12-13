@@ -1,4 +1,3 @@
-import React from 'react';
 import { List, MagnifyingGlass } from 'phosphor-react';
 
 export const HomePageLayout = ({
@@ -15,7 +14,6 @@ export const HomePageLayout = ({
   selectedChat,
   setSearchQuery,
   tabs,
-  user,
 }) => (
   <div className={`connect-me-containerConnect ${isMobile ? 'mobile-viewConnect' : ''}`}>
     <div className="stars-containerConnect">
@@ -95,41 +93,15 @@ export const HomePageLayout = ({
     <main className="main-contentConnect">{children}</main>
 
     {isMobile && activeTab !== 'ChatView' && activeTab !== 'Profile' && activeTab !== 'Settings' && !isGroupViewActive && (
-      <nav className="mobile-bottom-navConnect">
-        {tabs.filter(tab => tab.key !== 'Settings').map(tab => (
+      <nav className="mobile-tabsConnect" aria-label="Main navigation">
+        {tabs.filter(tab => tab.key === 'Chats' || tab.key === 'Groups').map(tab => (
           <button
             key={tab.key}
             className={`mobile-tabConnect ${activeTab === tab.key ? 'active' : ''}`}
             onClick={() => onTabClick(tab.key)}
+            type="button"
           >
-            {React.cloneElement(tab.key === 'Profile' ? (
-              user?.avatar ? (
-                <img
-                  src={user.avatar}
-                  alt={user.name || 'User'}
-                  style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover' }}
-                  onError={(event) => {
-                    event.target.onerror = null;
-                    event.target.src = `https://ui-avatars.com/api/?name=${user?.name ? user.name.charAt(0) : 'U'}&background=4285F4&color=fff&size=64`;
-                  }}
-                />
-              ) : (
-                <div style={{
-                  width: '28px',
-                  height: '28px',
-                  borderRadius: '50%',
-                  backgroundColor: '#4285F4',
-                  color: 'white',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 'bold',
-                  fontSize: '14px',
-                }}>
-                  {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
-                </div>
-              )
-            ) : tab.icon, { size: 28 })}
+            <span className="mobile-tab-iconConnect" aria-hidden="true">{tab.icon}</span>
             <span className="mobile-tab-labelConnect">{tab.label}</span>
           </button>
         ))}

@@ -1,8 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { 
-  FiSun, 
-  FiMoon, 
   FiSettings, 
   FiTrash2,
   FiDownload,
@@ -12,7 +10,6 @@ import "./ChatMenu.css";
 
 export const ChatMenu = ({
   currentTheme = 'dark',
-  toggleTheme,
   setShowSettings,
   setShowClearChatConfirm,
   exportChat,
@@ -25,11 +22,9 @@ export const ChatMenu = ({
 }) => {
   if (!showChatMenu) return null;
   
-  const menuStyle = {
-    backgroundColor: '#0b1216',
-    border: 'none',
-    color: '#e9edef'
-  };
+  const menuStyle = currentTheme === 'light'
+    ? { backgroundColor: '#fff', border: '1px solid #e1e4e6', color: '#3d4a52' }
+    : { backgroundColor: '#0b1216', border: 'none', color: '#e9edef' };
 
   const handleWallpaperSelect = () => {
     setShowWallpaper(true);
@@ -44,27 +39,6 @@ export const ChatMenu = ({
   return (
     <div className="chat-menu-container">
       <div className="chat-menu" style={menuStyle}>
-        {/* Theme toggle */}
-        <button 
-          className="menu-item"
-          onClick={() => {
-            toggleTheme();
-            setShowChatMenu(false);
-          }}
-          aria-label={`Switch to ${currentTheme === 'light' ? 'dark' : 'light'} mode`}
-        >
-          <span className="menu-item-icon">
-            {currentTheme === 'light' ? (
-              <FiMoon color="#8696a0" />
-            ) : (
-              <FiSun color="#00a884" />
-            )}
-          </span>
-          <span className="menu-item-text">
-            {currentTheme === 'light' ? 'Dark Mode' : 'Light Mode'}
-          </span>
-        </button>
-        
         {/* Wallpaper options */}
         <button 
           className="menu-item"
@@ -141,8 +115,7 @@ export const ChatMenu = ({
 };
 
 ChatMenu.propTypes = {
-  currentTheme: PropTypes.string,
-  toggleTheme: PropTypes.func.isRequired,
+  currentTheme: PropTypes.oneOf(['light', 'dark']),
   setShowSettings: PropTypes.func.isRequired,
   setShowClearChatConfirm: PropTypes.func.isRequired,
   exportChat: PropTypes.func.isRequired,

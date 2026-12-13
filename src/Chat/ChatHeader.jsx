@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FiArrowLeft, FiMoreVertical } from 'react-icons/fi';
 import { ChatMenu } from './ChatMenu';
 import './ChatHeader.css';
@@ -8,7 +8,6 @@ export const ChatHeader = ({
   isTyping = false,
   isOnline = false,
   currentTheme = 'dark',
-  setCurrentTheme,
   setShowSettings,
   setShowClearChatConfirm,
   exportChat,
@@ -21,8 +20,22 @@ export const ChatHeader = ({
   scrollToBottom,
 }) => {
   const [showChatMenu, setShowChatMenu] = useState(false);
+  const chatMenuContainerRef = useRef(null);
   const name = contact.name || 'Unknown contact';
   const avatar = contact.avatar || contact.profilePicture;
+
+  useEffect(() => {
+    if (!showChatMenu) return undefined;
+
+    const handleOutsidePointerDown = (event) => {
+      if (!chatMenuContainerRef.current?.contains(event.target)) {
+        setShowChatMenu(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handleOutsidePointerDown);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointerDown);
+  }, [showChatMenu]);
 
   return (
     <header className="chatHeader-header">
@@ -62,7 +75,7 @@ export const ChatHeader = ({
           </div>
         </div>
       </div>
-      <div className="chatHeader-chatMenuContainer">
+      <div className="chatHeader-chatMenuContainer" ref={chatMenuContainerRef}>
         <button
           type="button"
           className="chatHeader-iconButton chatHeader-menuButton"
@@ -74,7 +87,6 @@ export const ChatHeader = ({
         </button>
         <ChatMenu
           currentTheme={currentTheme}
-          toggleTheme={setCurrentTheme}
           setShowSettings={setShowSettings}
           setShowClearChatConfirm={setShowClearChatConfirm}
           exportChat={exportChat}

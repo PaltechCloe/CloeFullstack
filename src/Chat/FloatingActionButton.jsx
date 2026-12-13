@@ -227,7 +227,7 @@ export const FloatingActionButton = ({
           onClick={toggleMenu}
           aria-label="Create new"
         >
-          {isOpen ? <FiX /> :  '+' }
+          {isOpen ? <FiX /> : <FiPlus size={24} strokeWidth={3} />}
         </button>
       </div>
 

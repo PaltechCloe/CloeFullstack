@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChatCircleText, Gear, Users } from 'phosphor-react';
+import { Gear, Users } from 'phosphor-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Chat } from '../Chat/Chat';
 import { ChatListContent } from './HomeChatList';
@@ -9,6 +9,18 @@ import { Settings } from '../Settings/Settings';
 import { MyGroups } from '../Group/MyGroups';
 import { auth } from '../supabase/index.js';
 import './Home.css';
+
+const getSystemTheme = () => {
+  try {
+    if (typeof window.AndroidMessages?.isSystemDarkMode === 'function') {
+      return window.AndroidMessages.isSystemDarkMode() ? 'dark' : 'light';
+    }
+  } catch (error) {
+    console.warn('Unable to read the Android system theme:', error);
+  }
+
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
 
 export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
   const [activeTab, setActiveTab] = useState('Chats');
@@ -30,6 +42,32 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
       return initialUser || {};
     }
   });
+  const [systemTheme, setSystemTheme] = useState(getSystemTheme);
+  const themeMode = ['system', 'light', 'dark'].includes(user.theme) ? user.theme : 'system';
+  const currentTheme = themeMode === 'system' ? systemTheme : themeMode;
+
+  useEffect(() => {
+    const colorScheme = window.matchMedia?.('(prefers-color-scheme: dark)');
+    const updateSystemTheme = () => setSystemTheme(getSystemTheme());
+
+    colorScheme?.addEventListener?.('change', updateSystemTheme);
+    window.addEventListener('systemthemechanged', updateSystemTheme);
+    updateSystemTheme();
+
+    return () => {
+      colorScheme?.removeEventListener?.('change', updateSystemTheme);
+      window.removeEventListener('systemthemechanged', updateSystemTheme);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = currentTheme;
+    document.documentElement.style.colorScheme = currentTheme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      currentTheme === 'light' ? '#f5f7f8' : '#111820'
+    );
+  }, [currentTheme]);
 
   useEffect(() => {
     if (!hasInitializedHomeRoute.current) {
@@ -142,7 +180,15 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
   };
 
   const tabs = [
-    { key: 'Chats', icon: <ChatCircleText size={24} />, label: 'Chats' },
+    {
+      key: 'Chats',
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z" />
+        </svg>
+      ),
+      label: 'Chats'
+    },
     { key: 'Groups', icon: <Users size={24} />, label: 'Groups' },
     { key: 'Settings', icon: <Gear size={24} />, label: 'Settings' },
     {
@@ -179,6 +225,7 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
           <div className="tab-contentConnect chatme-chat-list-containerConnect">
             <ChatListContent
               onChatSelect={handleChatSelect}
+              onProfileClick={() => handleTabClick('Profile')}
               searchQuery={searchQuery}
               isMobileView={isMobile}
               user={user}
@@ -199,6 +246,7 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
           <div className="tab-contentConnect profile-contentConnect">
             <Profile
               user={user}
+              resolvedTheme={currentTheme}
               onUserUpdate={handleUserUpdate}
               isMobileView={isMobile}
               initialTab={'profile'}
@@ -222,6 +270,7 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
           <div className="tab-contentConnect chat-view-contentConnect">
             {selectedChat && (
               <Chat
+                theme={currentTheme}
                 initialMessages={selectedChat.messages}
                 currentUser={{
                   id: selectedChat.currentUserUid || auth.currentUser?.uid || user.uid || user.id,

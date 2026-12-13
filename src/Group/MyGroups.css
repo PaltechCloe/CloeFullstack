@@ -236,17 +236,24 @@
 .group-item {
   display: flex;
   align-items: center;
+  width: calc(100% - 20px);
+  box-sizing: border-box;
+  margin: 4px 10px;
   padding: 12px 100px 12px 24px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
-  background-color: transparent;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
-  margin-bottom: 4px;
+  border: 1px solid rgb(64 113 96 / 48%);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #192820 0%, #14231f 100%);
+  box-shadow: 0 5px 14px rgb(0 0 0 / 18%), inset 0 1px 0 rgb(255 255 255 / 2%);
 }
 
 .group-item:hover {
-  background-color: rgba(255, 255, 255, 0.02);
+  border-color: rgb(70 143 115 / 72%);
+  background: linear-gradient(135deg, #1d3028 0%, #182922 100%);
+  box-shadow: 0 7px 18px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 3%);
+  transform: translateY(-1px);
 }
 
 .group-item.unread .group-chat-name span {
@@ -822,187 +829,6 @@
 }
 
 /* Light Mode Styles - Updated search input */
-@media (prefers-color-scheme: light) {
-  .mygroups-main-container,
-  .group-list,
-  .group-view,
-  .group-empty-chat {
-    background-color: #f8f9fa;
-  }
-
-  .group-list {
-    border-right: 1px solid #dee2e6;
-  }
-
-  .group-view.side-by-side {
-    border-left: 1px solid #dee2e6;
-  }
-
-  .group-header,
-  .group-header-top {
-    background-color: #f8f9fa;
-  }
-
-  .group-header h2 {
-    color: #111827;
-  }
-
-  .group-search-input {
-    color: #374151;
-    border: 1px solid #dee2e6;
-  }
-
-  @media (min-width: 768px) {
-    .group-search-input {
-      background-color: #ffffff !important;
-    }
-  }
-
-  .group-search-input::placeholder {
-    color: #6b7280;
-  }
-
-  .group-search-input:focus {
-    border-color: #25D366;
-  }
-
-  .group-all-btn,
-  .group-archive-btn {
-    color: #25D366;
-  }
-
-  .group-all-btn:hover,
-  .group-archive-btn:hover {
-    background-color: rgba(37, 211, 102, 0.1);
-  }
-
-  .group-no-results {
-    background-color: #f8f9fa;
-    color: #6b7280;
-  }
-
-  .group-item {
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    margin-bottom: 4px;
-  }
-
-  .group-item:hover {
-    background-color: rgba(0, 0, 0, 0.02);
-  }
-
-  .group-item.pinned {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
-    border-left: 3px solid #25D366;
-    background: linear-gradient(90deg, rgba(37, 211, 102, 0.08) 0%, transparent 20%);
-    margin-bottom: 6px;
-  }
-
-  .group-item.pinned:hover {
-    background: linear-gradient(90deg, rgba(37, 211, 102, 0.12) 0%, rgba(0, 0, 0, 0.04) 20%);
-  }
-
-  .group-chat-name span {
-    color: #111827;
-  }
-
-  .group-message-text,
-  .group-mute-icon,
-  .group-status-icons {
-    color: #6b7280;
-  }
-
-  .group-unread-badge {
-    background-color: #25D366;
-  }
-
-  .group-empty-content h3 {
-    color: #111827;
-  }
-
-  .group-empty-content p,
-  .group-empty-icon {
-    color: #6b7280;
-  }
-
-  .group-menu-btn {
-    color: #6b7280;
-  }
-
-  .group-menu-btn:hover {
-    background-color: rgba(0, 0, 0, 0.05);
-    color: #111827;
-  }
-
-  .group-timestamp {
-    color: #6b7280;
-  }
-
-  .group-item:hover .group-timestamp {
-    color: #374151;
-  }
-
-  .group-context-menu {
-    background-color: #f8f9fa;
-    border-color: #e5e7eb;
-  }
-
-  .context-menu-item {
-    color: #111827;
-    border-bottom-color: #e5e7eb;
-  }
-
-  .context-menu-item:hover {
-    background-color: rgba(0, 0, 0, 0.05);
-  }
-
-  .context-menu-item.delete {
-    color: #dc2626;
-  }
-
-  .context-menu-item.delete:hover {
-    background-color: rgba(220, 38, 38, 0.1);
-  }
-
-  .confirm-modal {
-    background-color: #f8f9fa;
-    color: #111827;
-    border-color: #e5e7eb;
-  }
-
-  .confirm-modal p {
-    color: #111827;
-  }
-
-  .confirm-buttons button:first-child {
-    background-color: #f3f4f6;
-    color: #111827;
-  }
-
-  .confirm-buttons button:first-child:hover {
-    background-color: #e5e7eb;
-  }
-
-  .delete-btn {
-    background-color: #dc2626;
-    color: white;
-  }
-
-  .delete-btn:hover {
-    background-color: #b91c1c;
-  }
-
-  .group-list::-webkit-scrollbar-track {
-    background: #f8f9fa;
-  }
-
-  .group-list::-webkit-scrollbar-thumb {
-    background: #d1d5db;
-  }
-
-  .group-list::-webkit-scrollbar-thumb:hover {
-    background: #9ca3af;
-  }
-}
 
 /* Skeleton Loading Styles */
 .group-item.skeleton .skeleton-text,

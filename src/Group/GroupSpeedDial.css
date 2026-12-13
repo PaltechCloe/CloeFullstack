@@ -732,8 +732,7 @@
 }
 
 /* === Dark Theme Support === */
-@media (prefers-color-scheme: dark) {
-  :root {
+:root {
     --chatlock-bg: #1e1e1e;
     --chatlock-text: #f1f1f1;
     --chatlock-muted: #aaa;
@@ -744,7 +743,6 @@
     --chatlock-accent-hover: #1eb15a;
     --chatlock-error: #ff5c5c;
   }
-}
 
 /* === Animations === */
 @keyframes slideUp {

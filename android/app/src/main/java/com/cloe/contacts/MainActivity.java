@@ -266,7 +266,7 @@ public final class MainActivity extends FragmentActivity {
             }
         });
         rootLayout = new FrameLayout(this);
-        rootLayout.setBackgroundColor(getAppCanvasColor());
+        rootLayout.setBackgroundColor(Color.TRANSPARENT);
         rootLayout.addView(webView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
@@ -377,13 +377,11 @@ public final class MainActivity extends FragmentActivity {
 
     private void applySystemTheme() {
         boolean dark = isSystemDarkMode();
-        int canvasColor = getAppCanvasColor();
-        int navigationBarColor = Color.TRANSPARENT;
         Window window = getWindow();
         View decorView = window.getDecorView();
-        decorView.setBackgroundColor(canvasColor);
+        decorView.setBackgroundColor(Color.TRANSPARENT);
         window.setStatusBarColor(Color.TRANSPARENT);
-        window.setNavigationBarColor(navigationBarColor);
+        window.setNavigationBarColor(getAppCanvasColor());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.setStatusBarContrastEnforced(false);
             window.setNavigationBarContrastEnforced(false);
@@ -391,9 +389,8 @@ public final class MainActivity extends FragmentActivity {
 
         int flags = decorView.getSystemUiVisibility()
                 | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
-        int lightBarFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+            int lightBarFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
         decorView.setSystemUiVisibility(dark ? flags & ~lightBarFlags : flags | lightBarFlags);
     }
 
@@ -1139,6 +1136,35 @@ public final class MainActivity extends FragmentActivity {
                     startActivity(intent);
                 } catch (Exception exception) {
                     Log.e("Cloe", "Could not open the contact editor", exception);
+                }
+            });
+            return true;
+        }
+
+        @JavascriptInterface
+        public boolean openContact(String phone) {
+            if (phone == null || phone.trim().isEmpty()) return false;
+            Uri phoneLookupUri = Uri.withAppendedPath(
+                    ContactsContract.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(phone));
+            Uri contactUri;
+            String[] columns = {
+                    ContactsContract.PhoneLookup._ID,
+                    ContactsContract.Contacts.LOOKUP_KEY
+            };
+            try (Cursor cursor = getContentResolver().query(phoneLookupUri, columns, null, null, null)) {
+                if (cursor == null || !cursor.moveToFirst()) return false;
+                contactUri = ContactsContract.Contacts.getLookupUri(
+                        cursor.getLong(0), cursor.getString(1));
+            } catch (Exception exception) {
+                Log.e("Cloe", "Could not find contact details", exception);
+                return false;
+            }
+            if (contactUri == null) return false;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, contactUri));
+                } catch (Exception exception) {
+                    Log.e("Cloe", "Could not open contact details", exception);
                 }
             });
             return true;

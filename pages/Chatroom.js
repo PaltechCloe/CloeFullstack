@@ -21,7 +21,7 @@ function getAvatarColor(name) {
 let suppressMessageClickId = null;
 let suppressMessageClickUntil = 0;
 
-export function renderChatroom({ container, thread, escapeHtml, initials, formatMessageTime, selectedMessageIds, selectingMessages, onBack, onToggleRead, onToggleMessageSelection, onToggleMessage, onSelectAllMessages, onCopyMessages, onDeleteMessages, onCancelMessageSelection, onSendMessage, onAddContact }) {
+export function renderChatroom({ container, thread, escapeHtml, initials, formatMessageTime, selectedMessageIds, selectingMessages, onBack, onToggleRead, onToggleMessageSelection, onToggleMessage, onSelectAllMessages, onCopyMessages, onDeleteMessages, onCancelMessageSelection, onSendMessage, onAddContact, onOpenContact }) {
   if (!thread) {
     container.innerHTML = `<section class="conversation-empty"><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 11.5A5.5 5.5 0 0 1 13.5 6h21a5.5 5.5 0 0 1 5.5 5.5v16a5.5 5.5 0 0 1-5.5 5.5H22l-9 8v-8.5a5.5 5.5 0 0 1-5-5.5v-15.5Z"/><path d="M16 17h16M16 24h11"/></svg></div><h2>Your messages</h2><p>Choose a conversation or start a new one.</p></section>`;
     return;
@@ -44,7 +44,7 @@ export function renderChatroom({ container, thread, escapeHtml, initials, format
   const phoneLink = `sms:${encodeURIComponent(thread.phone)}`;
   const avatar = thread.canReply === false
       ? `<span class="avatar header-avatar no-reply-avatar" aria-label="Non-reply sender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"/></svg></span>`
-    : `<span class="avatar header-avatar" style="background:${escapeHtml(thread.color || getAvatarColor(thread.name))}" aria-label="Contact profile">${getAvatarContent(thread.name)}</span>`;
+    : `<button class="avatar header-avatar contact-avatar-button" id="contactAvatarButton" type="button" style="background:${escapeHtml(thread.color || getAvatarColor(thread.name))}" aria-label="Open contact details">${getAvatarContent(thread.name)}</button>`;
   const messages = thread.messages.map((message, index) => {
     const previous = thread.messages[index - 1];
     const showDate = !previous || new Date(previous.time).toDateString() !== new Date(message.time).toDateString();
@@ -76,6 +76,7 @@ export function renderChatroom({ container, thread, escapeHtml, initials, format
   ${canReply ? `<form class="composer" id="messageForm"><label class="visually-hidden" for="messageInput">Text message</label><textarea id="messageInput" rows="1" placeholder="Text message" maxlength="1000" enterkeyhint="send">${escapeHtml(thread.initialMessage || "")}</textarea><button class="send-button" type="submit" aria-label="Send message" title="Send"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></form>` : `<p class="composer-note">This sender does not accept replies.</p>`}`;
 
   container.querySelector("#backButton").addEventListener("click", onBack);
+  container.querySelector("#contactAvatarButton")?.addEventListener("click", () => onOpenContact(thread.phone));
   container.querySelector("#readStatusButton")?.addEventListener("click", onToggleRead);
   container.querySelector("#addContactButton")?.addEventListener("click", () => onAddContact(thread.phone));
   container.querySelector("#cancelSelectionButton")?.addEventListener("click", onCancelMessageSelection);

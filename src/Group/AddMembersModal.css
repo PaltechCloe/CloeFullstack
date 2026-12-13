@@ -191,8 +191,7 @@
 }
 
 /* Dark mode adjustments */
-@media (prefers-color-scheme: dark) {
-  .add-members-modal {
+.add-members-modal {
     --background-color: #2c2c2c;
     --header-background-color: #3a3a3a;
     --border-color: #4a4a4a;
@@ -209,25 +208,5 @@
     --disabled-button-background-color: #555;
     --input-background-color: #3a3a3a;
   }
-}
 
 /* Light mode adjustments */
-@media (prefers-color-scheme: light) {
-  .add-members-modal {
-    --background-color: #ffffff;
-    --header-background-color: #f8f9fa;
-    --border-color: #e0e0e0;
-    --border-color-light: #f0f0f0;
-    --text-color: #333333;
-    --primary-text-color: #212529;
-    --secondary-text-color: #6c757d;
-    --icon-color: #6c757d;
-    --placeholder-color: #adb5bd;
-    --hover-background-color: #f0f0f0;
-    --selected-item-background-color: #e9ecef;
-    --accent-color: #007bff;
-    --accent-color-dark: #0056b3;
-    --disabled-button-background-color: #cccccc;
-    --input-background-color: #f0f0f0;
-  }
-}

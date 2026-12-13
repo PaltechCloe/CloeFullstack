@@ -6,13 +6,14 @@ export const ChatListView = ({ view }) => {
   const {
     isSelectionMode, selectedUserIds, onAddToFolders, onArchive, onDelete,
     setIsSelectionMode, setSelectedUserIds, setShowBatchDeleteConfirm, cancelSelection,
-    notificationCount, setShowNotificationModal, isSearchOpen, searchInputRef, searchPlaceholder,
-    searchQuery, setSearchQuery, setSearchFocused, setIsSearchOpen, showArchived, setShowArchived,
+    notificationCount, setShowNotificationModal, searchInputRef, searchPlaceholder,
+    searchQuery, setSearchQuery, showArchived, setShowArchived,
     onShowAll, activeTab, hasFolders, onShowFolders, activeFolderName, hasArchivedChats, isOnline,
     isLoading, filteredChats, handleChatItemClick, onAvatarClick, handleOptionsClick, showChatOptions,
     onUnarchive, onToggleMute, onTogglePin, db, doc, updateDoc,
     serverTimestamp, currentUserUid, handleLongPress, handleSelect, selectedChat,
     showBatchDeleteConfirm, showNotificationModal, notifications, addUserToChatList, markAsSeen,
+    onProfileClick, user,
   } = view;
 
   return (
@@ -46,50 +47,47 @@ export const ChatListView = ({ view }) => {
                   <span className="notification-badge">{notificationCount}</span>
                 </button>
               )}
-              {isSearchOpen ? (
-                <>
-                  <input
-                    ref={searchInputRef}
-                    type="search"
-                    inputMode="search"
-                    enterKeyHint="search"
-                    placeholder={searchPlaceholder}
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        setSearchFocused(false);
-                        searchInputRef.current?.blur();
-                      }
+              <div className="chatme-search-field">
+                <FiSearch aria-hidden="true" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  inputMode="search"
+                  enterKeyHint="search"
+                  placeholder={searchPlaceholder}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      searchInputRef.current?.blur();
+                    }
+                  }}
+                  className="chatme-search-input"
+                  aria-label="Search chats"
+                />
+              </div>
+              <button
+                type="button"
+                className="chatme-profile-shortcut"
+                onClick={onProfileClick}
+                aria-label="Open profile"
+                title="Profile"
+              >
+                <span className="chatme-profile-shortcut-fallback" hidden={Boolean(user?.avatar)}>
+                  {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
+                </span>
+                {user?.avatar && (
+                  <img
+                    src={user.avatar}
+                    alt=""
+                    onError={(event) => {
+                      event.currentTarget.hidden = true;
+                      event.currentTarget.previousElementSibling.hidden = false;
                     }}
-                    className="chatme-search-input is-open"
-                    aria-label="Search chats"
                   />
-                  <button
-                    type="button"
-                    className="chatme-search-toggle"
-                    onClick={() => {
-                      setSearchQuery('');
-                      setIsSearchOpen(false);
-                    }}
-                    aria-label="Close search"
-                    title="Close search"
-                  >
-                    <FiX />
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  className="chatme-search-toggle"
-                  onClick={() => setIsSearchOpen(true)}
-                  aria-label="Open search"
-                  title="Search"
-                >
-                  <FiSearch />
-                </button>
-              )}
+                )}
+              </button>
             </div>
             <div className="chatme-header-buttons">
               <button
@@ -99,12 +97,13 @@ export const ChatListView = ({ view }) => {
                   if (typeof onShowAll === 'function') onShowAll();
                 }}
                 style={{
-                  borderBottom: (!showArchived && activeTab === 'all') ? '2px solid var(--accent, #00a884)' : '2px solid transparent',
-                  fontWeight: (!showArchived && activeTab === 'all') ? 600 : 500,
+                  borderBottom: 'none',
+                  textDecoration: 'none',
+                  fontWeight: 700,
                   color: (!showArchived && activeTab === 'all') ? 'var(--accent, #00a884)' : '#ffffff',
                 }}
               >
-                All
+                Chats
               </button>
               {hasFolders && (
                 <button

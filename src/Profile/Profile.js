@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import { MdCheck, MdClose, MdEdit, MdEmail, MdInfo, MdKeyboardArrowDown, MdLink, MdPerson, MdPhone, MdPhotoCamera } from 'react-icons/md';
+import { MdCheck, MdClose, MdDarkMode, MdEdit, MdEmail, MdInfo, MdKeyboardArrowDown, MdLink, MdPerson, MdPhone, MdPhotoCamera } from 'react-icons/md';
 import { Account } from "../Settings/Account";
 import { PrivacySettings } from "../Settings/PrivacySettings";
 import { ChatsSettings } from "../Settings/ChatsSettings";
@@ -237,7 +237,7 @@ const StatusMessage = ({ statusMessage, setStatusMessage }) => {
   );
 };
 
-export const Profile = ({ isMobileView, user: initialUser, onUserUpdate, initialTab, onBack }) => {
+export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark', onUserUpdate, initialTab, onBack }) => {
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('userProfile');
     const defaultUser = {
@@ -407,6 +407,12 @@ export const Profile = ({ isMobileView, user: initialUser, onUserUpdate, initial
     onUserUpdate(updatedUser);
   };
 
+  const handleThemeChange = (theme) => {
+    const updatedUser = { ...user, theme };
+    setUser(updatedUser);
+    onUserUpdate(updatedUser);
+  };
+
   const generateDefaultAvatar = () => {
     const initials = user.name 
       ? user.name.split(' ').map(n => n[0]).join('').toUpperCase()
@@ -556,6 +562,18 @@ export const Profile = ({ isMobileView, user: initialUser, onUserUpdate, initial
               <span className="tab-subtitleprof">Theme, wallpapers, chat history</span>
             </div>
           </button>
+
+          <button
+            className={`profile-tabprof ${activeTab === 'theme' ? 'activeprof' : ''}`}
+            onClick={() => handleTabChange('theme')}
+            aria-current={activeTab === 'theme'}
+          >
+            <div className="tab-icon-wrapperprof"><MdDarkMode aria-hidden="true" /></div>
+            <div className="tab-contentprof">
+              <span className="tab-titleprof">Theme</span>
+              <span className="tab-subtitleprof">Light and dark mode</span>
+            </div>
+          </button>
           
           <button 
             className={`profile-tabprof ${activeTab === 'notifications' ? 'activeprof' : ''}`}
@@ -624,6 +642,7 @@ export const Profile = ({ isMobileView, user: initialUser, onUserUpdate, initial
               {activeTab === 'account' && 'Account'}
               {activeTab === 'privacy' && 'Privacy'}
               {activeTab === 'chats' && 'Chats'}
+              {activeTab === 'theme' && 'Theme'}
               {activeTab === 'notifications' && 'Notifications'}
               {activeTab === 'app-lock' && 'App lock'}
               {activeTab === 'apps' && 'Apps'}
@@ -676,6 +695,13 @@ export const Profile = ({ isMobileView, user: initialUser, onUserUpdate, initial
                 onChange={handleChange}
               />
             )}
+            {activeTab === 'theme' && (
+              <ThemeSettings
+                user={user}
+                resolvedTheme={resolvedTheme}
+                onChange={handleThemeChange}
+              />
+            )}
             {activeTab === 'notifications' && (
               <NotificationsSettings 
                 user={user}
@@ -699,6 +725,7 @@ export const Profile = ({ isMobileView, user: initialUser, onUserUpdate, initial
 Profile.propTypes = {
   isMobileView: PropTypes.bool,
   user: PropTypes.object,
+  resolvedTheme: PropTypes.oneOf(['light', 'dark']),
   onUserUpdate: PropTypes.func,
   initialTab: PropTypes.string,
   onBack: PropTypes.func
@@ -707,7 +734,37 @@ Profile.propTypes = {
 Profile.defaultProps = {
   isMobileView: false,
   user: {},
+  resolvedTheme: 'dark',
   onUserUpdate: () => {},
   initialTab: undefined,
   onBack: undefined
+};
+
+const ThemeSettings = ({ user, resolvedTheme, onChange }) => {
+  const selectedTheme = ['system', 'light', 'dark'].includes(user.theme) ? user.theme : 'system';
+  const themeOptions = [
+    { value: 'system', label: 'System', description: `Automatically match your device (${resolvedTheme})` },
+    { value: 'light', label: 'Light', description: 'Always use light mode' },
+    { value: 'dark', label: 'Dark', description: 'Always use dark mode' }
+  ];
+
+  return (
+    <div className="profile-theme-settings">
+      {themeOptions.map((option) => (
+        <label className="profile-theme-option" key={option.value}>
+          <span className="profile-theme-copy">
+            <strong>{option.label}</strong>
+            <span>{option.description}</span>
+          </span>
+          <input
+            type="radio"
+            name="profile-theme"
+            value={option.value}
+            checked={selectedTheme === option.value}
+            onChange={() => onChange(option.value)}
+          />
+        </label>
+      ))}
+    </div>
+  );
 };

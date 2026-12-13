@@ -16,7 +16,7 @@ import { defaultChatWallpaper, defaultWallpapers } from '../Wallpapers/Wallpaper
 export const Chat = ({
   initialMessages = [],
   contact = { id: 'contact1', name: 'Contact', avatar: '', status: 'online', lastSeen: new Date(), role: 'user' },
-  theme = 'dark',
+  theme,
   enableFeatures = {},
   isMobileView = false,
   onBackClick,
@@ -25,7 +25,9 @@ export const Chat = ({
 }) => {
   const [currentUser, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [currentTheme, setCurrentTheme] = useState(theme);
+  const [currentTheme, setCurrentTheme] = useState(() =>
+    theme || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  );
   const [currentWallpaper, setCurrentWallpaper] = useState(() => {
     try {
       const savedWallpaper = localStorage.getItem('imo_current_wallpaper');
@@ -390,15 +392,6 @@ export const Chat = ({
     return () => unsubscribe();
   }, []);
 
-  // --------------------------------------------------------------
-  // Theme & misc helpers
-  // --------------------------------------------------------------
-  const toggleTheme = useCallback(() => {
-    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-    setCurrentTheme(newTheme);
-    localStorage.setItem('imo_chat_theme', newTheme);
-  }, [currentTheme]);
-
   const toggleNotificationSetting = useCallback(setting => {
     setSecuritySettings(prev => ({
       ...prev,
@@ -407,10 +400,25 @@ export const Chat = ({
   }, []);
 
   useEffect(() => {
-    if (!localStorage.getItem('imo_chat_theme')) {
-      localStorage.setItem('imo_chat_theme', 'dark');
+    if (theme === 'light' || theme === 'dark') {
+      setCurrentTheme(theme);
+      return;
     }
-  }, []);
+
+    const colorScheme = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!colorScheme) return;
+
+    const updateTheme = (event) => setCurrentTheme(event.matches ? 'dark' : 'light');
+    updateTheme(colorScheme);
+    const supportsEventListener = typeof colorScheme.addEventListener === 'function';
+    if (supportsEventListener) colorScheme.addEventListener('change', updateTheme);
+    else colorScheme.addListener?.(updateTheme);
+
+    return () => {
+      if (supportsEventListener) colorScheme.removeEventListener('change', updateTheme);
+      else colorScheme.removeListener?.(updateTheme);
+    };
+  }, [theme]);
 
   const isSelfChat = contact.id === 'yourself';
   const chatFeatures = {
@@ -540,7 +548,6 @@ export const Chat = ({
         testDeleteSingleMessage={testDeleteSingleMessage}
         exportChat={exportChat}
         scrollToBottom={scrollToBottom}
-        toggleTheme={toggleTheme}
         toggleNotificationSetting={toggleNotificationSetting}
         currentUser={currentUser}
         contact={contact}
@@ -611,7 +618,6 @@ Chat.propTypes = {
 
 Chat.defaultProps = {
   initialMessages: [],
-  theme: 'dark',
   isMobileView: false,
   onForegroundToast: () => {},
   onStatusUpdate: () => {},

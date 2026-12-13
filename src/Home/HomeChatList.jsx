@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 
-import "./Home.css";
 import { Chat } from '../Chat/Chat';
 import { auth, db } from '../supabase/index.js';
 import {
@@ -44,7 +43,7 @@ import { useHomeChatListActions } from "./useHomeChatListActions";
 
 import { getChatId } from "./chatListUtils";
 
-const ChatListContent = ({ onChatSelect = () => { }, searchQuery = '', isMobileView = false, user }) => {
+const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, searchQuery = '', isMobileView = false, user }) => {
   const [currentUser, setCurrentUser] = useState(null);
   
   // Compute yourselfChatId based on currentUser to ensure each user has unique self-chat
@@ -703,7 +702,7 @@ const ChatListContent = ({ onChatSelect = () => { }, searchQuery = '', isMobileV
   return (
       <div className={`chatme-main-container ${isMobileView ? 'mobile-view' : 'desktop-view'}`}>
         {!isMobileView || !selectedChat ? (
-          <div className="chatme-chat-list" style={{ position: 'relative' }}>
+          <div className="chatme-chat-list">
             {activeTab === 'all' ? (
               <ChatList
                 chats={chats.filter((c) => !allFolderMembers.has(c.uid))}
@@ -729,6 +728,8 @@ const ChatListContent = ({ onChatSelect = () => { }, searchQuery = '', isMobileV
                 onShowAll={() => setActiveTab('all')}
                 activeTab={activeTab}
                 onAddToFolders={openFolderPickerForChats}
+                onProfileClick={onProfileClick}
+                user={user}
               />
             ) : (selectedFolder || fromFolderId) ? (
               <>

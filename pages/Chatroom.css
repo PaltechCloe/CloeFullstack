@@ -13,6 +13,8 @@
 .conversation-header.is-selecting-messages .header-avatar,
 .conversation-header.is-selecting-messages .header-identity { display: none; }
 .header-avatar { width: 41px; height: 41px; font-size: 12px; }
+.contact-avatar-button { padding: 0; border: 0; cursor: pointer; }
+.contact-avatar-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .header-identity { display: grid; min-width: 0; gap: 3px; }
 .header-identity h2 { overflow: hidden; margin: 0; color: #1d2933; font: 700 13px "Manrope", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
 .header-identity a { color: #84909a; font-size: 10px; text-decoration: none; }
@@ -64,7 +66,7 @@
 .delete-confirm-actions { display: flex; justify-content: flex-end; gap: 9px; }
 .delete-confirm-actions button { min-height: 36px; padding: 0 13px; border: 1px solid #dfe5ea; border-radius: 5px; background: transparent; color: #53616d; font: inherit; }
 .delete-confirm-actions .confirm-delete-button { border-color: #b54040; background: #b54040; color: #fff; }
-.composer { display: flex; width: min(760px, calc(100% - 48px)); min-height: 48px; flex: 0 0 auto; align-items: flex-end; gap: 10px; align-self: center; margin: 0 24px 7px; padding: 5px 6px 5px 16px; border: 0; border-radius: 24px; background: #fff; }
+.composer { display: flex; width: min(760px, calc(100% - 48px)); min-height: 48px; flex: 0 0 auto; align-items: flex-end; gap: 10px; align-self: center; margin: 0 24px 7px; padding: 5px 6px 5px 16px; border: 0; border-radius: 999px; background: #fff; }
 .composer textarea { width: 100%; min-height: 35px; max-height: 120px; resize: none; padding: 8px 0; border: 0; outline: 0; background: transparent; color: #202b34; font-size: 12px; line-height: 1.5; }
 .composer textarea::placeholder { color: #929da7; }
 .send-button { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #2779c9; }

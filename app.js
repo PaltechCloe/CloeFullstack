@@ -250,6 +250,9 @@ function renderConversation() {
     onAddContact: (phone) => {
       if (!window.AndroidMessages?.addContact(phone)) showToast("Could not open the contact editor");
     },
+    onOpenContact: (phone) => {
+      if (!window.AndroidMessages?.openContact(phone)) showToast("Could not open contact details");
+    },
   });
 }
 

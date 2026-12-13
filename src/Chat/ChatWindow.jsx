@@ -207,7 +207,6 @@ export const ChatWindow = ({
   testDeleteSingleMessage,
   exportChat,
   scrollToBottom,
-  toggleTheme,
   toggleNotificationSetting,
   currentUser,
   contact,
@@ -803,7 +802,6 @@ export const ChatWindow = ({
           isTyping={isOtherTyping} // 🔥 WS typing
           isOnline={isOtherOnline || onlineUsers.has(contact.id)} // 🔥 WS online (global fallback)
           currentTheme={currentTheme}
-          setCurrentTheme={toggleTheme}
           setShowSettings={setShowSettings}
           setShowClearChatConfirm={setShowClearChatConfirm}
           exportChat={exportChat}
@@ -1150,7 +1148,6 @@ ChatWindow.propTypes = {
   createTestMessage: PropTypes.func,
   exportChat: PropTypes.func,
   scrollToBottom: PropTypes.func,
-  toggleTheme: PropTypes.func,
   toggleNotificationSetting: PropTypes.func,
   currentUser: PropTypes.object.isRequired,
   contact: PropTypes.object.isRequired,

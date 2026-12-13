@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   Users,
-  ChatCircleText,
   MagnifyingGlass,
   ArrowLeft,
   List,
@@ -127,7 +126,15 @@ export const ConnectMe = ({ user: initialUser, onLogout, onForegroundToast }) =>
   };
 
   const tabs = [
-    { key: 'Chats', icon: <ChatCircleText size={24} />, label: 'Chats' },
+    {
+      key: 'Chats',
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z" />
+        </svg>
+      ),
+      label: 'Chats'
+    },
     { key: 'Groups', icon: <Users size={24} />, label: 'Groups' },
     { key: 'Settings', icon: <Gear size={24} />, label: 'Settings' },
     {
@@ -354,47 +361,16 @@ export const ConnectMe = ({ user: initialUser, onLogout, onForegroundToast }) =>
       </main>
 
       {isMobile && activeTab !== 'ChatView' && !isGroupViewActive && activeTab !== 'Profile' && activeTab !== 'Settings' && (
-        <nav className="mobile-bottom-navConnect">
-          {tabs.filter(t => t.key !== 'Settings').map(tab => (
+        <nav className="mobile-bottom-navConnect" aria-label="Main navigation">
+          {tabs.filter(tab => tab.key === 'Chats' || tab.key === 'Groups').map(tab => (
             <button
               key={tab.key}
+              type="button"
               className={`mobile-tabConnect ${activeTab === tab.key ? 'active' : ''}`}
+              aria-current={activeTab === tab.key ? 'page' : undefined}
               onClick={() => handleTabClick(tab.key)}
             >
-              {React.cloneElement(tab.key === 'Profile' ?
-                (user?.avatar ? (
-                  <img
-                    src={user.avatar}
-                    alt={user.name || 'User'}
-                    style={{
-                      width: '28px',
-                      height: '28px',
-                      borderRadius: '50%',
-                      objectFit: 'cover'
-                    }}
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = `https://ui-avatars.com/api/?name=${user?.name ? user.name.charAt(0) : 'U'}&background=4285F4&color=fff&size=64`;
-                    }}
-                  />
-                ) : (
-                  <div style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '50%',
-                    backgroundColor: '#4285F4',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 'bold',
-                    fontSize: '14px'
-                  }}>
-                    {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
-                  </div>
-                )) : tab.icon,
-                { size: 28 }
-              )}
+              {React.cloneElement(tab.icon, { size: 24, 'aria-hidden': true })}
               <span className="mobile-tab-labelConnect">{tab.label}</span>
             </button>
           ))}

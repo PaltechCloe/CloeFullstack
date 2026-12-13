@@ -47,7 +47,7 @@
   align-items: center;
   padding: 10px 16px;
   background-color: transparent;
-  border-bottom: 0;
+  border-bottom: 0.5px solid var(--header-border);
   box-shadow: none;
   height: 59px;
   box-sizing: border-box;
@@ -536,33 +536,3 @@
 }
 
 /* Light Mode Adjustments for Header */
-@media (prefers-color-scheme: light) {
-  .chatHeader-header {
-    --header-bg: #f0f2f5;
-    --header-border: #e5e7eb;
-    --text-primary: #111827;
-    --text-secondary: #6b7280;
-    --online-dot: #25D366;
-  }
-
-  .chatHeader-contactDetails h3 {
-    color: white;
-  }
-
-  .chatHeader-status {
-    color: #6b7280;
-  }
-
-  .chatHeader-typingIndicator {
-    color: #111827;
-  }
-
-  .chatHeader-onlineStatus {
-    color: #6b7280;
-  }
-
-  .chatHeader-avatarPlaceholder {
-    background-color: #25D366;
-    color: white;
-  }
-}

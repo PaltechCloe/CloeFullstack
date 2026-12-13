@@ -30,20 +30,23 @@
   align-items: center;
   box-sizing: border-box;
   min-width: 0;
-  padding: 12px 16px;
-  background-color: #0b1216;
-  transition: background-color 0.2s ease, border 0.2s ease;
-  cursor: pointer;
   width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+  cursor: pointer;
 }
 
-/* Only show border on last item */
-.chatme-chat-list > .chatme-chat-item:last-child {
-  border-bottom: 1px solid #2a3942;
+.chatme-chat-item:hover {
+  background: transparent;
 }
 
 .chatme-chat-item.chatme-pinned {
-  background-color: rgba(0, 168, 132, 0.08);
+  background: transparent;
 }
 
 .chatme-chat-item.chatme-archived {
@@ -59,9 +62,8 @@
 
 /* Selected State (for multi-select only) */
 .chatme-chat-item.chatme-selected {
-  border: none;/* Visible green border */
-  background-color: #182229; /* Distinct background for selected items */
-  border-radius: 4px; /* Optional: slight rounding for aesthetics */
+  border: 0;
+  background: transparent;
 }
 
 /* Checkbox for Selection Mode */
@@ -85,15 +87,15 @@
 /* Avatar Styles */
 .chatme-avatar-container {
   position: relative;
-  margin-right: 15px;
+  margin-right: 10px;
   flex-shrink: 0;
    z-index: 0 !important;
 }
 
 .chatme-avatar-image-wrapper {
   position: relative;
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   overflow: hidden;
 }
@@ -106,8 +108,8 @@
 }
 
 .chatme-avatar-circle {
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background-color: #2a3942;
   display: flex;
@@ -115,7 +117,7 @@
   justify-content: center;
   font-weight: 500;
   color: #d1d7db;
-  font-size: 19px;
+  font-size: 16px;
   user-select: none;
 }
 
@@ -197,7 +199,7 @@
 }
 
 .chatme-chat-time {
-  font-size: 12px;
+  font-size: 11px;
   color: #8696a0;
   flex-shrink: 0;
   margin-left: 10px;
@@ -569,155 +571,11 @@
 }
 
 /* Light Mode Styles */
-@media (prefers-color-scheme: light) {
-  .chatme-chat-item {
-    background-color: #111820;
-  }
-
-  .chatme-chat-list > .chatme-chat-item:last-child {
-    border-bottom: 1px solid #e5e7eb;
-  }
-
-  .chatme-chat-item.chatme-pinned {
-    background-color: rgba(0, 168, 132, 0.1);
-  }
-
-  .chatme-chat-item.active-chat {
-    background-color: rgba(37, 211, 102, 0.08);
-  }
-
-  .chatme-chat-item.chatme-selected {
-    border: 2px solid #25D366;
-    background-color: #182229;
-  }
-
-  .chatme-chat-item.chatme-archived {
-    opacity: 0.7;
-  }
-
-  .chatme-chat-name {
-    color: #e9edef;
-  }
-
-  .chatme-last-message {
-    color: #8696a0;
-  }
-
-  .chatme-unread-count {
-    background-color: #25D366;
-    color: #000;
-    z-index: 10;
-  }
-
-  .chatme-avatar-circle {
-    background-color: #2a3942;
-    color: #d1d7db;
-  }
-
-  .chatme-online-dot {
-    border-color: #ffffff;
-  }
-
-  .chatme-chat-time {
-    color: #8696a0;
-  }
-
-  .chatme-status-indicator {
-    color: #8696a0;
-  }
-
-  .chatme-status-indicator.read {
-    color: #25D366;
-  }
-
-  .chatme-lock-icon,
-  .chatme-pin-icon,
-  .chatme-muted-icon,
-  .chatme-unmuted-icon {
-    color: #9ca3af;
-  }
-
-  .chatme-chat-options-button:hover,
-  .chatme-chat-options-button:active {
-    background-color: transparent;
-    color: #8696a0;
-  }
-
-  .chatme-chat-options-menu {
-    background-color: #ffffff;
-    color: #111827;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    border: 1px solid #e5e7eb;
-  }
-
-  .chatme-menu-button {
-    color: #374151;
-  }
-
-  .chatme-menu-button:hover {
-    background-color: #f9fafb;
-  }
-
-  .chatme-delete-button {
-    color: #dc2626 !important;
-    border-top: 1px solid #e5e7eb !important;
-  }
-
-  .chatme-delete-button:hover {
-    background-color: rgba(220, 38, 38, 0.1) !important;
-  }
-
-  .chatme-delete-button .chatme-menu-icon-wrapper svg {
-    color: #dc2626;
-  }
-
-  .chatme-menu-text-wrapper {
-    color: #374151;
-  }
-
-  .chatme-delete-confirm-content {
-    background: #ffffff;
-    border-color: #e5e7eb;
-  }
-
-  .chatme-delete-confirm-content h3 {
-    color: #111827;
-  }
-
-  .chatme-delete-confirm-content p {
-    color: #6b7280;
-  }
-
-  .chatme-delete-confirm-content strong {
-    color: #111827;
-  }
-
-  .chatme-confirm-cancel-btn {
-    background: #f9fafb;
-    color: #374151;
-    border-color: #d1d5db;
-  }
-
-  .chatme-confirm-cancel-btn:hover {
-    background: #f3f4f6;
-    border-color: #9ca3af;
-  }
-
-  .chatme-confirm-delete-btn {
-    background: #dc2626;
-    border-color: #b91c1c;
-  }
-
-  .chatme-confirm-delete-btn:hover {
-    background: #b91c1c;
-    border-color: #991b1b;
-  }
-}
 
 /* Responsive Adjustments */
 @media (max-width: 768px) {
   .chatme-chat-item {
-    padding: 10px 12px;
+    padding: 12px 12px;
   }
 
   .chatme-chat-options-button {
@@ -728,9 +586,9 @@
 
   .chatme-avatar-image-wrapper,
   .chatme-avatar-circle {
-    width: 45px;
-    height: 45px;
-    font-size: 17px;
+    width: 43px;
+    height: 43px;
+    font-size: 14px;
   }
 
   .chatme-checkbox {
@@ -747,7 +605,7 @@
   }
 
   .chatme-chat-time {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .chatme-unread-count {
@@ -797,14 +655,14 @@
 
 @media (max-width: 480px) {
   .chatme-chat-item {
-    padding: 8px 5px;
+    padding: 10px 5px;
   }
 
   .chatme-avatar-image-wrapper,
   .chatme-avatar-circle {
-    width: 45px;
-    height: 45px;
-    font-size: 15px;
+    width: 42px;
+    height: 42px;
+    font-size: 13px;
     margin-right: -1px;
   }
 
@@ -823,7 +681,7 @@
   }
 
   .chatme-chat-time {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .chatme-unread-count {

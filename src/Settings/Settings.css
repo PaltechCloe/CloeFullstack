@@ -142,6 +142,27 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
+:root[data-theme="light"] .settings-page {
+  color: #17212b;
+  background: #ffffff;
+}
+
+:root[data-theme="light"] .settings-page-header h1,
+:root[data-theme="light"] .settings-page-mobile-header h2,
+:root[data-theme="light"] .settings-page-tab,
+:root[data-theme="light"] .theme-settings-copy strong {
+  color: #17212b;
+}
+
+:root[data-theme="light"] .settings-page-tab-description {
+  color: #53636d;
+}
+
+:root[data-theme="light"] .settings-page-tab:hover,
+:root[data-theme="light"] .settings-page-tab.active {
+  background: rgba(23, 33, 43, 0.06);
+}
+
 @media (max-width: 768px) {
   .settings-page-mobile {
     display: block;
