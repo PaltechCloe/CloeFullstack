@@ -193,12 +193,13 @@ try {
 
   console.log();
   print("Release process completed successfully.", "green");
-  const cachePath = path.join(root, "node_modules/.cache");
-  if (existsSync(cachePath)) {
-    rmSync(cachePath, { recursive: true, force: true });
+  for (const cachePath of ["node_modules/.cache", "node_modules/.vite"]) {
+    const absoluteCachePath = path.join(root, cachePath);
+    if (!existsSync(absoluteCachePath)) continue;
+    rmSync(absoluteCachePath, { recursive: true, force: true });
     console.log(useColors
-      ? `${colors.green}Cleared frontend cache${colors.reset} at node_modules/.cache`
-      : "Cleared frontend cache at node_modules/.cache");
+      ? `${colors.green}Cleared frontend cache${colors.reset} at ${cachePath}`
+      : `Cleared frontend cache at ${cachePath}`);
   }
 } catch (error) {
   if (!error?.silent) console.error(error.message);
