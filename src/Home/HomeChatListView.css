@@ -216,8 +216,14 @@
   flex: 1;
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   padding: 0 10px calc(58px + env(safe-area-inset-bottom, 0px));
   background: var(--home-bg);
+}
+
+.chatme-chat-list-items::-webkit-scrollbar {
+  display: none;
 }
 
 .chatme-chat-list-items .chatme-chat-item:first-of-type {
