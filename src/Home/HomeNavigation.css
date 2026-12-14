@@ -220,7 +220,7 @@
     top: 0;
     left: 0;
     z-index: 5;
-    height: 100vh;
+    height: 100dvh;
   }
 }
 
@@ -261,12 +261,12 @@
 
 @media (max-width: 768px) {
   .chatme-chat-window .whatsapp-chat-container {
-    position: fixed;
-    top: var(--chat-visual-viewport-offset-top, 0px);
-    right: 0;
+    position: relative;
+    top: auto;
+    right: auto;
     bottom: auto;
-    left: 0;
-    height: var(--chat-visual-viewport-height, 100dvh);
+    left: auto;
+    height: 100%;
   }
 }
 

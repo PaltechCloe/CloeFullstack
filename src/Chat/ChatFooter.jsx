@@ -172,8 +172,12 @@ export const ChatFooter = ({
     return <span className="input-preview-content">{nodes}</span>;
   };
 
-  const handleInputFocus = () => setInputFocused(true);
-  const handleInputBlur = () => setInputFocused(false); // Remove timeout for instant stop
+  const handleInputFocus = () => {
+    setInputFocused(true);
+  };
+  const handleInputBlur = () => {
+    setInputFocused(false);
+  };
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !isRecording) {

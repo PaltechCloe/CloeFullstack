@@ -300,7 +300,9 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
                   role: 'user'
                 }}
                 contact={{
-                  id: selectedChat.id,
+                  id: selectedChat.isYourself
+                    ? selectedChat.currentUserUid || auth.currentUser?.uid || user.uid || user.id
+                    : selectedChat.id,
                   name: selectedChat.name,
                   avatar: selectedChat.profilePicture,
                   status: selectedChat.isOnline ? 'online' : 'offline',

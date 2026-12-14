@@ -206,6 +206,7 @@ export const ChatWindow = ({
   testDeleteSingleMessage,
   exportChat,
   scrollToBottom,
+  toggleTheme,
   toggleNotificationSetting,
   currentUser,
   contact,
@@ -236,36 +237,8 @@ export const ChatWindow = ({
   const settingsPanelRef = useRef(null);
   const wallpaperRef = useRef(null);
   const typingTimeoutRef = useRef(null); // FIXED: Add missing ref
-  const chatContainerRef = useRef(null);
 
   const isSelfChat = currentUser?.id === contact?.id;
-
-  useEffect(() => {
-    const chatContainer = chatContainerRef.current;
-    const visualViewport = window.visualViewport;
-    if (!chatContainer) return;
-
-    const updateViewport = () => { 
-      const viewportHeights = [window.innerHeight, visualViewport?.height]
-        .filter((height) => Number.isFinite(height) && height > 0);
-      const viewportHeight = Math.min(...viewportHeights);
-      if (viewportHeight > 0) {
-        chatContainer.style.setProperty('--chat-visual-viewport-height', `${viewportHeight}px`);
-      }
-      chatContainer.style.setProperty('--chat-visual-viewport-offset-top', `${visualViewport?.offsetTop || 0}px`);
-    };
-
-    updateViewport();
-    visualViewport?.addEventListener('resize', updateViewport);
-    visualViewport?.addEventListener('scroll', updateViewport);
-    window.addEventListener('resize', updateViewport);
-
-    return () => {
-      visualViewport?.removeEventListener('resize', updateViewport);
-      visualViewport?.removeEventListener('scroll', updateViewport);
-      window.removeEventListener('resize', updateViewport);
-    };
-  }, []);
 
   // Load target user's privacy settings for visibility (e.g., last seen, profile photo)
   const [targetPrivacy, setTargetPrivacy] = useState(null);
@@ -390,6 +363,36 @@ export const ChatWindow = ({
 
     fetchUserChats();
   }, [currentUser?.id, contact?.id]);
+
+  // Periodic cleanup of expired messages (per-user via deletedBy)
+  useEffect(() => {
+    const chatId = getChatId(currentUser?.id, contact?.id);
+    if (!chatId) return;
+    const timer = setInterval(async () => {
+      try {
+        const now = Date.now();
+        const expired = (messages || []).filter(m => m?.expiresAt && new Date(m.expiresAt).getTime() <= now && !(m.deletedBy || []).includes(currentUser.id));
+        if (expired.length === 0) return;
+        // Mark as deleted for this user only
+        for (const m of expired) {
+          try {
+            await updateDoc(doc(db, 'chats', chatId, 'messages', m.id), {
+              deletedBy: Array.from(new Set([...(m.deletedBy || []), currentUser.id]))
+            });
+          } catch (e) {
+            // ignore update errors
+          }
+        }
+        // Remove from UI for this user
+        if (typeof setMessages === 'function') {
+          setMessages(prev => prev.filter(m => !expired.some(x => x.id === m.id)));
+        }
+      } catch (e) {
+        console.warn('Cleanup expired messages failed', e);
+      }
+    }, 60000); // every 60s
+    return () => clearInterval(timer);
+  }, [currentUser?.id, contact?.id, messages, setMessages]);
 
   // Log allUsers state changes
   useEffect(() => {
@@ -730,7 +733,7 @@ export const ChatWindow = ({
   }
 
   return (
-    <div ref={chatContainerRef} className={`whatsapp-chat-container ${currentTheme}-theme`} style={getChatBackgroundStyle()}>
+    <div className={`whatsapp-chat-container ${currentTheme}-theme`} style={getChatBackgroundStyle()}>
       {isSelectionMode ? (
         <div className="chatme-selection-header">
           <span>{selectedMessageIds.length} selected</span> {/* Keep existing */}
@@ -755,6 +758,7 @@ export const ChatWindow = ({
           isTyping={isOtherTyping} // 🔥 WS typing
           isOnline={isOtherOnline || onlineUsers.has(contact.id)} // 🔥 WS online (global fallback)
           currentTheme={currentTheme}
+          setCurrentTheme={toggleTheme}
           setShowSettings={setShowSettings}
           setShowClearChatConfirm={setShowClearChatConfirm}
           exportChat={exportChat}
@@ -1032,6 +1036,7 @@ ChatWindow.propTypes = {
   createTestMessage: PropTypes.func,
   exportChat: PropTypes.func,
   scrollToBottom: PropTypes.func,
+  toggleTheme: PropTypes.func,
   toggleNotificationSetting: PropTypes.func,
   currentUser: PropTypes.object.isRequired,
   contact: PropTypes.object.isRequired,

@@ -3,8 +3,7 @@
   --footer-icon-size: 24px;
   --footer-button-size: 44px;
   flex: 0 0 auto;
-  position: sticky;
-  bottom: 0;
+  position: relative;
   width: 100%;
   padding: 6px 10px 10px;
   z-index: 1000;
