@@ -162,6 +162,12 @@
   z-index: 1000;
 }
 
+.chatHeader-header .chat-menu {
+  width: 160px;
+  min-width: 160px;
+  height: auto;
+}
+
 .chatHeader-iconButton {
   background: none;
   border: none;

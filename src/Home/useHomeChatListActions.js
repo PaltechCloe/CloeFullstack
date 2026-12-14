@@ -1,7 +1,8 @@
 import { useCallback, useEffect } from "react";
-import { collection, doc, getDocs, serverTimestamp, setDoc, writeBatch } from "@supabase/firestore";
+import { collection, doc, getDocs, serverTimestamp, setDoc, updateDoc, writeBatch } from "@supabase/firestore";
 import { db } from "../supabase/index.js";
 import { FormatTime, FormatMessageTime } from "../Chat/TimeFormatters";
+import { ChatCache } from "../Chat/chatCache";
 import { useSupabaseRealtime } from "../supabase/useSupabaseRealtime.js";
 import { subscribeToGroupTopic } from "../supabase/topics.js";
 
@@ -144,27 +145,49 @@ export const useHomeChatListActions = ({
     }, 0);
   };
 
-  const handleArchive = async (chatId) => {
+  const setChatArchived = (chatId, isArchived) => {
+    setChats((prev) => prev.map((chat) => (
+      chat.id === chatId || chat.uid === chatId
+        ? { ...chat, isArchived }
+        : chat
+    )));
+
+    if (currentUser?.uid) {
+      const cacheKey = ChatCache.KEYS.CHATLIST(currentUser.uid);
+      const cachedChats = ChatCache.load(cacheKey, ChatCache.MAX_AGE.CHATLIST);
+      const chatsToCache = Array.isArray(cachedChats) ? cachedChats : chats;
+      ChatCache.save(cacheKey, chatsToCache.map((chat) => (
+        chat.id === chatId || chat.uid === chatId
+          ? { ...chat, isArchived }
+          : chat
+      )), ChatCache.MAX_AGE.CHATLIST);
+    }
+  };
+
+  const updateChatArchive = async (chatId, isArchived) => {
+    if (!currentUser?.uid || !chatId) return;
+
+    const previousIsArchived = Boolean(
+      chats.find((chat) => chat.id === chatId || chat.uid === chatId)?.isArchived
+    );
+    setChatArchived(chatId, isArchived);
+
     try {
       const chatRef = doc(db, 'userChats', currentUser.uid, 'chats', chatId);
-      await setDoc(chatRef, { isArchived: true }, { merge: true });
-      if (selectedChat?.id === chatId) {
+      await updateDoc(chatRef, { isArchived });
+      if (isArchived && (selectedChat?.id === chatId || selectedChat?.uid === chatId)) {
         setSelectedChat(null);
         onChatSelect(null);
       }
     } catch (error) {
-      console.error('ChatMe: Error archiving chat:', error);
+      setChatArchived(chatId, previousIsArchived);
+      console.error(`ChatMe: Error ${isArchived ? 'archiving' : 'unarchiving'} chat:`, error);
     }
   };
 
-  const handleUnarchive = async (chatId) => {
-    try {
-      const chatRef = doc(db, 'userChats', currentUser.uid, 'chats', chatId);
-      await setDoc(chatRef, { isArchived: false }, { merge: true });
-    } catch (error) {
-      console.error('ChatMe: Error unarchiving chat:', error);
-    }
-  };
+  const handleArchive = (chatId) => updateChatArchive(chatId, true);
+
+  const handleUnarchive = (chatId) => updateChatArchive(chatId, false);
 
   const toggleMute = async (chatId) => {
     try {

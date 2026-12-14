@@ -10,6 +10,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.pm.PackageManager;
@@ -38,6 +39,7 @@ import android.view.Window;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -105,6 +107,7 @@ public final class MainActivity extends FragmentActivity {
     private static final int NOTIFICATION_PERMISSION_REQUEST = 9;
     private static final int SMS_ROLE_REQUEST = 10;
     private static final int CONTACTS_PERMISSION_REQUEST = 11;
+    private static final int FILE_CHOOSER_REQUEST = 12;
     private static final String[] SMS_PERMISSIONS = {
             Manifest.permission.READ_SMS,
             Manifest.permission.RECEIVE_SMS,
@@ -122,6 +125,7 @@ public final class MainActivity extends FragmentActivity {
     private static final long MAX_RELATED_APP_APK_BYTES = 512L * 1024L * 1024L;
 
     private WebView webView;
+    private ValueCallback<Uri[]> filePathCallback;
     private WebViewAssetLoader webViewAssetLoader;
     private OtaBundleManager otaBundleManager;
     private FrameLayout rootLayout;
@@ -139,6 +143,7 @@ public final class MainActivity extends FragmentActivity {
     private final AtomicLong relatedAppDownloadGeneration = new AtomicLong();
     private final Object smsCacheLock = new Object();
     private String cachedSmsConversations;
+    private String appThemeOverride;
     private boolean smsCacheRefreshInProgress;
     private ContentObserver smsObserver;
     private Runnable pendingSmsRefresh;
@@ -259,6 +264,21 @@ public final class MainActivity extends FragmentActivity {
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                    FileChooserParams fileChooserParams) {
+                if (filePathCallback != null) filePathCallback.onReceiveValue(null);
+                filePathCallback = callback;
+                try {
+                    startActivityForResult(fileChooserParams.createIntent(), FILE_CHOOSER_REQUEST);
+                    return true;
+                } catch (ActivityNotFoundException exception) {
+                    filePathCallback = null;
+                    callback.onReceiveValue(null);
+                    return false;
+                }
+            }
+
+            @Override
             public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
                 Log.e("CloeWebView", consoleMessage.message() + " @ "
                         + consoleMessage.sourceId() + ':' + consoleMessage.lineNumber());
@@ -376,7 +396,7 @@ public final class MainActivity extends FragmentActivity {
     }
 
     private void applySystemTheme() {
-        boolean dark = isSystemDarkMode();
+        boolean dark = isAppDarkMode();
         Window window = getWindow();
         View decorView = window.getDecorView();
         decorView.setBackgroundColor(Color.TRANSPARENT);
@@ -389,13 +409,22 @@ public final class MainActivity extends FragmentActivity {
 
         int flags = decorView.getSystemUiVisibility()
                 | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
-            int lightBarFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+        int lightBarFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            lightBarFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        }
         decorView.setSystemUiVisibility(dark ? flags & ~lightBarFlags : flags | lightBarFlags);
     }
 
     private int getAppCanvasColor() {
-        return Color.parseColor("#111820");
+        return Color.parseColor(isAppDarkMode() ? "#111820" : "#f5f7f8");
+    }
+
+    private boolean isAppDarkMode() {
+        if ("dark".equals(appThemeOverride)) return true;
+        if ("light".equals(appThemeOverride)) return false;
+        return isSystemDarkMode();
     }
 
     private boolean isSystemDarkMode() {
@@ -559,6 +588,16 @@ public final class MainActivity extends FragmentActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST) {
+            ValueCallback<Uri[]> callback = filePathCallback;
+            filePathCallback = null;
+            if (callback != null) {
+                callback.onReceiveValue(resultCode == Activity.RESULT_OK && data != null
+                        ? WebChromeClient.FileChooserParams.parseResult(resultCode, data)
+                        : null);
+            }
+            return;
+        }
         if (requestCode == SMS_ROLE_REQUEST && webView != null && messagesPageLoaded) {
             webView.evaluateJavascript("window.dispatchEvent(new Event('smsrolechanged'))", null);
         }
@@ -1040,6 +1079,14 @@ public final class MainActivity extends FragmentActivity {
         @JavascriptInterface
         public boolean isSystemDarkMode() {
             return MainActivity.this.isSystemDarkMode();
+        }
+
+        @JavascriptInterface
+        public void setAppTheme(String theme) {
+            runOnUiThread(() -> {
+                appThemeOverride = "light".equals(theme) || "dark".equals(theme) ? theme : null;
+                applySystemTheme();
+            });
         }
 
         @JavascriptInterface

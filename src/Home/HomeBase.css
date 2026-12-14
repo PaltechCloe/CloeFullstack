@@ -1,0 +1,59 @@
+@font-face {
+  font-family: "Dancing Script";
+  src: url("/fonts/DancingScript.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --home-bg: #111820;
+  --home-panel: #182229;
+  --home-panel-strong: #202c33;
+  --home-border: #2a3942;
+  --home-text: #e9edef;
+  --home-muted: #8696a0;
+  --home-accent: #00a884;
+  --home-danger: #ff4444;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --home-bg: #f5f7f8;
+  --home-panel: #ffffff;
+  --home-panel-strong: #eaf0f2;
+  --home-border: #dce3e6;
+  --home-text: #17212b;
+  --home-muted: #64737c;
+  --home-accent: #008f70;
+  --home-danger: #d93636;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: var(--home-bg);
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] #root {
+  color: var(--home-text);
+}
+
+.cloe-brand-name {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--home-text);
+}
+

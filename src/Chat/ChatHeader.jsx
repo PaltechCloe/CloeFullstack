@@ -16,7 +16,6 @@ export const ChatHeader = ({
   resetWallpaper = () => {},
   isMobileView = false,
   onBackClick,
-  openDisappearingModal,
   scrollToBottom,
 }) => {
   const [showChatMenu, setShowChatMenu] = useState(false);
@@ -95,7 +94,6 @@ export const ChatHeader = ({
           setShowWallpaper={setShowWallpaper}
           currentWallpaper={currentWallpaper}
           resetWallpaper={resetWallpaper}
-          openDisappearingModal={openDisappearingModal}
         />
       </div>
     </header>

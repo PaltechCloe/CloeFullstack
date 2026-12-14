@@ -1,0 +1,140 @@
+.chatme-modal-overlay,
+.confirm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+}
+
+.chatme-modal,
+.confirm-modal {
+  width: min(400px, 90vw);
+  max-height: 80vh;
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  background: #1e252d;
+  color: var(--home-text);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.chatme-modal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chatme-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.chatme-modal-header h5 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.chatme-modal-close {
+  border: 0;
+  background: transparent;
+  color: var(--home-muted);
+  cursor: pointer;
+}
+
+.chatme-modal-content {
+  overflow-y: auto;
+}
+
+.notification-user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--home-border);
+}
+
+.notification-avatar {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  border: 2px solid var(--home-accent);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.notification-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.notification-info h4,
+.notification-info p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notification-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-btn,
+.seen-btn {
+  min-width: 80px;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.add-btn {
+  background: var(--home-accent);
+  color: #fff;
+}
+
+.seen-btn {
+  background: var(--home-panel-strong);
+  color: var(--home-text);
+}
+
+.confirm-modal {
+  padding: 24px;
+  text-align: center;
+}
+
+.confirm-modal p {
+  margin: 0 0 20px;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.confirm-buttons button {
+  min-width: 100px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.confirm-buttons button:first-child {
+  background: var(--home-panel-strong);
+  color: var(--home-text);
+}
+
+.confirm-buttons .delete-btn {
+  background: #dc2626;
+  color: #fff;
+}
+

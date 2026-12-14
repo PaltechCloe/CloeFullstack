@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useLayoutEffect, useState } from 'react';
-import { FiLock, FiVolumeX, FiVolume2, FiClock, FiTrash2 } from 'react-icons/fi';
+import { FiLock, FiVolumeX, FiVolume2, FiTrash2 } from 'react-icons/fi';
 import { BiPin, BiArchiveIn, BiArchiveOut } from 'react-icons/bi';
 import { FaUserCircle } from 'react-icons/fa';
 import { BsThreeDotsVertical } from 'react-icons/bs';
@@ -211,6 +211,7 @@ export const ChatItem = ({
         ${chat.isArchived ? 'chatme-archived' : ''} 
         ${isActive ? 'active-chat' : ''} 
         ${isSelected ? 'chatme-selected' : ''} 
+        ${showOptions ? 'chatme-menu-open' : ''} 
         ${isSelectionMode ? 'selection-mode' : ''}`}
       {...longPressHandlers}
       onClick={handleClick}
@@ -260,11 +261,6 @@ export const ChatItem = ({
                   {!chat.isCurrent && chat.isOnline && (
                     <span className="chatme-online-dot"></span>
                   )}
-                  {((chat.hasDisappearingActive) || (chat.disappearingDays > 0)) && (
-                    <span className="chatme-disappearing-badge" title="Disappearing messages">
-                      <FiClock size={10} />
-                    </span>
-                  )}
                 </>
               );
             } else {
@@ -281,11 +277,6 @@ export const ChatItem = ({
                   )}
                   {!chat.isCurrent && chat.isOnline && (
                     <span className="chatme-online-dot"></span>
-                  )}
-                  {((chat.hasDisappearingActive) || (chat.disappearingDays > 0)) && (
-                    <span className="chatme-disappearing-badge" title="Disappearing messages">
-                      <FiClock size={10} />
-                    </span>
                   )}
                 </>
               );

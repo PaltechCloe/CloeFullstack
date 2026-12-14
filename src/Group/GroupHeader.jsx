@@ -39,7 +39,7 @@ export const GroupHeader = ({
   const iconSize = (typeof window !== 'undefined' && window.innerWidth <= 768) ? 22 : 24;
 
   const toggleTheme = () => {
-    setCurrentTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+    setCurrentTheme(currentTheme === 'light' ? 'dark' : 'light');
   };
 
   const formatDate = (date) => {

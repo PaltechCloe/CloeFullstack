@@ -8,7 +8,7 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 2px);
+  padding: 16px 0 calc(env(safe-area-inset-bottom, 0px) + 2px);
   box-sizing: border-box;
   background: #111820;
   color: #e9edef;
@@ -31,6 +31,10 @@
   color: #e9edef;
   font-size: 17px;
   font-weight: 600;
+}
+
+.new-chat-header.is-searching h1 {
+  display: none;
 }
 
 .new-chat-back,
@@ -99,9 +103,14 @@
   min-height: 0;
   flex: 1 1 auto;
   overflow-y: auto;
+  scrollbar-width: none;
   overscroll-behavior: contain;
   margin-top: 0;
   padding: 8px 8px 16px;
+}
+
+.new-chat-content::-webkit-scrollbar {
+  display: none;
 }
 
 .new-chat-list {

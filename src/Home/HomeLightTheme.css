@@ -1,0 +1,357 @@
+:root[data-theme="light"] .chatme-chat-list-container,
+:root[data-theme="light"] .chatme-header,
+:root[data-theme="light"] .chatme-header-top,
+:root[data-theme="light"] .chatme-chat-list-items,
+:root[data-theme="light"] .chatme-main-container,
+:root[data-theme="light"] .chatme-chat-list,
+:root[data-theme="light"] .chatme-chat-window,
+:root[data-theme="light"] .tab-contentConnect {
+  background-color: var(--home-bg);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .chatme-header h2,
+:root[data-theme="light"] .chatme-chat-name,
+:root[data-theme="light"] .chatme-empty-state,
+:root[data-theme="light"] .chatme-chat-list-container,
+:root[data-theme="light"] .chatme-chat-item {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .chatme-search-input,
+:root[data-theme="light"] .chatme-chat-time,
+:root[data-theme="light"] .chatme-last-message,
+:root[data-theme="light"] .chatme-empty-state p {
+  color: var(--home-muted);
+}
+
+:root[data-theme="light"] .chatme-chat-item.chatme-menu-open,
+:root[data-theme="light"] .chatme-modal,
+:root[data-theme="light"] .chatme-delete-confirm-content {
+  border-color: var(--home-border);
+  background-color: var(--home-panel);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .chatme-search-field,
+:root[data-theme="light"] .search-barConnect {
+  background-color: #dfe5e9;
+}
+
+:root[data-theme="light"] .fab-main,
+:root[data-theme="light"] .fab-main.open,
+:root[data-theme="light"] .fab-main.open:hover,
+:root[data-theme="light"] .fab-main:active,
+:root[data-theme="light"] .chatme-main-container .chatme-fab,
+:root[data-theme="light"] .chatme-main-container .chatme-fab:hover,
+:root[data-theme="light"] .chatme-main-container .chatme-fab:active {
+  border: 1px solid var(--home-border);
+  background-color: #c1cbd2;
+  color: #008f70;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .fab-menu {
+  border: 1px solid var(--home-border);
+  background-color: #d5dce1;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .fab-menu-item {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .fab-menu-item:hover,
+:root[data-theme="light"] .fab-menu-item:focus-visible {
+  background-color: #c1cbd2;
+}
+
+:root[data-theme="light"] .fab-icon {
+  color: #008f70;
+}
+
+:root[data-theme="light"] .fab-modal {
+  border-color: var(--home-border);
+  background-color: var(--home-panel);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .fab-modal-header h3,
+:root[data-theme="light"] .contact-info h4,
+:root[data-theme="light"] .contact-info p {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .fab-modal-search {
+  background-color: #dfe5e9;
+}
+
+:root[data-theme="light"] .fab-modal-search .search-icon {
+  color: #008f70;
+}
+
+:root[data-theme="light"] .fab-modal-search input {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .contact-item:hover {
+  background-color: #e7ecef;
+}
+
+:root[data-theme="light"] .mobile-bottom-navConnect {
+  border-top: 1px solid var(--home-border);
+  background-color: #d5dce1 !important;
+}
+
+:root[data-theme="light"] .mobile-bottom-navConnect .mobile-tabConnect,
+:root[data-theme="light"] .mobile-bottom-navConnect .mobile-tabConnect:hover {
+  color: var(--home-muted);
+}
+
+:root[data-theme="light"] .mobile-bottom-navConnect .mobile-tabConnect.active,
+:root[data-theme="light"] .mobile-bottom-navConnect .mobile-tabConnect.active svg,
+:root[data-theme="light"] .mobile-bottom-navConnect .mobile-tabConnect.active img,
+:root[data-theme="light"] .mobile-bottom-navConnect .mobile-tabConnect.active .mobile-tab-labelConnect {
+  color: #008f70;
+}
+
+:root[data-theme="light"] .chatme-search-field input,
+:root[data-theme="light"] .search-barConnect input {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .chatme-search-field > svg,
+:root[data-theme="light"] .search-iconConnect {
+  color: #008f70;
+}
+
+:root[data-theme="light"] .chatme-search-field:focus-within,
+:root[data-theme="light"] .search-barConnect:focus-within {
+  box-shadow: 0 0 0 1px #008f70;
+}
+
+:root[data-theme="light"] .chatme-chat-item.chatme-menu-open {
+  background: var(--home-panel-strong);
+}
+
+:root[data-theme="light"] .chatme-chat-options-button,
+:root[data-theme="light"] .chatme-chat-options-button:hover,
+:root[data-theme="light"] .chatme-chat-options-button:active {
+  color: #008f70;
+}
+
+:root[data-theme="light"] .chatme-chat-options-menu {
+  border: 1px solid var(--home-border);
+  background-color: #cbd4da;
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .chatme-menu-button {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .chatme-menu-button:hover {
+  background-color: #c1cbd2;
+}
+
+:root[data-theme="light"] .chatme-delete-button {
+  border-top-color: var(--home-border) !important;
+}
+
+:root[data-theme="light"] .chatme-bulk-bar {
+  background-color: #cbd4da;
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .chatme-bulk-bar .bulk-count,
+:root[data-theme="light"] .chatme-bulk-bar .bulk-btn {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .chatme-bulk-bar .bulk-btn:hover {
+  background-color: #c1cbd2;
+}
+
+:root[data-theme="light"] .chatme-bulk-bar .bulk-btn.danger {
+  color: #b42318;
+}
+
+:root[data-theme="light"] .chatme-chat-item.chatme-selected,
+:root[data-theme="light"] .chatme-chat-item.chatme-selected:hover {
+  border-radius: 8px;
+  background: linear-gradient(#e7ecef, #e7ecef) center / 100% calc(100% - 14px) no-repeat;
+}
+
+:root[data-theme="light"] .chatme-search-input::placeholder {
+  color: var(--home-muted);
+}
+
+:root[data-theme="light"] .mygroups-main-container,
+:root[data-theme="light"] .group-list,
+:root[data-theme="light"] .group-view,
+:root[data-theme="light"] .group-header,
+:root[data-theme="light"] .group-header-top,
+:root[data-theme="light"] .group-no-results,
+:root[data-theme="light"] .group-empty-chat {
+  background-color: var(--home-bg);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .group-header {
+  border-bottom-color: var(--home-border);
+}
+
+:root[data-theme="light"] .group-header h2,
+:root[data-theme="light"] .group-item,
+:root[data-theme="light"] .group-item .group-chat-name,
+:root[data-theme="light"] .group-item .group-message-preview,
+:root[data-theme="light"] .group-empty-chat h3,
+:root[data-theme="light"] .group-title {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .group-search-input {
+  border-color: var(--home-border);
+  background-color: #dfe5e9 !important;
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .group-search-input::placeholder,
+:root[data-theme="light"] .group-timestamp,
+:root[data-theme="light"] .group-menu-btn,
+:root[data-theme="light"] .group-empty-chat p {
+  color: var(--home-muted);
+}
+
+:root[data-theme="light"] .group-item,
+:root[data-theme="light"] .group-item:hover {
+  border-color: var(--home-border);
+  background: var(--home-panel);
+  box-shadow: 0 2px 8px rgb(23 33 43 / 8%);
+}
+
+:root[data-theme="light"] .group-context-menu,
+:root[data-theme="light"] .group-info-sidebar,
+:root[data-theme="light"] .group-info-content {
+  border-color: var(--home-border);
+  background-color: var(--home-panel);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .context-menu-item {
+  border-bottom-color: var(--home-border);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .context-menu-item:hover,
+:root[data-theme="light"] .group-menu-btn:hover {
+  background-color: var(--home-panel-strong);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .imo-chat-screen,
+:root[data-theme="light"] .imo-message-container {
+  background-color: #edf2f2;
+  background-image: none;
+}
+
+:root[data-theme="light"] .imo-message-you {
+  background-color: #d7f5e8;
+  color: #17212b;
+}
+
+:root[data-theme="light"] .imo-message-other,
+:root[data-theme="light"] .imo-message-reactions,
+:root[data-theme="light"] .imo-message-options,
+:root[data-theme="light"] .imo-input-area,
+:root[data-theme="light"] .imo-input-attachment-menu {
+  border-color: var(--home-border);
+  background-color: var(--home-panel);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .imo-message-other {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .imo-message-time,
+:root[data-theme="light"] .imo-message-reply {
+  color: var(--home-muted);
+}
+
+:root[data-theme="light"] .imo-input-area input,
+:root[data-theme="light"] .imo-input-area textarea {
+  border-color: var(--home-border);
+  background-color: var(--home-panel-strong);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .imo-search-bar input,
+:root[data-theme="light"] .whatsapp-chat-container.light-theme .search-bar input,
+:root[data-theme="light"] .new-chat-search input,
+:root[data-theme="light"] .add-members-search input,
+:root[data-theme="light"] .forward-search-input {
+  border-color: var(--home-border);
+  background-color: #dfe5e9;
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .settings-page,
+:root[data-theme="light"] .settings-page-sidebar,
+:root[data-theme="light"] .settings-page-panel,
+:root[data-theme="light"] .settings-page-panel-content,
+:root[data-theme="light"] .account-management,
+:root[data-theme="light"] .privacy-management,
+:root[data-theme="light"] .chats-settings-container,
+:root[data-theme="light"] .settings-page-content {
+  background-color: var(--home-bg);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .account-management .action-card,
+:root[data-theme="light"] .privacy-management .action-card,
+:root[data-theme="light"] .settings-item,
+:root[data-theme="light"] .settings-section,
+:root[data-theme="light"] .settings-page-section,
+:root[data-theme="light"] .settings-page-row {
+  border-color: var(--home-border);
+  background-color: var(--home-panel);
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .account-management h2,
+:root[data-theme="light"] .account-management h3,
+:root[data-theme="light"] .privacy-management h2,
+:root[data-theme="light"] .privacy-management h3,
+:root[data-theme="light"] .settings-content h3,
+:root[data-theme="light"] .settings-content strong,
+:root[data-theme="light"] .setting-info h3,
+:root[data-theme="light"] .settings-page-copy strong,
+:root[data-theme="light"] .settings-page-copy span {
+  color: var(--home-text);
+}
+
+:root[data-theme="light"] .account-management p,
+:root[data-theme="light"] .privacy-management p,
+:root[data-theme="light"] .settings-content p,
+:root[data-theme="light"] .setting-info p,
+:root[data-theme="light"] .settings-page-description {
+  color: var(--home-muted);
+}
+
+:root[data-theme="light"] .account-management input,
+:root[data-theme="light"] .account-management select,
+:root[data-theme="light"] .privacy-management input,
+:root[data-theme="light"] .privacy-management select,
+:root[data-theme="light"] .settings-page input,
+:root[data-theme="light"] .settings-page textarea {
+  border-color: var(--home-border);
+  background-color: var(--home-panel);
+  color: var(--home-text);
+}
+
+@media (max-width: 768px) {
+  :root[data-theme="light"] .mygroups-main-container.mobile-view .group-list {
+    background-color: var(--home-bg);
+  }
+}

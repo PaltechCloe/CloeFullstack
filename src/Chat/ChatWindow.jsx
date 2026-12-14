@@ -11,10 +11,9 @@ import { SettingsPanel } from './SettingsPanel';
 import { WallpaperUI, defaultChatWallpaper } from '../Wallpapers/Wallpaper';
 import { useChatActions } from './useChatActions';
 import { useLongPress } from './useLongPress';
-import { collection, query, where, getDocs, addDoc, serverTimestamp, updateDoc, doc, getDoc, onSnapshot, setDoc } from '@supabase/firestore';
+import { collection, query, where, getDocs, addDoc, serverTimestamp, updateDoc, doc, onSnapshot } from '@supabase/firestore';
 import { db } from '../supabase/index.js';
 import './ChatWindow.css';
-import { DisappearingMessagesModal } from './DisappearingMessagesModal';
 
 // Utility function to generate chat ID
 const getChatId = (idA, idB) => {
@@ -233,16 +232,40 @@ export const ChatWindow = ({
   const [isUserTyping, setIsUserTyping] = useState(false);
   const [allUsers, setAllUsers] = useState([]);
   const [showFixedTyping, setShowFixedTyping] = useState(false);
-  const [showDisappearing, setShowDisappearing] = useState(false);
-  const [disappearingDays, setDisappearingDays] = useState(0);
-  const [disappearingSetBy, setDisappearingSetBy] = useState(null);
-  const [keepMessages, setKeepMessages] = useState(false);
 
   const settingsPanelRef = useRef(null);
   const wallpaperRef = useRef(null);
   const typingTimeoutRef = useRef(null); // FIXED: Add missing ref
+  const chatContainerRef = useRef(null);
 
   const isSelfChat = currentUser?.id === contact?.id;
+
+  useEffect(() => {
+    const chatContainer = chatContainerRef.current;
+    const visualViewport = window.visualViewport;
+    if (!chatContainer) return;
+
+    const updateViewport = () => { 
+      const viewportHeights = [window.innerHeight, visualViewport?.height]
+        .filter((height) => Number.isFinite(height) && height > 0);
+      const viewportHeight = Math.min(...viewportHeights);
+      if (viewportHeight > 0) {
+        chatContainer.style.setProperty('--chat-visual-viewport-height', `${viewportHeight}px`);
+      }
+      chatContainer.style.setProperty('--chat-visual-viewport-offset-top', `${visualViewport?.offsetTop || 0}px`);
+    };
+
+    updateViewport();
+    visualViewport?.addEventListener('resize', updateViewport);
+    visualViewport?.addEventListener('scroll', updateViewport);
+    window.addEventListener('resize', updateViewport);
+
+    return () => {
+      visualViewport?.removeEventListener('resize', updateViewport);
+      visualViewport?.removeEventListener('scroll', updateViewport);
+      window.removeEventListener('resize', updateViewport);
+    };
+  }, []);
 
   // Load target user's privacy settings for visibility (e.g., last seen, profile photo)
   const [targetPrivacy, setTargetPrivacy] = useState(null);
@@ -367,76 +390,6 @@ export const ChatWindow = ({
 
     fetchUserChats();
   }, [currentUser?.id, contact?.id]);
-
-  // Load disappearing messages setting for this chat
-  useEffect(() => {
-    const chatId = getChatId(currentUser?.id, contact?.id);
-    if (!chatId) return;
-    const chatRef = doc(db, 'chats', chatId);
-    const unsub = onSnapshot(chatRef, (snap) => {
-      const d = snap.data() || {};
-      const days = Number(d.disappearingDurationDays || 0);
-      setDisappearingDays(Number.isFinite(days) ? days : 0);
-      setDisappearingSetBy(d.disappearingSetBy || null);
-      try {
-        localStorage.setItem(`chat_disappear_days_${chatId}`, String(Number.isFinite(days) ? days : 0));
-      } catch {}
-    });
-    return () => unsub();
-  }, [currentUser?.id, contact?.id]);
-
-  // Load per-user keepMessages override (cache-first)
-  useEffect(() => {
-    const chatKey = `${currentUser?.id}_${contact?.id}`;
-    if (!currentUser?.id || !contact?.id) return;
-    try {
-      const cached = localStorage.getItem(`chat_keep_${chatKey}`);
-      if (cached != null) setKeepMessages(cached === 'true');
-    } catch {}
-    // Best-effort fetch from userChats path
-    (async () => {
-      try {
-        const keepRef = doc(db, 'userChats', currentUser.id, 'chats', contact.id);
-        const snap = await getDoc(keepRef);
-        if (snap.exists()) {
-          const v = !!snap.data().keepMessages;
-          setKeepMessages(v);
-          try { localStorage.setItem(`chat_keep_${chatKey}`, String(v)); } catch {}
-        }
-      } catch {}
-    })();
-  }, [currentUser?.id, contact?.id]);
-
-  // Periodic cleanup of expired messages (per-user via deletedBy)
-  useEffect(() => {
-    const chatId = getChatId(currentUser?.id, contact?.id);
-    if (!chatId) return;
-    const timer = setInterval(async () => {
-      try {
-        const now = Date.now();
-        if (keepMessages) return; // this user keeps messages locally
-        const expired = (messages || []).filter(m => m?.expiresAt && new Date(m.expiresAt).getTime() <= now && !(m.deletedBy || []).includes(currentUser.id));
-        if (expired.length === 0) return;
-        // Mark as deleted for this user only
-        for (const m of expired) {
-          try {
-            await updateDoc(doc(db, 'chats', chatId, 'messages', m.id), {
-              deletedBy: Array.from(new Set([...(m.deletedBy || []), currentUser.id]))
-            });
-          } catch (e) {
-            // ignore update errors
-          }
-        }
-        // Remove from UI for this user
-        if (typeof setMessages === 'function') {
-          setMessages(prev => prev.filter(m => !expired.some(x => x.id === m.id)));
-        }
-      } catch (e) {
-        console.warn('Cleanup expired messages failed', e);
-      }
-    }, 60000); // every 60s
-    return () => clearInterval(timer);
-  }, [currentUser?.id, contact?.id, messages, setMessages, keepMessages]);
 
   // Log allUsers state changes
   useEffect(() => {
@@ -777,7 +730,7 @@ export const ChatWindow = ({
   }
 
   return (
-    <div className={`whatsapp-chat-container ${currentTheme}-theme`} style={getChatBackgroundStyle()}>
+    <div ref={chatContainerRef} className={`whatsapp-chat-container ${currentTheme}-theme`} style={getChatBackgroundStyle()}>
       {isSelectionMode ? (
         <div className="chatme-selection-header">
           <span>{selectedMessageIds.length} selected</span> {/* Keep existing */}
@@ -820,8 +773,6 @@ export const ChatWindow = ({
             if (onBackClick) onBackClick(...args);  // Forward with args if any
           }}
           isSelfChat={isSelfChat}
-          openDisappearingModal={() => setShowDisappearing(true)}
-          hasDisappearingActive={disappearingDays > 0}
         />
       )}
 
@@ -999,73 +950,6 @@ export const ChatWindow = ({
         sendJsonMessage={sendJsonMessage} // 🔥 Pass for typing
         chatId={computedChatId} // 🔥 Pass for WS context
       />
-
-      {showDisappearing && (
-        <DisappearingMessagesModal
-          currentDurationDays={disappearingDays}
-          limitedMode={disappearingDays > 0 && disappearingSetBy && disappearingSetBy !== currentUser.id}
-          keepDefault={keepMessages}
-          onClose={() => setShowDisappearing(false)}
-          onSelect={async (days) => {
-            try {
-              if (disappearingDays > 0 && disappearingSetBy && disappearingSetBy !== currentUser.id) {
-                // Limited mode: user can only keep messages (per-user override)
-                const keepRef = doc(db, 'userChats', currentUser.id, 'chats', contact.id);
-                await setDoc(keepRef, { keepMessages: true }, { merge: true });
-                setKeepMessages(true);
-                try { localStorage.setItem(`chat_keep_${currentUser.id}_${contact.id}`, 'true'); } catch {}
-                // Local-only system note (do not persist or WS)
-                if (typeof setMessages === 'function') {
-                  setMessages(prev => [...prev, { id: `local-keep-${Date.now()}`, type: 'system', sender: 'system', text: 'You chose to keep messages on your device.', timestamp: new Date() }]);
-                }
-              } else {
-                // Full control: set disappearing for chat
-                await setDoc(doc(db, 'chats', computedChatId), {
-                  disappearingDurationDays: days,
-                  disappearingSetAt: serverTimestamp(),
-                  disappearingSetBy: currentUser.id,
-                }, { merge: true });
-                setDisappearingDays(days);
-                try { localStorage.setItem(`chat_disappear_days_${computedChatId}`, String(days)); } catch {}
-
-                // Insert system message
-                const label = days === 0 ? 'off' : (days === 1 ? '24 hours' : days === 7 ? '7 days' : `${Math.round(days/30)} month${days >= 60 ? 's' : ''}`);
-                const sysRef = await addDoc(collection(db, 'chats', computedChatId, 'messages'), {
-                  type: 'system',
-                  sender: 'system',
-                  text: `${currentUser.name || 'Someone'} set disappearing messages to ${label}`,
-                  timestamp: serverTimestamp(),
-                });
-                // Optimistic add to UI
-                if (typeof setMessages === 'function') {
-                  setMessages(prev => [...prev, { id: sysRef.id, type: 'system', sender: 'system', text: `${currentUser.name || 'Someone'} set disappearing messages to ${label}`, timestamp: new Date() }]);
-                }
-
-                // Notify via WebSocket for real-time on the other user's side
-                try {
-                  if (typeof sendJsonMessage === 'function') {
-                    sendJsonMessage({
-                      type: 'system_notice',
-                      data: {
-                        chatId: computedChatId,
-                        text: `${currentUser.name || 'Someone'} set disappearing messages to ${label}`,
-                        timestamp: Date.now(),
-                      }
-                    });
-                  }
-                } catch (e) {
-                  // ignore WS failures
-                }
-              }
-            } catch (e) {
-              console.error('Failed to set disappearing messages:', e);
-              alert('Failed to set disappearing messages');
-            } finally {
-              setShowDisappearing(false);
-            }
-          }}
-        />
-      )}
 
       <SettingsPanel
         showSettings={showSettings}

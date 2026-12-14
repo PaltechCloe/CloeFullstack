@@ -1,5 +1,5 @@
-import { FiBell, FiSearch, FiWifiOff, FiX } from "react-icons/fi";
-import { BiArchiveOut } from "react-icons/bi";
+import { FiBell, FiFolderPlus, FiSearch, FiTrash2, FiWifiOff, FiX } from "react-icons/fi";
+import { BiArchiveIn, BiArchiveOut } from "react-icons/bi";
 import { ChatItem } from "../Chat/ChatItem";
 
 export const ChatListView = ({ view }) => {
@@ -22,16 +22,24 @@ export const ChatListView = ({ view }) => {
       <div className="chatme-header">
         {isSelectionMode && selectedUserIds.length > 0 ? (
           <div className="chatme-bulk-bar">
-            <div className="bulk-count">{selectedUserIds.length} selected</div>
+            <div className="bulk-count" aria-label={`${selectedUserIds.length} selected`}>{selectedUserIds.length}</div>
             <div className="bulk-actions">
-              <button className="bulk-btn" title="Add to Folder" onClick={() => onAddToFolders && onAddToFolders(selectedUserIds)}>Add to Folder</button>
-              <button className="bulk-btn" title="Archive" onClick={() => {
+              <button className="bulk-btn bulk-icon-btn" type="button" title="Add to Folder" aria-label="Add to Folder" onClick={() => onAddToFolders && onAddToFolders(selectedUserIds)}>
+                <FiFolderPlus size={18} aria-hidden="true" />
+              </button>
+              <button className="bulk-btn bulk-icon-btn" type="button" title="Archive" aria-label="Archive" onClick={() => {
                 selectedUserIds.forEach(uid => onArchive(uid));
                 setIsSelectionMode(false);
                 setSelectedUserIds([]);
-              }}>Archive</button>
-              <button className="bulk-btn danger" title="Delete" onClick={() => setShowBatchDeleteConfirm(true)}>Delete</button>
-              <button className="bulk-btn" title="Cancel" onClick={cancelSelection}>Cancel</button>
+              }}>
+                <BiArchiveIn size={18} aria-hidden="true" />
+              </button>
+              <button className="bulk-btn danger bulk-icon-btn" type="button" title="Delete" aria-label="Delete" onClick={() => setShowBatchDeleteConfirm(true)}>
+                <FiTrash2 size={18} aria-hidden="true" />
+              </button>
+              <button className="bulk-btn bulk-icon-btn" type="button" title="Cancel" aria-label="Cancel" onClick={cancelSelection}>
+                <FiX size={18} aria-hidden="true" />
+              </button>
             </div>
           </div>
         ) : (

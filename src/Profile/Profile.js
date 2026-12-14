@@ -1,17 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import { MdCheck, MdClose, MdDarkMode, MdEdit, MdEmail, MdInfo, MdKeyboardArrowDown, MdLink, MdPerson, MdPhone, MdPhotoCamera } from 'react-icons/md';
+import { MdCheck, MdClose, MdDarkMode, MdEdit, MdEmail, MdInfo, MdKeyboardArrowDown, MdLink, MdPerson, MdPhone } from 'react-icons/md';
 import { Account } from "../Settings/Account";
 import { PrivacySettings } from "../Settings/PrivacySettings";
 import { ChatsSettings } from "../Settings/ChatsSettings";
 import { NotificationsSettings } from "../Settings/NotificationsSettings";
 import { AppLockSettings } from '../Settings/AppLockSettings';
 import { AppsSettings } from '../Settings/AppsSettings';
+import cloeAppIcon from '../../icon/foreground.svg';
 import './Profile.css';
 import { loadMyPrivacy, ensurePrivacyLiveSync } from '../utils/privacy';
 import { supabase } from '../supabase/client.js';
-import { storage, ref, uploadBytes, getDownloadURL } from '../supabase/storage.js';
 
 const useIsMobile = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
@@ -49,7 +49,7 @@ const ProfileInfo = ({ user, validationErrors, generateDefaultAvatar, isLoading,
 
     setIsUploadingAvatar(true);
     try {
-      const localAvatarUrl = await new Promise((resolve, reject) => {
+      const { blob, localAvatarUrl } = await new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('Could not read the selected image'));
         reader.onload = () => {
@@ -62,33 +62,64 @@ const ProfileInfo = ({ user, validationErrors, generateDefaultAvatar, isLoading,
             canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
             canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
             canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.82));
+            const mimeType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+            canvas.toBlob(compressedBlob => {
+              if (!compressedBlob) {
+                reject(new Error('Could not process the selected image'));
+                return;
+              }
+              resolve({
+                blob: compressedBlob,
+                localAvatarUrl: canvas.toDataURL(mimeType, 0.82),
+              });
+            }, mimeType, 0.82);
           };
           image.src = reader.result;
         };
         reader.readAsDataURL(file);
       });
 
-      if (!await onSaveField('avatar', localAvatarUrl)) return;
+      const { data, error } = supabase ? await supabase.auth.getUser() : { data: null, error: null };
+      if (error) console.warn('Could not verify the current user for avatar upload.', error);
+      const authUser = data?.user;
+      if (supabase && authUser?.id) {
+        try {
+          const extension = blob.type === 'image/png' ? 'png' : 'jpg';
+          const bucket = supabase.storage.from('profile-avatars');
+          const fileName = `profile-avatar-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
+          const avatarPath = `${authUser.id}/${fileName}`;
+          const { error: uploadError } = await bucket
+            .upload(avatarPath, blob, { upsert: true, contentType: blob.type, cacheControl: '3600' });
+          if (uploadError) throw uploadError;
 
-      try {
-        const { data, error } = supabase ? await supabase.auth.getUser() : { data: null, error: null };
-        if (error) throw error;
-        const userId = data?.user?.id || user.uid || user.id;
-        if (!supabase || !userId) {
-          setStatusMessage({ text: 'Profile photo saved on this device', type: 'success' });
-          return;
+          const { data: publicUrlData } = bucket.getPublicUrl(avatarPath);
+          const avatarUrl = publicUrlData?.publicUrl;
+          if (!avatarUrl) throw new Error('Avatar URL unavailable');
+          if (await onSaveField('avatar', avatarUrl, { userId: authUser.id })) {
+            const { data: existingAvatars, error: listError } = await bucket.list(authUser.id, { search: 'profile-avatar' });
+            if (listError) {
+              console.warn('Could not list previous profile photos for cleanup.', listError);
+            } else {
+              const oldAvatarPaths = (existingAvatars || [])
+                .filter(object => object.name?.startsWith('profile-avatar') && object.name !== fileName)
+                .map(object => `${authUser.id}/${object.name}`);
+              if (oldAvatarPaths.length) {
+                const { error: cleanupError } = await bucket.remove(oldAvatarPaths);
+                if (cleanupError) console.warn('Could not remove previous profile photos.', cleanupError);
+              }
+            }
+            setStatusMessage({ text: 'Profile photo updated', type: 'success' });
+            return;
+          }
+          const { error: removeError } = await bucket.remove([avatarPath]);
+          if (removeError) console.warn('Could not remove the unsaved profile photo.', removeError);
+        } catch (uploadError) {
+          console.warn('Remote avatar upload failed; keeping the local image.', uploadError);
         }
+      }
 
-        const extension = file.type.split('/')[1]?.replace(/[^a-z0-9]/gi, '') || 'img';
-        const avatarRef = ref(storage, `avatars/${encodeURIComponent(userId)}/profile-avatar.${extension}`);
-        await uploadBytes(avatarRef, file);
-        const avatarUrl = await getDownloadURL(avatarRef);
-        if (!avatarUrl) throw new Error('Avatar URL unavailable');
-        await onSaveField('avatar', avatarUrl);
-      } catch (uploadError) {
-        console.warn('Remote avatar upload failed; keeping the local image.', uploadError);
-        setStatusMessage({ text: 'Profile photo saved on this device', type: 'success' });
+      if (await onSaveField('avatar', localAvatarUrl, { localOnly: true })) {
+        setStatusMessage({ text: 'Profile photo saved on this device only', type: 'success' });
       }
     } catch (error) {
       console.error('Local avatar save failed:', error);
@@ -183,11 +214,10 @@ const ProfileInfo = ({ user, validationErrors, generateDefaultAvatar, isLoading,
           type="button"
           onClick={() => avatarInputRef.current?.click()}
           disabled={isLoading || isUploadingAvatar}
-          aria-label="Upload profile photo"
-          title={isUploadingAvatar ? 'Uploading profile photo' : 'Upload profile photo'}
+          aria-label={isUploadingAvatar ? 'Uploading profile photo' : 'Change profile photo'}
+          title={isUploadingAvatar ? 'Uploading profile photo' : 'Change profile photo'}
         >
           <img src={user.avatar || generateDefaultAvatar()} alt="" />
-          <span className="profile-avatar-upload-icon"><MdPhotoCamera aria-hidden="true" /></span>
         </button>
         <input
           ref={avatarInputRef}
@@ -221,18 +251,25 @@ const ProfileInfo = ({ user, validationErrors, generateDefaultAvatar, isLoading,
 };
 
 const StatusMessage = ({ statusMessage, setStatusMessage }) => {
+  useEffect(() => {
+    if (!statusMessage || statusMessage.persistent) return undefined;
+    const timeoutId = window.setTimeout(() => setStatusMessage(null), 4000);
+    return () => window.clearTimeout(timeoutId);
+  }, [statusMessage, setStatusMessage]);
+
   if (!statusMessage) return null;
   return (
-    <div className={`status-message ${statusMessage.type}`} onClick={() => !statusMessage.persistent && setStatusMessage(null)}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        {statusMessage.type === 'success' ? (
-          <path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7l-1.41-1.41L9 16.17Z" fill="currentColor" />
-        ) : (
+    <div className={`status-message ${statusMessage.type}`} role="status" aria-live="polite" onClick={() => !statusMessage.persistent && setStatusMessage(null)}>
+      {statusMessage.type === 'success' ? (
+        <img className="status-message-app-icon" src={cloeAppIcon} alt="" aria-hidden="true" />
+      ) : (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor" />
-        )}
-      </svg>
-      {statusMessage.text}
-      {!statusMessage.persistent && <button className="close-message">&times;</button>}
+        </svg>
+      )}
+      <span className="status-message-text">
+        {statusMessage.text === 'Profile photo updated' ? <>Profile Photo<br /><span className="status-message-updated">Updated</span></> : statusMessage.text}
+      </span>
     </div>
   );
 };
@@ -329,7 +366,7 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const saveProfileField = async (field, value) => {
+  const saveProfileField = async (field, value, options = {}) => {
     setIsLoading(true);
     setStatusMessage(null);
     const errors = {};
@@ -344,6 +381,27 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
       return false;
     }
     try {
+      if (field === 'avatar' && options.userId && supabase && !options.localOnly) {
+        const updatedAt = new Date().toISOString();
+        const { data: profile, error } = await supabase
+          .from('users')
+          .update({ photoURL: value, updatedAt })
+          .eq('uid', options.userId)
+          .select('uid')
+          .maybeSingle();
+        if (error) throw error;
+
+        if (!profile) {
+          const { error: insertError } = await supabase.from('users').upsert({
+            id: options.userId,
+            uid: options.userId,
+            photoURL: value,
+            updatedAt,
+          }, { onConflict: 'id' });
+          if (insertError) throw insertError;
+        }
+      }
+
       const path = field.split('.');
       const updatedUser = { ...user };
       let current = updatedUser;

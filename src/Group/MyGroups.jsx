@@ -40,7 +40,7 @@ const GROUPS_CACHE_KEY = 'myGroups_cached';
 const GROUPS_CACHE_TIMESTAMP = 'myGroups_timestamp';
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
-const MyGroupsInner = ({ searchQuery: externalSearchQuery, onGroupViewChange }) => {
+const MyGroupsInner = ({ searchQuery: externalSearchQuery, onGroupViewChange, currentTheme = document.documentElement.dataset.theme || 'dark', setCurrentTheme }) => {
   // Initialize currentUser FIRST before any state or effects
   const currentUser = auth.currentUser;
   
@@ -1019,6 +1019,8 @@ const MyGroupsInner = ({ searchQuery: externalSearchQuery, onGroupViewChange }) 
               onBackClick={handleBackToGroups}
               isMobileView={isMobileView}
               onMessageCreated={handleMessageCreated}
+              currentTheme={currentTheme}
+              setCurrentTheme={setCurrentTheme}
             />
           ) : (
             <div className="group-empty-chat">

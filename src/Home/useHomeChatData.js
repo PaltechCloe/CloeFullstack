@@ -495,31 +495,6 @@ export const useHomeChatData = ({ user, selectedChat }) => {
             });
           });
 
-        // Subscribe to disappearing settings per chat (for clock badge on list)
-        const disappearingUnsubscribers = chatsData
-          .filter((chat) => !chat.isYourself && chat.chatId !== yourselfChatId)
-          .map((chat) => {
-            const chatDocRef = doc(db, 'chats', chat.chatId);
-            return onSnapshot(chatDocRef, (snap) => {
-              const d = snap.data() || {};
-              const daysRaw = d.disappearingDurationDays;
-              const days = Number(daysRaw ?? 0);
-              const safeDays = Number.isFinite(days) ? days : 0;
-              setChats((prev) => prev.map((c) => (
-                c.uid === chat.uid
-                  ? { ...c, disappearingDays: safeDays, hasDisappearingActive: safeDays > 0 }
-                  : c
-              )));
-            }, () => {
-              // On error, default to off
-              setChats((prev) => prev.map((c) => (
-                c.uid === chat.uid
-                  ? { ...c, hasDisappearingActive: false, disappearingDays: 0 }
-                  : c
-              )));
-            });
-          });
-
         // Set up unread message listeners
         const unreadUnsubscribers = chatsData
           .filter((chat) => !chat.isYourself && chat.chatId !== yourselfChatId)
@@ -546,7 +521,6 @@ export const useHomeChatData = ({ user, selectedChat }) => {
         return () => {
           messageUnsubscribers.forEach((unsub) => unsub());
           unreadUnsubscribers.forEach((unsub) => unsub());
-          disappearingUnsubscribers.forEach((unsub) => unsub());
         };
       } catch (error) {
         console.error('ChatMe: Error fetching chats:', error);

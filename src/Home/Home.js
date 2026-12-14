@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Gear, Users } from 'phosphor-react';
+import { Gear } from 'phosphor-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Chat } from '../Chat/Chat';
 import { ChatListContent } from './HomeChatList';
@@ -67,6 +67,7 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
       'content',
       currentTheme === 'light' ? '#f5f7f8' : '#111820'
     );
+    window.AndroidMessages?.setAppTheme?.(currentTheme);
   }, [currentTheme]);
 
   useEffect(() => {
@@ -159,6 +160,10 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
     setUser(updatedUser);
   };
 
+  const handleThemeChange = (theme) => {
+    setUser(prevUser => ({ ...prevUser, theme }));
+  };
+
   const handleSidebarToggle = () => {
     setIsSidebarExpanded(prev => !prev);
   };
@@ -189,7 +194,19 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
       ),
       label: 'Chats'
     },
-    { key: 'Groups', icon: <Users size={24} />, label: 'Groups' },
+    {
+      key: 'Groups',
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 52 52" fill="currentColor" aria-hidden="true">
+          <g>
+            <path d="M15.9,28c-1.4-2.1-2.1-4.5-2.1-7.2c0-4.6,1.9-8.4,4.9-10.7c-1-1.8-3-3.1-5.6-3.1c-4.4,0-6.9,3.6-6.9,7.7c0,2.2,0.7,4.1,2.2,5.4c0.8,0.8,1.5,1.8,1.5,2.8S9.5,24.9,7,26c-3.6,1.6-6.9,3.8-7,7.1C0.1,35.3,1.5,37,3.6,37h3.3c0.5,0,1-0.3,1.3-0.8c1.6-2.9,4.6-4.7,7.1-6C16.2,29.8,16.4,28.7,15.9,28z" />
+            <path d="M45.1,26c-2.5-1.1-2.9-2-2.9-3.1s0.7-2.1,1.5-2.8c1.5-1.4,2.2-3.2,2.2-5.4c0-4.1-2.4-7.7-6.9-7.7c-2.6,0-4.6,1.3-5.7,3.1c3,2.3,4.9,6.1,4.9,10.7c0,2.7-0.7,5.1-2.1,7.2c-0.5,0.8-0.2,1.8,0.6,2.2c2.5,1.2,5.5,3.1,7.1,6c0.3,0.5,0.8,0.8,1.3,0.8h3.3c2.1,0,3.5-1.7,3.5-3.9C52,29.8,48.7,27.6,45.1,26z" />
+            <path d="M32.7,33.3c-2.7-1.2-3.2-2.3-3.2-3.4c0-1.2,0.8-2.3,1.7-3.1c1.6-1.5,2.5-3.6,2.5-6c0-4.5-2.7-8.4-7.6-8.4s-7.6,3.9-7.6,8.4c0,2.4,0.9,4.5,2.5,6c0.9,0.9,1.7,2,1.7,3.1c0,1.2-0.4,2.2-3.2,3.4c-4,1.7-7.8,3.6-7.9,7.2c0,2.4,1.8,4.4,4.1,4.4h10.4h10.4c2.3,0,4.1-2,4.1-4.4C40.5,37,36.7,35.1,32.7,33.3z" />
+          </g>
+        </svg>
+      ),
+      label: 'Groups'
+    },
     { key: 'Settings', icon: <Gear size={24} />, label: 'Settings' },
     {
       key: 'Profile',
@@ -238,6 +255,8 @@ export const Home = ({ user: initialUser, onLogout, onForegroundToast }) => {
             <MyGroups
               searchQuery={searchQuery}
               onGroupViewChange={handleGroupViewChange}
+              currentTheme={currentTheme}
+              setCurrentTheme={handleThemeChange}
             />
           </div>
         );

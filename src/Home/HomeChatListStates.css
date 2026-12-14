@@ -197,22 +197,9 @@
 }
 
 /* Selected Chat Item Highlight */
-.chatme-chat-item.selected {
-  background-color: rgba(0, 168, 132, 0.1);
-  border-radius: 0;
-}
-
-.chatme-chat-item.selected:hover {
-  background-color: rgba(0, 168, 132, 0.15);
-}
-
-/* Light Mode Selected Highlight */
-@media (prefers-color-scheme: light) {
-  .chatme-chat-item.selected {
-    background-color: rgba(37, 211, 102, 0.1);
-  }
-
-  .chatme-chat-item.selected:hover {
-    background-color: rgba(37, 211, 102, 0.15);
-  }
+.chatme-chat-item.selected,
+.chatme-chat-item.selected:hover,
+.chatme-chat-item.chatme-selected,
+.chatme-chat-item.chatme-selected:hover {
+  background-color: transparent;
 }

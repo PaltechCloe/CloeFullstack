@@ -340,6 +340,7 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
 
     // 2. Fetch from Supabase in background
     if (!hasCache) setIsLoading(true);
+    let userDirectoryUnsubscriber = null;
     const userChatsQuery = query(collection(db, 'userChats', currentUser.uid, 'chats'));
     const unsubscribe = onSnapshot(userChatsQuery, async (snapshot) => {
       try {
@@ -516,6 +517,33 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
         // console.log('💾 Saved', chatsData.length, 'chats to cache');
         setIsLoading(false);
 
+        if (userDirectoryUnsubscriber) userDirectoryUnsubscriber();
+        const directoryUids = [...contactUids, currentUser.uid];
+        if (directoryUids.length) {
+          const userDirectoryQuery = query(
+            collection(db, 'user_directory'),
+            where('uid', 'in', directoryUids)
+          );
+          userDirectoryUnsubscriber = onSnapshot(userDirectoryQuery, (profileSnapshot) => {
+            const profilesByUid = new Map(
+              profileSnapshot.docs.map((profileDoc) => {
+                const profile = profileDoc.data();
+                return [profile.uid || profileDoc.id, profile];
+              })
+            );
+            setChats((previousChats) => {
+              const updatedChats = previousChats.map((chat) => {
+                const profile = profilesByUid.get(chat.uid);
+                if (!profile) return chat;
+                const photoURL = profile.photoURL || 'https://ui-avatars.com/api/?name=Unknown';
+                return { ...chat, photoURL, profilePicture: photoURL };
+              });
+              ChatCache.save(cacheKey, updatedChats, ChatCache.MAX_AGE.CHATLIST);
+              return updatedChats;
+            });
+          });
+        }
+
         // Set up message listeners for each chat (including self-chat)
         const messageUnsubscribers = chatsData
           .map((chat) => {
@@ -578,31 +606,6 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
             });
           });
 
-        // Subscribe to disappearing settings per chat (for clock badge on list)
-        const disappearingUnsubscribers = chatsData
-          .filter((chat) => !chat.isYourself && chat.chatId !== yourselfChatId)
-          .map((chat) => {
-            const chatDocRef = doc(db, 'chats', chat.chatId);
-            return onSnapshot(chatDocRef, (snap) => {
-              const d = snap.data() || {};
-              const daysRaw = d.disappearingDurationDays;
-              const days = Number(daysRaw ?? 0);
-              const safeDays = Number.isFinite(days) ? days : 0;
-              setChats((prev) => prev.map((c) => (
-                c.uid === chat.uid
-                  ? { ...c, disappearingDays: safeDays, hasDisappearingActive: safeDays > 0 }
-                  : c
-              )));
-            }, () => {
-              // On error, default to off
-              setChats((prev) => prev.map((c) => (
-                c.uid === chat.uid
-                  ? { ...c, hasDisappearingActive: false, disappearingDays: 0 }
-                  : c
-              )));
-            });
-          });
-
         // Set up unread message listeners
         const unreadUnsubscribers = chatsData
           .filter((chat) => !chat.isYourself && chat.chatId !== yourselfChatId)
@@ -629,7 +632,6 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
         return () => {
           messageUnsubscribers.forEach((unsub) => unsub());
           unreadUnsubscribers.forEach((unsub) => unsub());
-          disappearingUnsubscribers.forEach((unsub) => unsub());
         };
       } catch (error) {
         console.error('ChatMe: Error fetching chats:', error);
@@ -642,7 +644,10 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
       setIsLoading(false);
     });
 
-    return () => unsubscribe();
+    return () => {
+      unsubscribe();
+      if (userDirectoryUnsubscriber) userDirectoryUnsubscriber();
+    };
   }, [currentUser?.uid]);
 
   // Mark messages as read when chat is opened
@@ -868,7 +873,7 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
 
         {(!selectedChat || !isMobileView) && currentUser && !selectedFolder && (
           <FloatingActionButton
-            className="chatme-fab"
+            className="chatme-fab-container"
             contacts={contacts}
             onNewChat={handleNewChat}
             onOpenNewChat={() => setShowNewChatPage(true)}

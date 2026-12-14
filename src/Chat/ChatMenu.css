@@ -7,8 +7,9 @@
   position: absolute;
   right: 0;
   top: 100%;
-  width: 210px;
-  min-width: 210px;
+  width: 180px;
+  min-width: 180px;
+  height: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;

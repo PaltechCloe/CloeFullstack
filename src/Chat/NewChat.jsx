@@ -186,7 +186,7 @@ export const NewChat = ({
 
   const page = (
     <main className="new-chat-page">
-      <header className="new-chat-header">
+      <header className={`new-chat-header${showSearch ? ' is-searching' : ''}`}>
         <button className="new-chat-back" type="button" onClick={closePage} aria-label="Back to chats" title="Back">
           <FiArrowLeft />
         </button>

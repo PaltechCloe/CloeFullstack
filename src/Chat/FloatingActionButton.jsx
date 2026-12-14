@@ -25,6 +25,7 @@ export const FloatingActionButton = ({
   onOpenNewChat,
   isChatSelected,
   currentUser,
+  className = '',
 }) => {
   const fabContainerRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -181,7 +182,7 @@ export const FloatingActionButton = ({
 
   return (
     <>
-      <div className="fab-container" ref={fabContainerRef}>
+      <div className={`fab-container ${className}`} ref={fabContainerRef}>
         {isOpen && (
           <div className="fab-menu">
             <button className="fab-menu-item" onClick={() => {
@@ -223,11 +224,11 @@ export const FloatingActionButton = ({
           </div>
         )}
         <button
-          className={`fab-main ${isOpen ? 'open' : ''}`}
+          className="fab-main"
           onClick={toggleMenu}
           aria-label="Create new"
         >
-          {isOpen ? <FiX /> : <FiPlus size={24} strokeWidth={3} />}
+          <FiPlus size={24} strokeWidth={3} />
         </button>
       </div>
 
@@ -288,7 +289,7 @@ export const FloatingActionButton = ({
 };
 
 FloatingActionButton.propTypes = {
-
+  className: PropTypes.string,
   contacts: PropTypes.arrayOf(
     PropTypes.shape({
       id: PropTypes.string.isRequired,

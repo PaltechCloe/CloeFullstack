@@ -1,0 +1,76 @@
+.mobile-tabsConnect {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  width: min(220px, calc(100vw - 32px));
+  height: 48px;
+  box-sizing: border-box;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgb(13 20 26 / 100%);
+  z-index: 100;
+}
+
+:root[data-theme="light"] .mobile-tabsConnect {
+  border: 1px solid var(--home-border);
+  background: #d5dce1;
+  box-shadow: none;
+}
+
+.mobile-tabConnect {
+  min-height: 46px;
+  flex: 0 0 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--home-muted);
+  cursor: pointer;
+  height: 100%;
+  position: relative;
+}
+.mobile-tabConnect.active {
+  background: transparent;
+  color: #00a884;
+}
+
+:root[data-theme="light"] .mobile-tabConnect.active {
+  color: var(--home-accent);
+}
+.mobile-tabConnect.active::before {
+  display: none;
+}
+
+.mobile-tabConnect > * {
+  position: relative;
+}
+
+.mobile-tab-iconConnect {
+  height: 21px;
+}
+.mobile-tab-labelConnect {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: #555;
+}

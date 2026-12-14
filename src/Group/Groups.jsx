@@ -11,7 +11,7 @@ import { collection, query, where, getDocs } from '@supabase/firestore';
 import { db } from '../supabase/index.js';
 import "./Groups.css";
    
-export const Groups = ({ initialGroup, onBackClick, isMobileView, onMessageCreated }) => {
+export const Groups = ({ initialGroup, onBackClick, isMobileView, onMessageCreated, currentTheme = document.documentElement.dataset.theme || 'dark', setCurrentTheme }) => {
   const [activeTab, setActiveTab] = useState('chat');
   const [messages, setMessages] = useState(initialGroup?.messages || []);
   const [showGroupInfo, setShowGroupInfo] = useState(false);
@@ -138,6 +138,8 @@ export const Groups = ({ initialGroup, onBackClick, isMobileView, onMessageCreat
           setForwardMessage={setForwardMessage}
           setShowForwardMenu={setShowForwardMenu}
           onBackClick={handleBackClick}
+          currentTheme={currentTheme}
+          setCurrentTheme={setCurrentTheme}
         />
       </div>
 

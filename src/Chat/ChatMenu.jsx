@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { 
-  FiSettings, 
   FiTrash2,
   FiDownload,
   FiImage
@@ -17,8 +16,7 @@ export const ChatMenu = ({
   setShowChatMenu,
   setShowWallpaper,
   currentWallpaper,
-  resetWallpaper,
-  openDisappearingModal
+  resetWallpaper
 }) => {
   if (!showChatMenu) return null;
   
@@ -79,22 +77,6 @@ export const ChatMenu = ({
           <span className="menu-item-text">Export Chat</span>
         </button>
         
-        {/* Disappearing messages */}
-        <button
-          className="menu-item"
-          onClick={() => {
-            if (typeof openDisappearingModal === 'function') openDisappearingModal();
-            setShowChatMenu(false);
-          }}
-          aria-label="Disappearing messages"
-        >
-          <span className="menu-item-icon">
-            {/* reuse FiSettings icon for now */}
-            <FiSettings color="#8696a0" />
-          </span>
-          <span className="menu-item-text">Disappearing messages</span>
-        </button>
-
         {/* Clear chat */}
         <button 
           className="menu-item"
@@ -132,7 +114,6 @@ ChatMenu.propTypes = {
     })
   ]),
   resetWallpaper: PropTypes.func.isRequired,
-  openDisappearingModal: PropTypes.func,
 } ; 
 
 ChatMenu.defaultProps = {

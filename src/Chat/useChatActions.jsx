@@ -90,19 +90,6 @@ export const useChatActions = ({
     let optimisticId = null;
 
     try {
-      // Read disappearing setting for this chat
-      let expiresAt = null;
-      try {
-        const chatRef = doc(db, 'chats', chatId);
-        const chatSnap = await getDoc(chatRef);
-        const days = Number((chatSnap.data() || {}).disappearingDurationDays || 0);
-        if (Number.isFinite(days) && days > 0) {
-          expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
-        }
-      } catch (e) {
-        // ignore
-      }
-
       console.log("useChatActions.js: handleSendMessage: Preparing message", {
         ...logContext,
         chatId,
@@ -132,7 +119,6 @@ export const useChatActions = ({
         readBy: [],
         deletedBy: [],
         isPinned: false,
-        ...(expiresAt ? { expiresAt } : {}),
       };
 
       console.log("useChatActions.js: handleSendMessage: Adding optimistic message to state", {
@@ -155,7 +141,6 @@ export const useChatActions = ({
           readBy: [],
           deletedBy: [],
           isPinned: false,
-          ...(expiresAt ? { expiresAt: expiresAt.toISOString() } : {}),
         }
       );
       if (!savedMessage.id) throw new Error('Supabase did not return a message ID');

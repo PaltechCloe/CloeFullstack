@@ -75,3 +75,28 @@
   width: 34px;
   height: 34px;
 }
+
+:root[data-theme="light"] .cloe-login-page {
+  background: #f5f7f8;
+  color: #17212b;
+}
+
+:root[data-theme="light"] .cloe-login-logo {
+  filter: brightness(0) saturate(100%) opacity(0.78);
+}
+
+:root[data-theme="light"] .cloe-login-google-button {
+  border: 1px solid var(--home-border, #dce3e6);
+  background: #c1cbd2;
+  color: #17212b;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .cloe-login-google-button:hover,
+:root[data-theme="light"] .cloe-login-google-button:active,
+:root[data-theme="light"] .cloe-login-google-button:focus,
+:root[data-theme="light"] .cloe-login-google-button:focus-visible {
+  border-color: var(--home-border, #dce3e6);
+  background: #c1cbd2;
+  box-shadow: none;
+}

@@ -21,6 +21,8 @@ export const ChatScreen = ({
   setForwardMessage,
   setShowForwardMenu,
   onBackClick = () => { },
+  currentTheme = document.documentElement.dataset.theme || 'dark',
+  setCurrentTheme = () => {},
 }) => {
   const currentUser = auth.currentUser;
 
@@ -662,6 +664,8 @@ export const ChatScreen = ({
         onPinClick={handlePinClick}
         onUnpinMessage={togglePinMessage}
         onBackClick={onBackClick}
+        currentTheme={currentTheme}
+        setCurrentTheme={setCurrentTheme}
         setShowSearch={setShowSearch}
         setShowGroupInfo={setShowGroupInfo}
         setShowClearChatConfirm={(val) => val && window.confirm('Clear chat?') && clearChatForMe()}

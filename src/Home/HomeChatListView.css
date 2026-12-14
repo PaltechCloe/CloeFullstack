@@ -1,0 +1,330 @@
+.chatme-main-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background: var(--home-bg);
+}
+
+.chatme-main-container.desktop-view {
+  flex-direction: row;
+}
+
+.chatme-main-container.mobile-view {
+  flex-direction: column;
+}
+
+.chatme-chat-list {
+  width: clamp(320px, 34%, 440px);
+  min-width: 0;
+  max-width: 440px;
+  flex: 0 0 clamp(320px, 34%, 440px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--home-bg);
+  z-index: 10;
+}
+
+.chatme-chat-window {
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--home-bg);
+}
+
+.chatme-chat-window.side-by-side {
+  width: auto;
+  flex: 1 1 0;
+}
+
+@media (max-width: 768px) {
+  .chatme-main-container.mobile-view .chatme-chat-list {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 100%;
+  }
+}
+
+.chatme-chat-list-container {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  background: var(--home-bg);
+}
+
+.chatme-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 64px;
+  padding: env(safe-area-inset-top, 0px) 16px 8px;
+  background: var(--home-bg);
+}
+
+.chatme-header-top {
+  min-width: 0;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chatme-search-field {
+  min-width: 80px;
+  height: 40px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 0 12px;
+  border-radius: 24px;
+  background: var(--home-panel);
+  color: var(--home-muted);
+}
+
+.chatme-search-field:focus-within {
+  box-shadow: 0 0 0 1px var(--home-accent);
+}
+
+.chatme-search-input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--home-text);
+  font-size: 14px;
+}
+
+.chatme-search-input::placeholder {
+  color: var(--home-muted);
+}
+
+.chatme-profile-shortcut {
+  width: 40px;
+  height: 40px;
+  display: none;
+  flex: 0 0 40px;
+  position: relative;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.chatme-profile-shortcut img,
+.chatme-profile-shortcut-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.chatme-profile-shortcut img {
+  position: absolute;
+  object-fit: cover;
+}
+
+.chatme-profile-shortcut-fallback {
+  display: grid;
+  place-items: center;
+  background: #4285f4;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chatme-profile-shortcut-fallback[hidden] {
+  display: none;
+}
+
+.chatme-header-buttons {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chatme-all-btn,
+.chatme-archive-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-tap-highlight-color: transparent;
+  border: 0;
+  background: transparent;
+  color: var(--home-text);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.chatme-all-btn {
+  margin-left: -8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.chatme-archive-btn {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.chatme-notification-btn {
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--home-accent);
+  cursor: pointer;
+}
+
+.notification-badge {
+  min-width: 16px;
+  height: 16px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--home-danger);
+  color: #fff;
+  font-size: 9px;
+}
+
+.chatme-chat-list-items {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 10px calc(58px + env(safe-area-inset-bottom, 0px));
+  background: var(--home-bg);
+}
+
+.chatme-chat-list-items .chatme-chat-item:first-of-type {
+  margin-top: 4px;
+}
+
+.chatme-empty-state,
+.chatme-no-chats-found {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--home-muted);
+}
+
+.chatme-empty-state p,
+.chatme-no-chats-found p {
+  margin: 0;
+  color: var(--home-muted);
+}
+
+.chatme-fab,
+.in-folder-fab {
+  border: 0;
+  border-radius: 50%;
+  background: #083f5e2f;
+  color: var(--home-accent);
+  cursor: pointer;
+  z-index: 110;
+}
+
+.chatme-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  width: 56px;
+  height: 56px;
+}
+
+.in-folder-fab {
+  position: absolute;
+  right: 16px;
+  bottom: 70px;
+}
+
+.chatme-bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 24px;
+  background: var(--home-panel-strong, #202c33);
+}
+
+.bulk-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  flex: 1;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.bulk-actions .bulk-btn:not(:last-child) {
+  justify-self: center;
+}
+
+.bulk-actions .bulk-btn:last-child {
+  justify-self: end;
+  margin-right: -10px;
+  padding-right: 8px;
+}
+
+.bulk-count {
+  color: var(--home-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bulk-btn {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--home-text);
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.bulk-btn.danger,
+.delete-btn {
+  color: #ff6b6b;
+}
+
+.chatme-offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-bottom: 1px solid rgba(255, 68, 68, 0.2);
+  background: rgba(255, 68, 68, 0.1);
+  color: var(--home-danger);
+  font-size: 13px;
+}
+
