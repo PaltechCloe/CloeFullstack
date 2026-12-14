@@ -15,6 +15,7 @@ import {
   FiTrash2,
   FiStar,
   FiShare2,
+  FiClock,
 } from 'react-icons/fi';
 import { BsPinFill } from 'react-icons/bs';
 import { DeviceDetection } from '../utils/deviceDetection';
@@ -536,6 +537,7 @@ export const MessageItem = ({
     const status = message.status || 'sent';
     return (
       <span className={`status-indicator ${status}`} aria-label={`Message ${status}`}>
+        {status === 'pending' && <FiClock aria-hidden="true" />}
         {status === 'sent' && renderTicks()}
         {status === 'delivered' && renderTicks(true)}
         {status === 'read' && (

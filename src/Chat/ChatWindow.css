@@ -214,16 +214,29 @@
 /* No messages placeholder */
 .no-messages-placeholder {
   display: flex;
+  min-height: 100%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   flex: 1;
   color: var(--text-secondary);
+  text-align: center;
+  padding: 32px 20px;
 }
 
 .no-messages-icon {
-  font-size: 48px;
-  margin-bottom: 10px;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  color: #8696a0;
+  opacity: 0.55;
+}
+
+.no-messages-placeholder p {
+  margin: 0;
+  color: #8696a0;
+  opacity: 0.55;
+  font-size: 13px;
 }
 
 /* Date separator */
@@ -921,6 +934,7 @@
     min-height: 0;
     box-sizing: border-box;
     padding: 8px 12px;
+    padding-bottom: calc(var(--chat-footer-height, 64px) + 8px);
   }
 
   .message {
@@ -928,9 +942,11 @@
   }
 
   .chat-footer-vibe {
-    position: relative;
+    position: fixed;
     flex: 0 0 auto;
-    bottom: auto;
+    bottom: var(--app-keyboard-inset, 0px);
+    left: 0;
+    right: 0;
     width: 100%;
     padding: 1px 12px;
   }

@@ -1,12 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { FiFolder, FiLock } from 'react-icons/fi';
+import { MdFingerprint } from 'react-icons/md';
 import { BiPin } from 'react-icons/bi';
+import { getChatSecurity, saveChatSecurity, verifyChatSecurity } from '../utils/chatSecurity';
 
 export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, searchQuery, onTogglePinFolder, onLockFolders, onUnlockFolders }) => {
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const pressTimer = useRef(null);
+  const [showLockedFolders, setShowLockedFolders] = useState(false);
+  const [pullDistance, setPullDistance] = useState(0);
+  const pullStartYRef = useRef(null);
+  const pullReadyAtRef = useRef(null);
+  const [securityDialogMode, setSecurityDialogMode] = useState(null);
+  const [securityStep, setSecurityStep] = useState(2);
+  const [pin, setPin] = useState('');
+  const [pinConfirm, setPinConfirm] = useState('');
+  const [securityError, setSecurityError] = useState('');
+  const [pendingFolders, setPendingFolders] = useState([]);
+  const [pendingAction, setPendingAction] = useState(null);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -48,6 +61,133 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
   const selectedFolders = folders.filter(f => selectedIds.has(f.id));
   const anySelectedLocked = selectedFolders.some(f => f.isLocked);
   const anySelectedUnlocked = selectedFolders.some(f => !f.isLocked);
+  const hasLockedFolders = folders.some((folder) => folder.isLocked);
+
+  const closeSecurityDialog = () => {
+    setSecurityDialogMode(null);
+    setSecurityError('');
+    setPin('');
+    setPinConfirm('');
+    setPendingFolders([]);
+    setPendingAction(null);
+  };
+
+  const completePendingAction = async () => {
+    if (pendingAction === 'lock') await onLockFolders?.(pendingFolders);
+    if (pendingAction === 'unlock') await onUnlockFolders?.(pendingFolders);
+    if (pendingAction === 'reveal') setShowLockedFolders(true);
+    closeSecurityDialog();
+  };
+
+  const requestLockFolders = (targets) => {
+    if (getChatSecurity()) {
+      onLockFolders?.(targets);
+      return;
+    }
+    setPendingFolders(targets);
+    setPendingAction('lock');
+    setSecurityStep(2);
+    setSecurityDialogMode('setup');
+  };
+
+  const requestUnlockFolders = (targets) => {
+    setPendingFolders(targets);
+    setPendingAction('unlock');
+    setPin('');
+    setSecurityError('');
+    setSecurityDialogMode(getChatSecurity() ? 'unlock' : 'setup');
+    setSecurityStep(2);
+  };
+
+  const revealLockedFolders = () => {
+    if (showLockedFolders) {
+      setShowLockedFolders(false);
+      return;
+    }
+    if (!hasLockedFolders) return;
+    setPendingFolders([]);
+    setPendingAction('reveal');
+    setPin('');
+    setSecurityError('');
+    setSecurityDialogMode(getChatSecurity() ? 'unlock' : 'setup');
+    setSecurityStep(2);
+  };
+
+  const handlePullStart = (event) => {
+    if (!hasLockedFolders && !showLockedFolders) return;
+    const organizerTop = event.currentTarget.getBoundingClientRect().top;
+    if (event.touches[0].clientY - organizerTop > 140) return;
+    pullStartYRef.current = event.touches[0].clientY;
+  };
+
+  const handlePullMove = (event) => {
+    if (pullStartYRef.current === null) return;
+    const distance = Math.max(0, Math.min(event.touches[0].clientY - pullStartYRef.current, 30));
+    if (distance < 3) return;
+    setPullDistance(distance);
+    if (distance >= 10 && pullReadyAtRef.current === null) pullReadyAtRef.current = Date.now();
+    if (distance < 10) pullReadyAtRef.current = null;
+    event.preventDefault();
+  };
+
+  const handlePullEnd = () => {
+    if (pullDistance >= 10 && pullReadyAtRef.current && Date.now() - pullReadyAtRef.current >= 1000) {
+      revealLockedFolders();
+    }
+    pullStartYRef.current = null;
+    pullReadyAtRef.current = null;
+    setPullDistance(0);
+  };
+
+  const handleSecuritySubmit = async () => {
+    if (securityDialogMode === 'setup') {
+      if (securityStep === 2) {
+        if (pin.length < 4) {
+          setSecurityError('Use at least 4 digits.');
+          return;
+        }
+        setSecurityStep(3);
+        setSecurityError('');
+        return;
+      }
+      if (pin !== pinConfirm) {
+        setSecurityError('The PINs do not match.');
+        return;
+      }
+      await saveChatSecurity('pin', pin);
+      await completePendingAction();
+      return;
+    }
+
+    const security = getChatSecurity();
+    const verified = security
+      ? await verifyChatSecurity(security.method, security.method === 'pin' ? pin : '')
+      : false;
+    if (!verified) {
+      setSecurityError(security?.method === 'pin' ? 'That PIN does not match.' : 'Biometric authentication was not completed.');
+      return;
+    }
+    await completePendingAction();
+  };
+
+  const handleBiometricSetup = async () => {
+    if (!window.AndroidMessages?.unlockAppLock) {
+      setSecurityError('Biometric authentication is unavailable on this device.');
+      return;
+    }
+    await saveChatSecurity('biometric', '');
+    await completePendingAction();
+  };
+
+  const activePin = securityDialogMode === 'setup' && securityStep === 3 ? pinConfirm : pin;
+  const setActivePin = (value) => {
+    if (securityDialogMode === 'setup' && securityStep === 3) setPinConfirm(value);
+    else setPin(value);
+  };
+  const appendPinDigit = (digit) => {
+    const currentPin = activePin;
+    if (currentPin.length < 8) setActivePin(currentPin + digit);
+  };
 
   const normalizedQuery = (searchQuery || '').toLowerCase().trim();
   const filteredFolders = (normalizedQuery
@@ -59,10 +199,21 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
     const bp = b.isPinned ? 0 : 1;
     if (ap !== bp) return ap - bp;
     return (a.name || '').localeCompare(b.name || '');
-  });
+  }).filter((folder) => Boolean(folder.isLocked) === showLockedFolders);
 
   return (
-    <div className="chatme-chat-list-items">
+    <div
+      className="chatme-chat-list-items"
+      onTouchStart={handlePullStart}
+      onTouchMove={handlePullMove}
+      onTouchEnd={handlePullEnd}
+      onTouchCancel={handlePullEnd}
+    >
+      {hasLockedFolders && pullDistance > 0 && (
+        <div className="chatme-locked-pull-indicator" style={{ height: `${pullDistance}px` }}>
+          {pullDistance >= 10 ? 'Hold, then release' : 'Keep pulling to unlock folders'}
+        </div>
+      )}
       <style>
         .glow-folder {`
   position: relative;
@@ -103,10 +254,10 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
               <>
                 <button className="chatme-all-btn" onClick={() => onRename && onRename(selectedFolders[0])}>Rename</button>
                 {anySelectedUnlocked && (
-                  <button className="chatme-all-btn" onClick={() => typeof onLockFolders === 'function' && onLockFolders(selectedFolders)}>Lock</button>
+                  <button className="chatme-all-btn" onClick={() => requestLockFolders(selectedFolders)}>Lock</button>
                 )}
                 {anySelectedLocked && (
-                  <button className="chatme-all-btn" onClick={() => typeof onUnlockFolders === 'function' && onUnlockFolders(selectedFolders)}>Unlock</button>
+                  <button className="chatme-all-btn" onClick={() => requestUnlockFolders(selectedFolders)}>Unlock</button>
                 )}
                 <button className="chatme-archive-btn danger" onClick={() => onDelete && onDelete(selectedFolders)}>Delete</button>
               </>
@@ -114,10 +265,10 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
               <>
                 <button className="chatme-all-btn" onClick={selectAll}>Select All</button>
                 {anySelectedUnlocked && (
-                  <button className="chatme-all-btn" onClick={() => typeof onLockFolders === 'function' && onLockFolders(selectedFolders)}>Lock</button>
+                  <button className="chatme-all-btn" onClick={() => requestLockFolders(selectedFolders)}>Lock</button>
                 )}
                 {anySelectedLocked && (
-                  <button className="chatme-all-btn" onClick={() => typeof onUnlockFolders === 'function' && onUnlockFolders(selectedFolders)}>Unlock</button>
+                  <button className="chatme-all-btn" onClick={() => requestUnlockFolders(selectedFolders)}>Unlock</button>
                 )}
                 <button className="chatme-archive-btn danger" onClick={() => onDelete && onDelete(selectedFolders)}>Delete</button>
               </>
@@ -128,7 +279,7 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
       )}
       {filteredFolders.length === 0 ? (
         <div className="chatme-empty-state">
-          <p>No folders found</p>
+          <p>{showLockedFolders ? 'No locked folders' : 'No folders found'}</p>
         </div>
       ) : (
         filteredFolders.map((f) => (
@@ -195,6 +346,60 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
           </div>
         ))
       )}
+      {securityDialogMode && (
+        <div className="chatlock-modal-overlay" onClick={closeSecurityDialog}>
+          <div className="chatlock-modal" role="dialog" aria-modal="true" onClick={(event) => event.stopPropagation()}>
+            <div className="chatlock-modal-header">
+              <h3>{securityDialogMode === 'setup' ? 'Set PIN' : 'Unlock folders'}</h3>
+              <button type="button" className="chatlock-close-btn" onClick={closeSecurityDialog} aria-label="Close">×</button>
+            </div>
+
+            {(securityDialogMode === 'setup' || getChatSecurity()?.method === 'pin') && (
+              <div className="chatlock-pin-entry">
+                <p className="chatlock-pin-label">
+                  {securityDialogMode === 'setup'
+                    ? (securityStep === 2 ? 'Enter a new 4–8 digit PIN' : 'Repeat your PIN')
+                    : 'Enter your PIN'}
+                </p>
+                <div className="chatlock-pin-display" aria-label={`${activePin.length} digits entered`}>
+                  {Array.from({ length: Math.max(4, activePin.length) }, (_, index) => (
+                    <span key={index} className={index < activePin.length ? 'filled' : ''} />
+                  ))}
+                </div>
+                <div className="chatlock-keypad" role="group" aria-label="PIN keypad">
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
+                    <button type="button" key={digit} onClick={() => appendPinDigit(String(digit))}>{digit}</button>
+                  ))}
+                  <button type="button" className="chatlock-keypad-secondary" onClick={() => setActivePin('')} aria-label="Clear PIN">C</button>
+                  <button type="button" onClick={() => appendPinDigit('0')}>0</button>
+                  <button type="button" className="chatlock-keypad-secondary chatlock-keypad-delete" onClick={() => setActivePin(activePin.slice(0, -1))} aria-label="Delete last digit">⌫</button>
+                </div>
+              </div>
+            )}
+
+            {securityDialogMode === 'unlock' && getChatSecurity()?.method === 'biometric' && (
+              <p className="chatlock-error" style={{ color: '#8696a0' }}>Use your device biometrics to unlock.</p>
+            )}
+            {securityError && <p className="chatlock-error">{securityError}</p>}
+
+            <div className="chatlock-buttons">
+              {securityDialogMode === 'setup' && (
+                <>
+                  <button type="button" className="chatlock-btn-secondary chatlock-biometric-btn" onClick={handleBiometricSetup}>
+                    <MdFingerprint aria-hidden="true" /> Biometric
+                  </button>
+                  {((securityStep === 2 && pin.length >= 4) || (securityStep === 3 && pinConfirm.length >= 4)) && (
+                    <button type="button" className="chatlock-btn-primary chatlock-continue-btn" onClick={handleSecuritySubmit}>Continue</button>
+                  )}
+                </>
+              )}
+              {securityDialogMode === 'unlock' && (
+                <button type="button" className="chatlock-btn-primary" onClick={handleSecuritySubmit}>Unlock</button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -207,4 +412,6 @@ FolderList.propTypes = {
   chatsMap: PropTypes.instanceOf(Map),
   searchQuery: PropTypes.string,
   onTogglePinFolder: PropTypes.func,
+  onLockFolders: PropTypes.func,
+  onUnlockFolders: PropTypes.func,
 };

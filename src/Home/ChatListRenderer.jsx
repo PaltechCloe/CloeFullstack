@@ -44,6 +44,7 @@ export const ChatList = ({
   onUnarchive,
   onToggleMute,
   onTogglePin,
+  onToggleLock,
   onDelete,
   selectedChat,
   typingUsers = {},  // Real-time from WebSocket
@@ -68,6 +69,7 @@ export const ChatList = ({
   const [notifications, setNotifications] = useState([]);
   const [notificationCount, setNotificationCount] = useState(0);
   const [showNotificationModal, setShowNotificationModal] = useState(false);
+  const [showLockedChats, setShowLockedChats] = useState(false);
   
   const currentUserUid = currentUser?.uid;
 
@@ -337,7 +339,9 @@ export const ChatList = ({
   };
   // Filtered chats (archived/search)
   const filteredChats = useMemo(() => {
-    let filtered = sortedChats;
+    let filtered = showLockedChats
+      ? sortedChats.filter(chat => chat.isLocked)
+      : sortedChats.filter(chat => !chat.isLocked);
 
     // Filter by archived status
     if (showArchived) {
@@ -356,7 +360,7 @@ export const ChatList = ({
     }
 
     return filtered;
-  }, [sortedChats, showArchived, searchQuery]);
+  }, [sortedChats, showArchived, searchQuery, showLockedChats]);
 
   // Dynamic search placeholder per active context
   const searchPlaceholder = useMemo(() => {
@@ -408,7 +412,7 @@ export const ChatList = ({
     searchQuery, setSearchQuery, showArchived, setShowArchived,
     onShowAll, activeTab, hasFolders, onShowFolders, activeFolderName, hasArchivedChats, isOnline,
     isLoading, filteredChats, handleChatItemClick, onAvatarClick, handleOptionsClick, showChatOptions,
-    onUnarchive, onToggleMute, onTogglePin, db, doc, updateDoc,
+    onUnarchive, onToggleMute, onTogglePin, onToggleLock, showLockedChats, setShowLockedChats, hasLockedChats: sortedChats.some(chat => chat.isLocked), db, doc, updateDoc,
     serverTimestamp, currentUserUid, handleLongPress, handleSelect, selectedChat,
     showBatchDeleteConfirm, showNotificationModal, notifications, addUserToChatList, markAsSeen,
     onProfileClick, user,
@@ -429,6 +433,7 @@ ChatList.propTypes = {
   onUnarchive: PropTypes.func,
   onToggleMute: PropTypes.func,
   onTogglePin: PropTypes.func,
+  onToggleLock: PropTypes.func,
   onDelete: PropTypes.func,
   selectedChat: PropTypes.object,
   typingUsers: PropTypes.object,

@@ -12,6 +12,7 @@ import cloeAppIcon from '../../icon/foreground.svg';
 import './Profile.css';
 import { loadMyPrivacy, ensurePrivacyLiveSync } from '../utils/privacy';
 import { supabase } from '../supabase/client.js';
+import { auth } from '../supabase/index.js';
 
 const useIsMobile = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
@@ -194,7 +195,7 @@ const ProfileInfo = ({ user, validationErrors, generateDefaultAvatar, isLoading,
   };
 
   const profileFields = [
-    { field: 'name', label: 'Name', icon: <MdPerson aria-hidden="true" />, value: user.name, placeholder: 'Your full name' },
+    { field: 'username', label: 'Username', icon: <MdPerson aria-hidden="true" />, value: user.username || user.name, placeholder: 'Your username' },
     { field: 'email', label: 'Email', icon: <MdEmail aria-hidden="true" />, value: user.email, type: 'email', placeholder: 'your.email@example.com', editable: false },
     { field: 'phone', label: 'Phone', icon: <MdPhone aria-hidden="true" />, value: user.phone, type: 'tel', placeholder: 'Phone number' },
     { field: 'bio', label: 'Bio', icon: <MdInfo aria-hidden="true" />, value: user.bio || user.about, placeholder: 'Tell something about yourself' }
@@ -278,11 +279,13 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('userProfile');
     const defaultUser = {
-      id: 'user1',
-      name: 'Chief Designer',
-      email: 'campuslives254@gmail.com',
-      phone: '0799745733',
-      bio: 'Be Honest. Be Real. Be you',
+      id: initialUser?.uid || initialUser?.id || '',
+      uid: initialUser?.uid || initialUser?.id || '',
+      username: initialUser?.username || initialUser?.name || initialUser?.email?.split('@')[0] || '',
+      name: initialUser?.username || initialUser?.name || initialUser?.email?.split('@')[0] || '',
+      email: initialUser?.email || '',
+      phone: initialUser?.phone || initialUser?.phoneNumber || '',
+      bio: initialUser?.bio || '',
       avatar: '',
       jobTitle: 'Software Developer',
       company: 'Tech Corp',
@@ -292,7 +295,7 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
         facebook: '',
         instagram: ''
       },
-      about: 'Be Honest. Be Real. Be you',
+      about: initialUser?.bio || '',
       lastSeen: 'everyone',
       profilePhotoVisibility: 'everyone',
       readReceipts: true,
@@ -334,6 +337,45 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
   const [isLoading, setIsLoading] = useState(false);
   const [validationErrors, setValidationErrors] = useState({});
   const [showSidebar, setShowSidebar] = useState(true);
+  const onUserUpdateRef = useRef(onUserUpdate);
+  onUserUpdateRef.current = onUserUpdate;
+  const [authProfile, setAuthProfile] = useState({ resolved: false });
+
+  useEffect(() => auth.onAuthStateChanged(authUser => {
+    setAuthProfile(authUser ? {
+      resolved: true,
+      loaded: authUser.profileLoaded,
+      uid: authUser.uid,
+      username: authUser.username,
+      email: authUser.email,
+      phone: authUser.phoneNumber || '',
+      bio: authUser.bio || '',
+      socialMedia: authUser.socialMedia || {},
+      photoURL: authUser.photoURL || '',
+    } : { resolved: true });
+  }), []);
+
+  useEffect(() => {
+    if (!authProfile.resolved || !authProfile.loaded || !authProfile.uid) return;
+    setUser(previous => {
+      const updated = {
+        ...previous,
+        id: authProfile.uid,
+        uid: authProfile.uid,
+        username: authProfile.username || '',
+        name: authProfile.username || '',
+        email: authProfile.email || previous.email,
+        phone: authProfile.phone,
+        bio: authProfile.bio,
+        about: authProfile.bio,
+        socialMedia: { ...previous.socialMedia, ...authProfile.socialMedia },
+        avatar: authProfile.photoURL || previous.avatar,
+      };
+      localStorage.setItem('userProfile', JSON.stringify(updated));
+      onUserUpdateRef.current(updated);
+      return updated;
+    });
+  }, [authProfile]);
 
   useEffect(() => {
     if (!isMobile) {
@@ -370,7 +412,7 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
     setIsLoading(true);
     setStatusMessage(null);
     const errors = {};
-    if (field === 'name' && !value.trim()) errors.name = 'Name is required';
+    if (field === 'username' && !value.trim()) errors.username = 'Username is required';
     if (field === 'email' && !value) errors.email = 'Email is required';
     else if (field === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
       errors.email = 'Invalid email address';
@@ -381,27 +423,6 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
       return false;
     }
     try {
-      if (field === 'avatar' && options.userId && supabase && !options.localOnly) {
-        const updatedAt = new Date().toISOString();
-        const { data: profile, error } = await supabase
-          .from('users')
-          .update({ photoURL: value, updatedAt })
-          .eq('uid', options.userId)
-          .select('uid')
-          .maybeSingle();
-        if (error) throw error;
-
-        if (!profile) {
-          const { error: insertError } = await supabase.from('users').upsert({
-            id: options.userId,
-            uid: options.userId,
-            photoURL: value,
-            updatedAt,
-          }, { onConflict: 'id' });
-          if (insertError) throw insertError;
-        }
-      }
-
       const path = field.split('.');
       const updatedUser = { ...user };
       let current = updatedUser;
@@ -410,8 +431,66 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
         current = current[path[index]];
       }
       current[path[path.length - 1]] = value;
+      if (field === 'username') {
+        updatedUser.username = value.trim();
+        updatedUser.name = updatedUser.username;
+      }
       if (field === 'bio') updatedUser.about = value;
-      updatedUser.lastModified = new Date().toISOString();
+      const updatedAt = new Date().toISOString();
+      updatedUser.lastModified = updatedAt;
+
+      if (!options.localOnly) {
+        if (!supabase) throw new Error('Supabase is not configured');
+        const { data: authData, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        const authUser = authData?.user;
+        if (!authUser) throw new Error('You must be signed in to save profile changes');
+        if (options.userId && options.userId !== authUser.id) throw new Error('The signed-in user changed during this update');
+
+        updatedUser.id = authUser.id;
+        updatedUser.uid = authUser.id;
+        updatedUser.email = authUser.email || updatedUser.email;
+        const username = updatedUser.username || updatedUser.name || '';
+        const profileChanges = { updatedAt };
+        if (field === 'username') Object.assign(profileChanges, { username, name: username, displayName: username });
+        else if (field === 'phone') profileChanges.phone = updatedUser.phone || '';
+        else if (field === 'bio') profileChanges.bio = updatedUser.bio || '';
+        else if (field === 'avatar') profileChanges.photoURL = updatedUser.avatar || null;
+        else if (path[0] === 'socialMedia') {
+          const { data: existingProfile, error: readError } = await supabase
+            .from('users')
+            .select('socialMedia')
+            .eq('uid', authUser.id)
+            .maybeSingle();
+          if (readError) throw readError;
+          profileChanges.socialMedia = {
+            ...(existingProfile?.socialMedia || {}),
+            [path[1]]: value,
+          };
+        }
+
+        const { data: savedProfile, error } = await supabase
+          .from('users')
+          .update(profileChanges)
+          .eq('uid', authUser.id)
+          .select('uid')
+          .maybeSingle();
+        if (error) throw error;
+        if (!savedProfile) {
+          const { error: insertError } = await supabase.from('users').upsert({
+            id: authUser.id,
+            uid: authUser.id,
+            email: authUser.email,
+            username,
+            name: username,
+            displayName: username,
+            isManual: false,
+            ...profileChanges,
+          }, { onConflict: 'id' });
+          if (insertError) throw insertError;
+        }
+      }
+
       localStorage.setItem('userProfile', JSON.stringify(updatedUser));
       setUser(updatedUser);
       onUserUpdate(updatedUser);
@@ -471,15 +550,13 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
     onUserUpdate(updatedUser);
   };
 
-  const generateDefaultAvatar = () => {
-    const initials = user.name 
-      ? user.name.split(' ').map(n => n[0]).join('').toUpperCase()
+  const generateDefaultAvatar = (name = user.name) => {
+    const initials = name
+      ? name.split(' ').map(n => n[0]).join('').toUpperCase()
       : 'US';
     const colors = ['FFAD08', 'EDD382', 'FC7174', '6DD3CE', 'C8E9A0'];
     const randomColor = colors[Math.floor(Math.random() * colors.length)];
-    const newAvatar = `https://ui-avatars.com/api/?name=${initials}&background=${randomColor}&color=fff&size=256`;
-    setUser(prev => ({ ...prev, avatar: newAvatar }));
-    return newAvatar;
+    return `https://ui-avatars.com/api/?name=${initials}&background=${randomColor}&color=fff&size=256`;
   };
 
   const handleTabChange = (tab) => {
@@ -495,11 +572,18 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
   };
 
   useEffect(() => {
-    if (!user.avatar) {
-      const newAvatar = generateDefaultAvatar();
-      setUser(prev => ({ ...prev, avatar: newAvatar }));
-    }
-  }, []);
+    if (!authProfile.resolved) return;
+    const isPlaceholder = !user.avatar || user.avatar.startsWith('https://ui-avatars.com/api/');
+    if (!isPlaceholder || (user.avatar && !authProfile.photoURL)) return;
+
+    const updatedUser = {
+      ...user,
+      avatar: authProfile.photoURL || generateDefaultAvatar(user.name),
+    };
+    setUser(updatedUser);
+    localStorage.setItem('userProfile', JSON.stringify(updatedUser));
+    onUserUpdate(updatedUser);
+  }, [authProfile, user.avatar, user.name, onUserUpdate]);
 
   const handlePageBack = () => {
     if (typeof onBack === 'function') {
@@ -550,7 +634,8 @@ export const Profile = ({ isMobileView, user: initialUser, resolvedTheme = 'dark
             />
           </div>
           <div className="profile-header-infoprof">
-            <h2 className="profile-header-nameprof">{user.name}</h2>
+            <h2 className="profile-header-nameprof">{user.username || user.name}</h2>
+            <p className="profile-header-phoneprof">{user.email}</p>
             <p className="profile-header-phoneprof">{user.phone}</p>
             <p className="profile-header-bioprof">{user.bio}</p>
           </div>

@@ -193,6 +193,29 @@ export const useHomeChatFolders = ({ currentUser, chats }) => {
     setShowFolderRename(true);
   };
 
+  const setFolderLockState = async (folderTargets, isLocked) => {
+    if (!currentUser?.uid) return;
+    const folderIds = [...new Set((Array.isArray(folderTargets) ? folderTargets : [])
+      .map((folder) => folder?.id)
+      .filter(Boolean))];
+    if (folderIds.length === 0) return;
+
+    try {
+      await Promise.all(folderIds.map((folderId) =>
+        updateDoc(doc(db, 'userFolders', currentUser.uid, 'folders', folderId), { isLocked })
+      ));
+      setFolders((prev) => prev.map((folder) =>
+        folderIds.includes(folder.id) ? { ...folder, isLocked } : folder
+      ));
+      setSelectedFolder((prev) => prev && folderIds.includes(prev.id) ? { ...prev, isLocked } : prev);
+    } catch (error) {
+      console.error('ChatMe: update folder lock state error', error);
+    }
+  };
+
+  const lockFolders = (folderTargets) => setFolderLockState(folderTargets, true);
+  const unlockFolders = (folderTargets) => setFolderLockState(folderTargets, false);
+
   return {
     activeTab, setActiveTab, folders, setFolders, selectedFolder, setSelectedFolder,
     showFolderCreate, setShowFolderCreate, showAddToFolder, setShowAddToFolder,
@@ -204,5 +227,6 @@ export const useHomeChatFolders = ({ currentUser, chats }) => {
     openFolder, openAddChats, closeAddChats, openFolderPickerForChats, confirmAddToFolders,
     startCreateFolderFromPicker, addChatToFolder, removeChatFromFolder, removeChatsFromFolder,
     deleteCurrentFolder, renameCurrentFolder, openFolderDeleteConfirm, openFolderRename,
+    lockFolders, unlockFolders,
   };
 };

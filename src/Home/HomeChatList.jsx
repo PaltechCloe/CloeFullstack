@@ -74,7 +74,7 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
   } = folderState;
 
   const {
-    handleChatClick, handleBackToContacts, handleArchive, handleUnarchive, toggleMute, togglePin,
+    handleChatClick, handleBackToContacts, handleArchive, handleUnarchive, toggleMute, togglePin, toggleLock,
     handleDeleteChat, handleMessageCreated, handleNewChat,
     handleNewContact, handleDeleteContact, handleCreateGroup, handleGroupCreated, handleGroupCreatedAndSubscribe,
   } = useHomeChatListActions({
@@ -295,7 +295,7 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
         // });
         setCurrentUser({
           uid: supabaseUser.uid,
-          name: supabaseUser.displayName || user?.name || 'You',
+          name: supabaseUser.username || supabaseUser.displayName || user?.username || user?.name || 'You',
           profilePicture: supabaseUser.photoURL || user?.avatar || 'https://ui-avatars.com/api/?name=You',
           email: supabaseUser.email || user?.email || 'user@example.com',
           phone: supabaseUser.phoneNumber || user?.phone || '',
@@ -451,7 +451,9 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
           const chatInfo = {
             id: contactUid,
             uid: contactUid,
-            name: isCurrent ? `${data.name || 'Yourself'} (You)` : data.name || 'Unknown',
+            name: isCurrent
+              ? `${data.username || data.name || 'Yourself'} (You)`
+              : data.username || data.name || data.displayName || 'Unknown',
             profilePicture: data.photoURL || 'https://ui-avatars.com/api/?name=Unknown',
             photoURL: data.photoURL || 'https://ui-avatars.com/api/?name=Unknown',
             email: data.email || 'No email',
@@ -536,7 +538,11 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
                 const profile = profilesByUid.get(chat.uid);
                 if (!profile) return chat;
                 const photoURL = profile.photoURL || 'https://ui-avatars.com/api/?name=Unknown';
-                return { ...chat, photoURL, profilePicture: photoURL };
+                const username = profile.username || profile.name || profile.displayName;
+                const name = chat.uid === currentUser.uid
+                  ? `${username || currentUser.name || 'Yourself'} (You)`
+                  : username || chat.name;
+                return { ...chat, name, photoURL, profilePicture: photoURL };
               });
               ChatCache.save(cacheKey, updatedChats, ChatCache.MAX_AGE.CHATLIST);
               return updatedChats;
@@ -721,6 +727,7 @@ const ChatListContent = ({ onChatSelect = () => { }, onProfileClick = () => {}, 
                 onUnarchive={handleUnarchive}
                 onToggleMute={toggleMute}
                 onTogglePin={togglePin}
+                onToggleLock={toggleLock}
                 onDelete={handleDeleteChat}
                 selectedChat={selectedChat}
                 typingUsers={typingUsers}

@@ -53,6 +53,29 @@ const AppEntry = () => {
   const [appTheme, setAppTheme] = useState(initialTheme);
 
   useEffect(() => {
+    const viewport = window.visualViewport;
+    const updateViewportHeight = () => {
+      const height = viewport?.height ?? window.innerHeight;
+      const top = viewport?.offsetTop ?? 0;
+      const keyboardInset = Math.max(0, window.innerHeight - top - height);
+      document.documentElement.style.setProperty('--app-viewport-height', `${height}px`);
+      document.documentElement.style.setProperty('--app-viewport-top', `${top}px`);
+      document.documentElement.style.setProperty('--app-keyboard-inset', `${keyboardInset}px`);
+    };
+
+    updateViewportHeight();
+    viewport?.addEventListener('resize', updateViewportHeight);
+    viewport?.addEventListener('scroll', updateViewportHeight);
+    window.addEventListener('resize', updateViewportHeight);
+
+    return () => {
+      viewport?.removeEventListener('resize', updateViewportHeight);
+      viewport?.removeEventListener('scroll', updateViewportHeight);
+      window.removeEventListener('resize', updateViewportHeight);
+    };
+  }, []);
+
+  useEffect(() => {
     const updateTheme = () => {
       const nextTheme = getResolvedTheme();
       setAppTheme(nextTheme);

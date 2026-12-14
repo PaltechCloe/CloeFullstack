@@ -219,6 +219,45 @@ export const useHomeChatListActions = ({
     }
   };
 
+  const toggleLock = async (chatIdOrUid) => {
+    const chat = chats.find((item) => item.id === chatIdOrUid || item.uid === chatIdOrUid);
+    if (!chat || !currentUser?.uid) return;
+
+    const nextLocked = !Boolean(chat.isLocked);
+
+    if (nextLocked) {
+      setChats((previous) => previous.map((item) => (
+        (item.id === chat.id || item.uid === chat.id)
+          ? { ...item, isLocked: true }
+          : item
+      )));
+
+      if (selectedChat?.id === chat.id || selectedChat?.uid === chat.id) {
+        setSelectedChat(null);
+        onChatSelect(null);
+      }
+    } else {
+      setChats((previous) => previous.map((item) => (
+        (item.id === chat.id || item.uid === chat.id)
+          ? { ...item, isLocked: false }
+          : item
+      )));
+    }
+
+    try {
+      const docId = chat.id === yourselfChatId ? currentUser.uid : chat.id;
+      const chatRef = doc(db, 'userChats', currentUser.uid, 'chats', docId);
+      await setDoc(chatRef, { isLocked: nextLocked }, { merge: true });
+    } catch (error) {
+      setChats((previous) => previous.map((item) => (
+        (item.id === chat.id || item.uid === chat.id)
+          ? { ...item, isLocked: Boolean(chat.isLocked) }
+          : item
+      )));
+      console.error('ChatMe: Error toggling chat lock:', error);
+    }
+  };
+
   const handleDeleteChat = async (chatId) => {
     if (chatId === yourselfChatId) {
       console.log('ChatMe: Cannot delete "Me" chat');
@@ -443,7 +482,7 @@ export const useHomeChatListActions = ({
     }
   };
 
-  return { handleChatClick, handleBackToContacts, handleArchive, handleUnarchive, toggleMute, togglePin,
+  return { handleChatClick, handleBackToContacts, handleArchive, handleUnarchive, toggleMute, togglePin, toggleLock,
     handleDeleteChat, handleMessageCreated, handleNewChat,
     handleNewContact, handleDeleteContact, handleCreateGroup, handleGroupCreated, handleGroupCreatedAndSubscribe,
     handleStatusUpdate };

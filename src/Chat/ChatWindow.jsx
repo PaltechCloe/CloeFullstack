@@ -236,7 +236,23 @@ export const ChatWindow = ({
 
   const settingsPanelRef = useRef(null);
   const wallpaperRef = useRef(null);
+  const chatContainerRef = useRef(null);
   const typingTimeoutRef = useRef(null); // FIXED: Add missing ref
+
+  useEffect(() => {
+    const chatContainer = chatContainerRef.current;
+    const footer = chatContainer?.querySelector('.chat-footer-vibe');
+    if (!chatContainer || !footer || !window.ResizeObserver) return;
+
+    const updateFooterHeight = () => {
+      chatContainer.style.setProperty('--chat-footer-height', `${footer.getBoundingClientRect().height}px`);
+    };
+    const observer = new ResizeObserver(updateFooterHeight);
+    observer.observe(footer);
+    updateFooterHeight();
+
+    return () => observer.disconnect();
+  }, []);
 
   const isSelfChat = currentUser?.id === contact?.id;
 
@@ -733,7 +749,7 @@ export const ChatWindow = ({
   }
 
   return (
-    <div className={`whatsapp-chat-container ${currentTheme}-theme`} style={getChatBackgroundStyle()}>
+    <div ref={chatContainerRef} className={`whatsapp-chat-container ${currentTheme}-theme`} style={getChatBackgroundStyle()}>
       {isSelectionMode ? (
         <div className="chatme-selection-header">
           <span>{selectedMessageIds.length} selected</span> {/* Keep existing */}
@@ -835,9 +851,10 @@ export const ChatWindow = ({
       <div className="chat-messages" role="main" aria-label="Chat messages">
         {messagesToRender.length === 0 ? (
           <div className="no-messages-placeholder">
-            <FiMessageSquare className="no-messages-icon" />
-            <h3>No messages yet</h3>
-            <p>Start a conversation!</p>
+            <svg className="no-messages-icon" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z" />
+            </svg>
+            <p>Get started</p>
           </div>
         ) : (
           messagesToRender.map((message, index) => {

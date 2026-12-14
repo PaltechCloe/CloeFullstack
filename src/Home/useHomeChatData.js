@@ -17,7 +17,7 @@ export const useHomeChatData = ({ user, selectedChat }) => {
 
     const currentUser = {
       uid: authUser.uid,
-      name: authUser.displayName || user?.name || 'You',
+      name: authUser.username || authUser.displayName || user?.username || user?.name || 'You',
       profilePicture: authUser.photoURL || user?.avatar || 'https://ui-avatars.com/api/?name=You',
       email: authUser.email || user?.email || 'user@example.com',
       phone: authUser.phoneNumber || user?.phone || '',
@@ -212,7 +212,7 @@ export const useHomeChatData = ({ user, selectedChat }) => {
         // });
         setCurrentUser({
           uid: supabaseUser.uid,
-          name: supabaseUser.displayName || user?.name || 'You',
+          name: supabaseUser.username || supabaseUser.displayName || user?.username || user?.name || 'You',
           profilePicture: supabaseUser.photoURL || user?.avatar || 'https://ui-avatars.com/api/?name=You',
           email: supabaseUser.email || user?.email || 'user@example.com',
           phone: supabaseUser.phoneNumber || user?.phone || '',

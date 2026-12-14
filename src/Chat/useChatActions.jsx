@@ -1,5 +1,5 @@
 // Full useChatActions.js - Unchanged
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import {
   collection,
   addDoc,
@@ -9,6 +9,7 @@ import {
   writeBatch,
   doc,
   getDoc,
+  setDoc,
 } from "@supabase/firestore";
 import { db } from "../supabase/index.js";
 
@@ -41,6 +42,26 @@ const getChatId = (idA, idB) => {
   return chatId;
 };
 
+const pendingStorageKey = (userId) => `cloe_pending_messages_${userId}`;
+
+const readPendingMessages = (userId) => {
+  try {
+    return JSON.parse(localStorage.getItem(pendingStorageKey(userId)) || '[]');
+  } catch {
+    return [];
+  }
+};
+
+const writePendingMessages = (userId, messages) => {
+  try {
+    localStorage.setItem(pendingStorageKey(userId), JSON.stringify(messages));
+    return true;
+  } catch (error) {
+    console.error('Unable to persist pending messages:', error);
+    return false;
+  }
+};
+
 export const useChatActions = ({
   currentUser,
   contact,
@@ -54,6 +75,46 @@ export const useChatActions = ({
   setEditingMessageId,
 }) => {
   const isSending = useRef(false);
+  const isSyncing = useRef(false);
+  const activeChatId = getChatId(currentUser?.id, contact?.id);
+
+  const syncPendingMessages = useCallback(async () => {
+    if (!currentUser?.id || !navigator.onLine || isSyncing.current) return;
+    isSyncing.current = true;
+    try {
+      while (navigator.onLine) {
+        const pendingMessages = readPendingMessages(currentUser.id);
+        const queued = pendingMessages[0];
+        if (!queued) break;
+        try {
+          await setDoc(doc(db, 'chats', queued.chatId, 'messages', queued.message.id), {
+            ...queued.message,
+            status: 'sent',
+          });
+          const remaining = readPendingMessages(currentUser.id)
+            .filter((item) => item.message.id !== queued.message.id);
+          writePendingMessages(currentUser.id, remaining);
+          if (queued.chatId === activeChatId) {
+            setMessages((previous) => previous.map((message) =>
+              message.id === queued.message.id ? { ...message, status: 'sent' } : message
+            ));
+          }
+        } catch (error) {
+          console.warn('Pending message sync paused; it will retry when connectivity returns:', error);
+          break;
+        }
+      }
+    } finally {
+      isSyncing.current = false;
+    }
+  }, [currentUser?.id, activeChatId, setMessages]);
+
+  useEffect(() => {
+    const handleOnline = () => { void syncPendingMessages(); };
+    window.addEventListener('online', handleOnline);
+    if (navigator.onLine) handleOnline();
+    return () => window.removeEventListener('online', handleOnline);
+  }, [syncPendingMessages]);
 
   const handleSendMessage = useCallback(async () => {
     const logContext = {
@@ -87,16 +148,8 @@ export const useChatActions = ({
     }
 
     isSending.current = true;
-    let optimisticId = null;
-
     try {
-      console.log("useChatActions.js: handleSendMessage: Preparing message", {
-        ...logContext,
-        chatId,
-      });
-
-      // FIXED: Optimistic timestamp as Date (matches parseTimestamp)
-      optimisticId = Date.now().toString();
+      const optimisticId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const replyContext = replyingTo
         ? {
             id: replyingTo.id || replyingTo.messageId || null,
@@ -115,80 +168,37 @@ export const useChatActions = ({
         timestamp: new Date(),  // FIXED: Use Date for consistency
         replyingTo: replyingTo ? (replyingTo.id || replyingTo.messageId || null) : null,
         ...(replyContext ? { replyContext } : {}),
-        status: "sent",
+        status: "pending",
         readBy: [],
         deletedBy: [],
         isPinned: false,
       };
 
-      console.log("useChatActions.js: handleSendMessage: Adding optimistic message to state", {
-        ...logContext,
-        optimisticMessage,
-      });
+      const queuedMessage = {
+        ...optimisticMessage,
+        timestamp: optimisticMessage.timestamp.toISOString(),
+      };
+      const pendingMessages = readPendingMessages(currentUser.id);
+      if (!writePendingMessages(currentUser.id, [...pendingMessages, { chatId, message: queuedMessage }])) {
+        alert('Message could not be saved on this device. Check available storage and try again.');
+        return;
+      }
+
       setMessages(prev => [...prev, optimisticMessage]);
-
-      const savedMessage = await addDoc(
-        collection(db, 'chats', chatId, 'messages'),
-        {
-          sender: currentUser.id,
-          receiver: contact.id,
-          senderName: currentUser.name || currentUser.id,
-          text: newMessage.trim(),
-          timestamp: serverTimestamp(),
-          replyingTo: replyContext?.id || null,
-          ...(replyContext ? { replyContext } : {}),
-          status: 'sent',
-          readBy: [],
-          deletedBy: [],
-          isPinned: false,
-        }
-      );
-      if (!savedMessage.id) throw new Error('Supabase did not return a message ID');
-      console.log("useChatActions.js: handleSendMessage: Backend success", {
-        ...logContext,
-        messageId: savedMessage.id,
-        messagePath: `chats/${chatId}/messages/${savedMessage.id}`,
-      });
-
-      setMessages(prev => prev.map(m =>
-        m.id === optimisticId
-          ? { ...m, id: savedMessage.id, status: 'sent', timestamp: new Date() }
-          : m
-      ));
-      console.log("useChatActions.js: handleSendMessage: Updated message state with real ID", {
-        ...logContext,
-        messageId: savedMessage.id,
-      });
-
       setNewMessage("");
       setReplyingTo(null);
       setTimeout(() => {
-        console.log("useChatActions.js: handleSendMessage: Scrolling to bottom", logContext);
         messagesEndRef?.current?.scrollIntoView({ behavior: "smooth" });
       }, 100);
+
+      isSending.current = false;
+      if (navigator.onLine) void syncPendingMessages();
     } catch (err) {
-      console.error("useChatActions.js: handleSendMessage: Failed", {
-        ...logContext,
-        error: err.message,
-        stack: err.stack,
-        optimisticId,
-      });
-
-      // Rollback optimistic update
-      if (optimisticId) {
-        console.log("useChatActions.js: handleSendMessage: Rolling back optimistic update", {
-          ...logContext,
-          optimisticId,
-        });
-        setMessages(prev => prev.filter(m => m.id !== optimisticId));
-      }
-
-      alert(`Failed to send: ${err.message}`);
+      console.error("useChatActions.js: Unable to queue message", err);
     } finally {
       isSending.current = false;
-      console.log("useChatActions.js: handleSendMessage: Completed", logContext);
     }
-  }, [newMessage, currentUser?.id, contact?.id, replyingTo, setNewMessage, setReplyingTo, messagesEndRef, setMessages]);
+  }, [newMessage, currentUser, contact?.id, replyingTo, setNewMessage, setReplyingTo, messagesEndRef, setMessages, syncPendingMessages]);
 
   const handleFileUpload = useCallback(async (file) => {
     const logContext = {

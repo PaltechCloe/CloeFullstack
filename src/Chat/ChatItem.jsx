@@ -255,9 +255,6 @@ export const ChatItem = ({
                       <FaUserCircle className="chatme-avatar-fallback-icon" />
                     )}
                   </div>
-                  {chat.isCurrent && (
-                    <span className="chatme-avatar-plus">+</span>
-                  )}
                   {!chat.isCurrent && chat.isOnline && (
                     <span className="chatme-online-dot"></span>
                   )}
@@ -272,9 +269,6 @@ export const ChatItem = ({
                   >
                     <span>{chat.name.charAt(0).toUpperCase()}</span>
                   </div>
-                  {chat.isCurrent && (
-                    <span className="chatme-avatar-plus">+</span>
-                  )}
                   {!chat.isCurrent && chat.isOnline && (
                     <span className="chatme-online-dot"></span>
                   )}
@@ -374,7 +368,7 @@ export const ChatItem = ({
                 className="chatme-menu-button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  onToggleLock();
+                  if (typeof onToggleLock === 'function') onToggleLock();
                 }}
               >
                 <div className="chatme-menu-icon-wrapper">

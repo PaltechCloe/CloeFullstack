@@ -3,6 +3,9 @@ create table if not exists public.users (
   uid text unique,
   owner_uid text,
   name text,
+  username text,
+  bio text,
+  "socialMedia" jsonb not null default '{}'::jsonb,
   "displayName" text,
   email text,
   phone text,
@@ -38,7 +41,9 @@ create table if not exists public.user_directory (
   id text primary key,
   uid text not null unique,
   name text not null default 'Unknown',
+  username text,
   email text,
+  phone text,
   "photoURL" text,
   "isOnline" boolean not null default false,
   "lastSeen" timestamptz,
@@ -48,6 +53,8 @@ create table if not exists public.user_directory (
 );
 
 alter table public.user_directory
+  add column if not exists username text,
+  add column if not exists phone text,
   add column if not exists "profilePhotoVisibility" text not null default 'everyone',
   add column if not exists "aboutVisibility" text not null default 'everyone',
   add column if not exists "statusVisibility" text not null default 'contacts';
@@ -331,14 +338,16 @@ begin
   end if;
 
   insert into public.user_directory (
-    id, uid, name, email, "photoURL", "isOnline", "lastSeen",
+    id, uid, name, username, email, phone, "photoURL", "isOnline", "lastSeen",
     "profilePhotoVisibility", "aboutVisibility", "statusVisibility"
   )
   values (
     profile_uid,
     profile_uid,
-    coalesce(nullif(profile->>'name', ''), nullif(profile->>'displayName', ''), 'User'),
+    coalesce(nullif(profile->>'username', ''), nullif(profile->>'name', ''), nullif(profile->>'displayName', ''), 'User'),
+    coalesce(nullif(profile->>'username', ''), nullif(profile->>'name', ''), nullif(profile->>'displayName', ''), 'User'),
     nullif(profile->>'email', ''),
+    nullif(profile->>'phone', ''),
     nullif(profile->>'photoURL', ''),
     coalesce(nullif(profile->>'isOnline', '')::boolean, false),
     nullif(profile->>'lastSeen', '')::timestamptz,
@@ -348,7 +357,9 @@ begin
   )
   on conflict (uid) do update set
     name = excluded.name,
+    username = excluded.username,
     email = excluded.email,
+    phone = excluded.phone,
     "photoURL" = excluded."photoURL",
     "isOnline" = excluded."isOnline",
     "lastSeen" = excluded."lastSeen",

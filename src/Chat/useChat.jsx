@@ -32,6 +32,17 @@ export const useChat = ({
   });
   const [editingMessageId, setEditingMessageId] = useState(null);
 
+  useEffect(() => {
+    const updateConnection = () => setIsOnline(navigator.onLine);
+    updateConnection();
+    window.addEventListener('online', updateConnection);
+    window.addEventListener('offline', updateConnection);
+    return () => {
+      window.removeEventListener('online', updateConnection);
+      window.removeEventListener('offline', updateConnection);
+    };
+  }, []);
+
   console.log('useChat.js: inputs:', { currentUser, contact });
 
   // 🔥 FIXED: Use useMemo to stabilize object references and prevent unnecessary re-renders

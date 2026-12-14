@@ -89,7 +89,13 @@ export const useChatState = ({
           timestamp: data.timestamp?.toDate ? data.timestamp.toDate() : new Date(data.timestamp),
         };
       });
-      setMessages(loaded.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)));
+      setMessages((previous) => {
+        const serverIds = new Set(loaded.map((message) => message.id));
+        const pending = previous.filter((message) =>
+          message.status === 'pending' && !serverIds.has(message.id)
+        );
+        return [...loaded, ...pending].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+      });
       isInitialLoadRef.current = false;
     }, (error) => {
       console.error('useChatState.js: Message subscription failed', error);
@@ -100,6 +106,7 @@ export const useChatState = ({
 
   // LocalStorage sync (FIXED: Serialize/deserialize with sorting/parsing, ascending)
   useEffect(() => {
+    if (isInitialLoadRef.current) return;
     if (!contact?.uid && !chatIdRef.current) {
       console.error('useChatState.js: Missing contact UID or chatId for saving to localStorage', { contactUid: contact?.uid, chatId: chatIdRef.current });
       return;
