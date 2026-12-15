@@ -34,7 +34,6 @@ const chatSchema = new mongoose.Schema({
   unreadCount: Number,
   isOnline: Boolean,
   lastSeen: Date,
-  isMuted: Boolean,
   isPinned: Boolean,
   isArchived: Boolean,
 });

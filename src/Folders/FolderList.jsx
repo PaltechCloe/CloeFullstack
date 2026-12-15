@@ -55,7 +55,7 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
     });
   };
 
-  const selectAll = () => setSelectedIds(new Set(folders.map(f => f.id)));
+  const selectAll = () => setSelectedIds(new Set(filteredFolders.map((folder) => folder.id)));
 
   const selectedCount = selectedIds.size;
   const selectedFolders = folders.filter(f => selectedIds.has(f.id));
@@ -73,15 +73,22 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
   };
 
   const completePendingAction = async () => {
-    if (pendingAction === 'lock') await onLockFolders?.(pendingFolders);
-    if (pendingAction === 'unlock') await onUnlockFolders?.(pendingFolders);
+    if (pendingAction === 'lock') {
+      await onLockFolders?.(pendingFolders);
+      cancelSelection();
+    }
+    if (pendingAction === 'unlock') {
+      await onUnlockFolders?.(pendingFolders);
+      cancelSelection();
+    }
     if (pendingAction === 'reveal') setShowLockedFolders(true);
     closeSecurityDialog();
   };
 
-  const requestLockFolders = (targets) => {
+  const requestLockFolders = async (targets) => {
     if (getChatSecurity()) {
-      onLockFolders?.(targets);
+      await onLockFolders?.(targets);
+      cancelSelection();
       return;
     }
     setPendingFolders(targets);

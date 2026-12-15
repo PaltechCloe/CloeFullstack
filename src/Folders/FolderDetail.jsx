@@ -122,7 +122,6 @@ export const FolderDetail = ({ folder, chatsMap, onChatClick, onAddChats, onRemo
               showOptions={false}
               onArchive={() => {}}
               onUnarchive={() => {}}
-              onToggleMute={() => {}}
               onTogglePin={() => {}}
               onToggleLock={() => {}}
               onDelete={() => {}}

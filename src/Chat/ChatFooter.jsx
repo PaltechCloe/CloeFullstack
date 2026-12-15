@@ -174,6 +174,10 @@ export const ChatFooter = ({
 
   const handleInputFocus = () => {
     setInputFocused(true);
+    window.requestAnimationFrame(() => {
+      textareaRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      textareaRef.current?.focus({ preventScroll: true });
+    });
   };
   const handleInputBlur = () => {
     setInputFocused(false);
@@ -621,7 +625,7 @@ export const ChatFooter = ({
                     onKeyDown={handleKeyDown}
                     onFocus={handleInputFocus}
                     onBlur={handleInputBlur}
-                    placeholder=""
+                    placeholder="Type a message"
                     aria-label="Message input"
                     rows="1"
                     disabled={isRecording}
@@ -636,7 +640,7 @@ export const ChatFooter = ({
                       width: '100%',
                       boxSizing: 'border-box',
                       background: 'transparent',
-                      color: 'transparent',
+                      color: '#e9edef',
                       caretColor: '#90EE90',
                     }}
                   />
@@ -677,7 +681,7 @@ export const ChatFooter = ({
                       setShowHighlightPalette(false);
                     }
                   }}
-                  placeholder=""
+                  placeholder={isRecording ? 'Recording voice message...' : 'Text message'}
                   aria-label="Message input"
                   rows="1"
                   disabled={isRecording}
@@ -692,7 +696,7 @@ export const ChatFooter = ({
                     width: '100%',
                     boxSizing: 'border-box',
                     background: 'transparent',
-                    color: 'transparent',
+                    color: '#e9edef',
                     caretColor: '#90EE90',
                   }}
                 />

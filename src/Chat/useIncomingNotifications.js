@@ -126,7 +126,6 @@ export const useIncomingNotifications = (currentUserUid, users, setUsers, showTo
         addedAt: serverTimestamp(),
         isPinned: false,
         isArchived: false,
-        isMuted: false,
         isLocked: false,
         isDeleted: false,
       });
@@ -156,7 +155,6 @@ export const useIncomingNotifications = (currentUserUid, users, setUsers, showTo
           lastMessageSenderUid: null,
           isPinned: false,
           isArchived: false,
-          isMuted: false,
           isLocked: false,
           isTyping: false,
           unreadCount: user.count || 0,

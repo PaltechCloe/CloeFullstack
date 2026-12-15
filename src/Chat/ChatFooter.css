@@ -794,53 +794,22 @@
   box-shadow: 0 0 0 2px #34B7F1 inset, 0 0 0 2px rgba(52,183,241,0.5);
 }
 
-/* Live input preview overlay */
-.input-preview-wrapper {
-  position: relative;
-}
-
+/* Native textarea text remains visible while composing. */
 .input-preview {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  color: #e9edef;
-  font-size: 15px;
-  line-height: 1.5;
-  padding: 8px;
-  white-space: pre-wrap;
-  word-break: break-word;
-  overflow-y: hidden;
-}
-
-.input-preview .inline-highlight {
-  border-radius: 4px;
+  display: none;
 }
 
 .message-input-vibe.with-preview {
   position: relative;
   background: transparent;
-  color: transparent; /* Text invisible, caret still visible via caret-color */
+  color: #e9edef !important;
   caret-color: #90EE90;
 }
 
-.input-placeholder {
-  color: #8696a0;
-  opacity: 0.9;
+/* Keep the mobile footer in the chat flex layout, above the keyboard when Android resizes the viewport. */
+@media (max-width: 768px) {
+  .chat-footer-vibe {
+    position: relative;
+    bottom: auto;
+  }
 }
-
-/* Inline colored highlight for preview */
-.inline-highlight {
-  display: inline-block;
-  padding: 1px 4px;
-  border-radius: 4px;
-  font-weight: 600;
-}
-.color-yellow { background-color: #FFF59D; color: #111; }
-.color-green  { background-color: #A5D6A7; color: #0b2e13; }
-.color-blue   { background-color: #90CAF9; color: #0b1f3a; }
-.color-red    { background-color: #EF9A9A; color: #3a0b0b; }
-.color-purple { background-color: #CE93D8; color: #2a0b2e; }
-.color-orange { background-color: #FFCC80; color: #3a240b; }
-.color-teal   { background-color: #80CBC4; color: #0b2e2b; }
-.color-pink   { background-color: #F48FB1; color: #3a0b1f; }
-.color-gray   { background-color: #CFD8DC; color: #101314; }

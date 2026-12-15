@@ -371,7 +371,6 @@ export const ChatScreen = ({
           addedAt: serverTimestamp(),
           isPinned: false,
           isArchived: false,
-          isMuted: false,
           isLocked: false,
           isDeleted: false,
         });

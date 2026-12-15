@@ -79,9 +79,9 @@
   .chatme-search-field {
     position: absolute;
     left: 50%;
-    width: min(210px, calc(100vw - 150px));
+    width: min(280px, calc(100vw - 150px));
     min-width: 140px;
-    max-width: 210px;
+    max-width: 280px;
     margin: 0;
     transform: translateX(-50%);
     flex: 1 1 auto;
@@ -146,7 +146,8 @@
   }
 
   .chatme-search-field {
-    max-width: 180px;
+    width: min(240px, calc(100vw - 150px));
+    max-width: 240px;
   }
 
   .notification-user-item {

@@ -9,7 +9,6 @@ export const PRIVACY_FIELDS = [
   'groupPrivacy',
   'readReceipts',
   'blockedContacts',
-  'mutedContacts',
 ];
 
 const CACHE_KEY = 'myPrivacyCache';

@@ -151,7 +151,6 @@ export const NewChat = ({
           addedAt: serverTimestamp(),
           isPinned: false,
           isArchived: false,
-          isMuted: false,
           isLocked: false,
           isDeleted: false,
         });

@@ -7,13 +7,9 @@ export const PrivacySettings = ({
   user = {}, 
   onSettingChange = () => {},
   onResetSettings = () => {},
-  onBlockedContacts = () => {},
-  onMutedContacts = () => {}
+  onBlockedContacts = () => {}
 }) => {
   const [activeTab, setActiveTab] = useState('privacy');
-  const [showResetConfirm, setShowResetConfirm] = useState(false);
-  const [showBlockedList, setShowBlockedList] = useState(false);
-  const [showMutedList, setShowMutedList] = useState(false);
 
   // Safe defaults for user settings
   const safeUser = {
@@ -21,10 +17,9 @@ export const PrivacySettings = ({
     profilePhotoVisibility: 'everyone',
     aboutVisibility: 'everyone',
     readReceipts: true,
-    blockedContacts: [],
-    mutedContacts: [],
     statusVisibility: 'contacts',
     groupPrivacy: 'contacts',
+    blockedContacts: [],
     ...user
   };
 
@@ -103,6 +98,8 @@ export const PrivacySettings = ({
     }
   ];
 
+  const blockedContactsOptions = user.blockedContacts || [];
+
   const getDisplayValue = (value) => {
     const displayMap = {
       everyone: 'Everyone',
@@ -126,7 +123,6 @@ export const PrivacySettings = ({
   const handleResetSettings = async () => {
     try { await resetPrivacyToDefaults(); } catch(e) { console.warn('Reset privacy failed', e); }
     onResetSettings();
-    setShowResetConfirm(false);
   };
 
   return (
@@ -144,12 +140,6 @@ export const PrivacySettings = ({
           onClick={() => setActiveTab('blocked')}
         >
           Blocked Contacts
-        </button>
-        <button 
-          className={activeTab === 'muted' ? 'active' : ''}
-          onClick={() => setActiveTab('muted')}
-        >
-          Muted Contacts
         </button>
       </div>
       
@@ -197,32 +187,12 @@ export const PrivacySettings = ({
           <div className="action-card warning">
             <h3>Reset Privacy Settings</h3>
             <p>Reset all privacy settings to their default values.</p>
-            {!showResetConfirm ? (
-              <button 
-                className="btn-reset"
-                onClick={() => setShowResetConfirm(true)}
-              >
-                Reset Settings
-              </button>
-            ) : (
-              <div className="reset-confirm">
-                <p>Are you sure you want to reset all privacy settings?</p>
-                <div className="form-actions">
-                  <button 
-                    className="btn-confirm"
-                    onClick={handleResetSettings}
-                  >
-                    Confirm Reset
-                  </button>
-                  <button 
-                    className="btn-cancel"
-                    onClick={() => setShowResetConfirm(false)}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            )}
+            <button 
+              className="btn-reset"
+              onClick={handleResetSettings}
+            >
+              Reset Settings
+            </button>
           </div>
         </div>
       )}
@@ -231,20 +201,16 @@ export const PrivacySettings = ({
         <div className="blocked-contacts">
           <div className="action-card">
             <h3>Blocked Contacts</h3>
-            <p>Manage contacts you've blocked from contacting you.</p>
-            
+            <p>Contacts you block cannot send you messages or see your updates.</p>
             {safeUser.blockedContacts.length > 0 ? (
               <div className="contacts-list">
                 {safeUser.blockedContacts.map(contact => (
                   <div key={contact.id} className="contact-item">
                     <div className="contact-info">
                       <span className="name">{contact.name}</span>
-                      <span className="phone">{contact.phone}</span>
+                      {contact.phone && <span className="phone">{contact.phone}</span>}
                     </div>
-                    <button 
-                      className="btn-unblock"
-                      onClick={() => onBlockedContacts(contact.id, false)}
-                    >
+                    <button className="btn-unblock" onClick={() => onBlockedContacts(contact.id, false)}>
                       Unblock
                     </button>
                   </div>
@@ -253,53 +219,13 @@ export const PrivacySettings = ({
             ) : (
               <p className="no-contacts">You haven't blocked any contacts yet.</p>
             )}
-            
-            <button 
-              className="btn-manage"
-              onClick={() => onBlockedContacts(null, true)}
-            >
+            <button className="btn-manage" onClick={() => onBlockedContacts(null, true)}>
               Block New Contact
             </button>
           </div>
         </div>
       )}
       
-      {activeTab === 'muted' && (
-        <div className="muted-contacts">
-          <div className="action-card">
-            <h3>Muted Contacts</h3>
-            <p>Manage contacts you've muted to stop receiving notifications.</p>
-            
-            {safeUser.mutedContacts.length > 0 ? (
-              <div className="contacts-list">
-                {safeUser.mutedContacts.map(contact => (
-                  <div key={contact.id} className="contact-item">
-                    <div className="contact-info">
-                      <span className="name">{contact.name}</span>
-                      <span className="phone">{contact.phone}</span>
-                    </div>
-                    <button 
-                      className="btn-unmute"
-                      onClick={() => onMutedContacts(contact.id, false)}
-                    >
-                      Unmute
-                    </button>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="no-contacts">You haven't muted any contacts yet.</p>
-            )}
-            
-            <button 
-              className="btn-manage"
-              onClick={() => onMutedContacts(null, true)}
-            >
-              Mute New Contact
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
@@ -312,25 +238,15 @@ PrivacySettings.propTypes = {
     statusVisibility: PropTypes.oneOf(['everyone', 'contacts', 'nobody']),
     groupPrivacy: PropTypes.oneOf(['everyone', 'contacts', 'nobody']),
     readReceipts: PropTypes.bool,
-    blockedContacts: PropTypes.arrayOf(
-      PropTypes.shape({
-        id: PropTypes.string.isRequired,
-        name: PropTypes.string,
-        phone: PropTypes.string
-      })
-    ),
-    mutedContacts: PropTypes.arrayOf(
-      PropTypes.shape({
-        id: PropTypes.string.isRequired,
-        name: PropTypes.string,
-        phone: PropTypes.string
-      })
-    )
+    blockedContacts: PropTypes.arrayOf(PropTypes.shape({
+      id: PropTypes.string.isRequired,
+      name: PropTypes.string,
+      phone: PropTypes.string
+    }))
   }),
   onSettingChange: PropTypes.func,
   onResetSettings: PropTypes.func,
-  onBlockedContacts: PropTypes.func,
-  onMutedContacts: PropTypes.func
+  onBlockedContacts: PropTypes.func
 };
 
 PrivacySettings.defaultProps = {
@@ -341,11 +257,9 @@ PrivacySettings.defaultProps = {
     statusVisibility: 'contacts',
     groupPrivacy: 'contacts',
     readReceipts: true,
-    blockedContacts: [],
-    mutedContacts: []
+    blockedContacts: []
   },
   onSettingChange: () => {},
   onResetSettings: () => {},
-  onBlockedContacts: () => {},
-  onMutedContacts: () => {}
+  onBlockedContacts: () => {}
 };

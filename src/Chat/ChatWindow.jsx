@@ -359,7 +359,6 @@ export const ChatWindow = ({
               photoURL: data.photoURL || 'https://cdn-icons-png.flaticon.com/512/847/847969.png',
               chatId,
               isLocked: chatData.isLocked || false,
-              isMuted: chatData.isMuted || false,
               isArchived: chatData.isArchived || false,
               isPinned: chatData.isPinned || false,
             };

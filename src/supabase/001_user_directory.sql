@@ -21,8 +21,7 @@ create table if not exists public.users (
   "statusVisibility" text,
   "groupPrivacy" text,
   "readReceipts" boolean,
-  "blockedContacts" jsonb not null default '[]'::jsonb,
-  "mutedContacts" jsonb not null default '[]'::jsonb
+  "blockedContacts" jsonb not null default '[]'::jsonb
 );
 
 alter table public.users enable row level security;
@@ -78,7 +77,6 @@ create table if not exists public."userChats" (
   "addedAt" timestamptz not null default now(),
   "isPinned" boolean not null default false,
   "isArchived" boolean not null default false,
-  "isMuted" boolean not null default false,
   "isLocked" boolean not null default false,
   "isDeleted" boolean not null default false,
   primary key (owner_uid, id)

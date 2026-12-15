@@ -260,10 +260,6 @@
   font-weight: 600;
 }
 
-.group-item.muted .group-mute-icon {
-  opacity: 0.7;
-}
-
 .group-item.locked .group-lock-overlay {
   opacity: 1;
 }
@@ -515,13 +511,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.group-mute-icon {
-  margin-left: 6px;
-  color: #8696a0;
-  font-size: 14px;
-  opacity: 0.8;
 }
 
 /* Chat Preview */

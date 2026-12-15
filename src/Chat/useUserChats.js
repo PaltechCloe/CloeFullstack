@@ -59,7 +59,6 @@ export const useUserChats = (currentUserUid, showToast, setIsLoading, createdSel
                   addedAt: serverTimestamp(),
                   isPinned: false,
                   isArchived: false,
-                  isMuted: false,
                   isLocked: false,
                   isDeleted: false,
                 });
@@ -131,7 +130,6 @@ export const useUserChats = (currentUserUid, showToast, setIsLoading, createdSel
                 lastMessageSenderUid: null,
                 isPinned: chatData.isPinned || false,
                 isArchived: chatData.isArchived || false,
-                isMuted: chatData.isMuted || false,
                 isLocked: chatData.isLocked || false,
                 isTyping: false,
                 unreadCount: 0,

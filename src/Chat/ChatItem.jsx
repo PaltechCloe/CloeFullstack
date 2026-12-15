@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useLayoutEffect, useState } from 'react';
-import { FiLock, FiVolumeX, FiVolume2, FiTrash2 } from 'react-icons/fi';
+import { FiLock, FiTrash2 } from 'react-icons/fi';
 import { BiPin, BiArchiveIn, BiArchiveOut } from 'react-icons/bi';
 import { FaUserCircle } from 'react-icons/fa';
 import { BsThreeDotsVertical } from 'react-icons/bs';
@@ -43,7 +43,6 @@ export const ChatItem = ({
   showOptions,
   onArchive,
   onUnarchive,
-  onToggleMute,
   onTogglePin,
   onToggleLock,
   onDelete,
@@ -102,7 +101,7 @@ export const ChatItem = ({
     if (showOptions && optionsButtonRef.current) {
       const buttonRect = optionsButtonRef.current.getBoundingClientRect();
       const menuWidth = 200;
-      const menuHeight = 260;
+      const menuHeight = 220;
       let left = buttonRect.right - menuWidth;
       let top = buttonRect.bottom;
       if (left < 0) left = 0;
@@ -342,19 +341,6 @@ export const ChatItem = ({
                 className="chatme-menu-button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  onToggleMute();
-                  if (typeof onOptionsClick === 'function') onOptionsClick();
-                }}
-              >
-                <div className="chatme-menu-icon-wrapper">
-                  {chat.isMuted ? <FiVolume2 /> : <FiVolumeX />}
-                </div>
-                <div className="chatme-menu-text-wrapper">{chat.isMuted ? 'Unmute' : 'Mute'}</div>
-              </button>
-              <button
-                className="chatme-menu-button"
-                onClick={(e) => {
-                  e.stopPropagation();
                   onTogglePin();
                   if (typeof onOptionsClick === 'function') onOptionsClick();
                 }}
@@ -451,7 +437,6 @@ ChatItem.propTypes = {
   showOptions: PropTypes.bool,
   onArchive: PropTypes.func,
   onUnarchive: PropTypes.func,
-  onToggleMute: PropTypes.func,
   onTogglePin: PropTypes.func,
   onToggleLock: PropTypes.func,
   onDelete: PropTypes.func.isRequired,
