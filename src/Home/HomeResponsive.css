@@ -155,14 +155,14 @@
   }
 
   .chatme-delete-confirm-buttons {
-    flex-direction: column;
-    gap: 6px;
+    flex-direction: row;
+    gap: 20px;
   }
 
   .chatme-confirm-cancel-btn,
   .chatme-confirm-delete-btn {
-    width: 100%;
-    padding: 10px;
+    width: auto;
+    padding: 8px 12px;
   }
 
   .chatme-header-buttons {

@@ -182,6 +182,11 @@
   background: linear-gradient(#e7ecef, #e7ecef) center / 100% calc(100% - 14px) no-repeat;
 }
 
+:root[data-theme="light"] .chatme-chat-item.active-chat,
+:root[data-theme="light"] .chatme-chat-item.active-chat:hover {
+  background: linear-gradient(var(--home-panel-strong), var(--home-panel-strong)) center / 100% calc(100% - 16px) no-repeat;
+}
+
 :root[data-theme="light"] .chatme-search-input::placeholder {
   color: var(--home-muted);
 }

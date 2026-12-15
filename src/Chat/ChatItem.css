@@ -55,6 +55,15 @@
   background: transparent;
 }
 
+.chatme-chat-item.active-chat,
+.chatme-chat-item.active-chat:hover {
+  width: calc(100% + 10px);
+  margin-right: -10px;
+  padding-right: 10px;
+  border-radius: 8px;
+  background: linear-gradient(var(--home-panel-strong, #202c33), var(--home-panel-strong, #202c33)) center / 100% calc(100% - 16px) no-repeat;
+}
+
 .chatme-chat-item.chatme-pinned {
   background: transparent;
 }
@@ -186,7 +195,7 @@
 .chatme-chat-name {
   font-weight: 500;
   color: #e9edef;
-  font-size: 15px;
+  font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -464,19 +473,18 @@
 /* Delete Confirmation Dialog Styles */
 .chatme-delete-confirmation {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(0, 0, 0, 0.62);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1001;
+  z-index: 20000;
   backdrop-filter: blur(8px);
 }
 
 .chatme-delete-confirm-content {
+  display: flex;
+  flex-direction: column;
   background: #111b21;
   padding: 20px;
   border: 0;
@@ -484,7 +492,60 @@
   text-align: center;
   max-width: 360px;
   width: min(88%, 360px);
+  min-height: 190px;
+  box-sizing: border-box;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+}
+
+.chatme-delete-confirm-content .chatme-delete-confirm-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: auto;
+}
+
+.chatme-delete-confirm-content > .chatme-delete-confirm-icon {
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 10px;
+  color: #e53e3e;
+}
+
+.chatme-delete-confirm-content > h3 {
+  margin: 0 0 8px;
+  color: #b8c2c8;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.chatme-delete-confirm-name {
+  color: #4dd7b0;
+  font-size: 0.88em;
+  font-weight: 700;
+}
+
+.chatme-delete-confirm-content .chatme-confirm-cancel-btn,
+.chatme-delete-confirm-content .chatme-confirm-delete-btn {
+  flex: 0 1 auto;
+  min-width: 88px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.chatme-delete-confirm-content .chatme-confirm-cancel-btn {
+  background: #2a3942;
+  color: #e9edef;
+  border: 1px solid #4a5568;
+}
+
+.chatme-delete-confirm-content .chatme-confirm-delete-btn {
+  background: #e53e3e;
+  color: #fff;
+  border: 1px solid #c53030;
 }
 
 /* Modern chat PIN panel */

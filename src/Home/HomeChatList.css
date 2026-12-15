@@ -401,7 +401,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1001;
+  z-index: 20000;
   backdrop-filter: blur(4px);
 }
 
@@ -460,20 +460,20 @@
 
 .chatme-delete-confirm-buttons {
   display: flex;
-  gap: 8px;
+  gap: 24px;
   justify-content: center;
 }
 
 .chatme-confirm-cancel-btn,
 .chatme-confirm-delete-btn {
-  padding: 10px 20px;
+  padding: 8px 14px;
   border: none;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-width: 80px;
+  min-width: 68px;
 }
 
 .chatme-confirm-cancel-btn {

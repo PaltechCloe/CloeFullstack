@@ -92,7 +92,7 @@ export const HomePageLayout = ({
 
     <main className="main-contentConnect">{children}</main>
 
-    {isMobile && activeTab !== 'ChatView' && activeTab !== 'Profile' && activeTab !== 'Settings' && !isGroupViewActive && (
+    {isMobile && !selectedChat && activeTab !== 'ChatView' && activeTab !== 'Profile' && activeTab !== 'Settings' && !isGroupViewActive && (
       <nav className="mobile-tabsConnect" aria-label="Main navigation">
         {tabs.filter(tab => tab.key === 'Chats' || tab.key === 'Groups').map(tab => (
           <button

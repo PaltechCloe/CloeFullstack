@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useLayoutEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FiLock, FiTrash2 } from 'react-icons/fi';
 import { BiPin, BiArchiveIn, BiArchiveOut } from 'react-icons/bi';
 import { FaUserCircle } from 'react-icons/fa';
@@ -116,7 +117,8 @@ export const ChatItem = ({
     const handleClickOutside = (event) => {
       if (optionsRef.current && !optionsRef.current.contains(event.target)) {
         const isOptionsButton = event.target.closest('.chatme-chat-options-button');
-        if (!isOptionsButton && showOptions) {
+        const isDeleteConfirmation = event.target.closest('.chatme-delete-confirmation');
+        if (!isOptionsButton && !isDeleteConfirmation && showOptions) {
           if (typeof onOptionsClick === 'function') onOptionsClick();
           setShowDeleteConfirm(false);
         }
@@ -383,15 +385,14 @@ export const ChatItem = ({
                   <div className="chatme-menu-text-wrapper">Delete Chat</div>
                 </button>
               )}
-              {showDeleteConfirm && !chat.isCurrent && !chat.isLocked && (
+              {showDeleteConfirm && !chat.isCurrent && !chat.isLocked && createPortal(
                 <div className="chatme-delete-confirmation">
                   <div className="chatme-delete-confirm-content">
                     <FiTrash2 className="chatme-delete-confirm-icon" />
-                    <h3>Delete Chat?</h3>
-                    <p>
-                      This action cannot be undone. Are you sure you want to delete the
-                      conversation with <strong>{chat.name}</strong>?
-                    </p>
+                    <h3>
+                      Permanently delete the chat with{' '}
+                      <span className="chatme-delete-confirm-name">{chat.name}</span> and its messages?
+                    </h3>
                     <div className="chatme-delete-confirm-buttons">
                       <button className="chatme-confirm-cancel-btn" onClick={handleCancelDelete}>
                         Cancel
@@ -401,7 +402,8 @@ export const ChatItem = ({
                       </button>
                     </div>
                   </div>
-                </div>
+                </div>,
+                document.body
               )}
             </div>
           )}

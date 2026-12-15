@@ -942,13 +942,11 @@
   }
 
   .chat-footer-vibe {
-    position: relative;
     flex: 0 0 auto;
-    bottom: auto;
-    left: auto;
-    right: auto;
+    position: relative;
     width: 100%;
     padding: 1px 12px;
+    z-index: 1000;
   }
 
   .message-input-vibe {
