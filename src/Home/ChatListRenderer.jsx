@@ -379,6 +379,8 @@ export const ChatList = ({
     setShowChatOptions(showChatOptions === chatId ? null : chatId);
   };
 
+  const closeChatOptions = () => setShowChatOptions(null);
+
   // Handle long press for selection mode
   const handleLongPress = (chatId) => {
     setIsSelectionMode(true);
@@ -411,7 +413,7 @@ export const ChatList = ({
     notificationCount, setShowNotificationModal, searchInputRef, searchPlaceholder,
     searchQuery, setSearchQuery, showArchived, setShowArchived,
     onShowAll, activeTab, hasFolders, onShowFolders, activeFolderName, hasArchivedChats, isOnline,
-    isLoading, filteredChats, handleChatItemClick, onAvatarClick, handleOptionsClick, showChatOptions,
+    isLoading, filteredChats, handleChatItemClick, onAvatarClick, handleOptionsClick, closeChatOptions, showChatOptions,
     onUnarchive, onToggleMute, onTogglePin, onToggleLock, showLockedChats, setShowLockedChats, hasLockedChats: sortedChats.some(chat => chat.isLocked), db, doc, updateDoc,
     serverTimestamp, currentUserUid, handleLongPress, handleSelect, selectedChat,
     showBatchDeleteConfirm, showNotificationModal, notifications, addUserToChatList, markAsSeen,

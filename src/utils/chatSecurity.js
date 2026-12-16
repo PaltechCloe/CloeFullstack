@@ -25,27 +25,41 @@ export const saveChatSecurity = async (method, value) => {
   return security;
 };
 
+export const authenticateChatBiometrics = () => {
+  const bridge = window.AndroidMessages;
+  if (!bridge?.unlockAppLock) return Promise.resolve(false);
+
+  return new Promise((resolve) => {
+    let settled = false;
+    let timeoutId;
+    const finish = (authenticated) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeoutId);
+      window.removeEventListener('cloeapplockhide', onSuccess);
+      window.removeEventListener('cloeapplockauthfailed', onFailure);
+      resolve(authenticated);
+    };
+    const onSuccess = () => finish(true);
+    const onFailure = () => finish(false);
+
+    window.addEventListener('cloeapplockhide', onSuccess);
+    window.addEventListener('cloeapplockauthfailed', onFailure);
+    timeoutId = window.setTimeout(() => finish(false), 30000);
+    try {
+      bridge.unlockAppLock();
+    } catch (_) {
+      finish(false);
+    }
+  });
+};
+
 export const verifyChatSecurity = async (method, value) => {
   const security = getChatSecurity();
   if (!security || security.method !== method) return false;
 
   if (method === 'biometric') {
-    const bridge = window.AndroidMessages;
-    if (!bridge?.unlockAppLock) return false;
-
-    return new Promise((resolve) => {
-      let settled = false;
-      const finish = (success) => {
-        if (settled) return;
-        settled = true;
-        window.removeEventListener('cloeapplockhide', onSuccess);
-        resolve(success);
-      };
-      const onSuccess = () => finish(true);
-      window.addEventListener('cloeapplockhide', onSuccess);
-      bridge.unlockAppLock();
-      window.setTimeout(() => finish(false), 30000);
-    });
+    return authenticateChatBiometrics();
   }
 
   return security.hash === await hashCredential(`${method}:${value}`);

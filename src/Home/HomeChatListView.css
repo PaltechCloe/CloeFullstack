@@ -226,6 +226,60 @@
   display: none;
 }
 
+.chatme-locked-pull-indicator {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  color: var(--home-muted, #aebac1);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: height 120ms ease-out;
+}
+
+.Toastify__toast.chat-lock-toast {
+  width: max-content;
+  min-width: 176px;
+  max-width: calc(100vw - 32px);
+  min-height: 50px;
+  margin: 0 auto 18px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #111820;
+  color: #e9edef;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.Toastify__toast-body.chat-lock-toast-body {
+  flex: 0 1 auto;
+  margin: 0;
+  padding: 0;
+}
+
+.Toastify__toast-container--bottom-center {
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+}
+
+.chat-lock-toast-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chat-lock-toast-content img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  object-fit: contain;
+}
+
 .chatme-chat-list-items .chatme-chat-item:first-of-type {
   margin-top: 4px;
 }

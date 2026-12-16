@@ -152,6 +152,10 @@ public final class MainActivity extends FragmentActivity {
     private String pendingComposeBody;
     private FrameLayout appLockOverlay;
     private boolean appLocked;
+    private boolean chatLockOverlayVisible;
+    private int chatLockPreviousStatusBarColor;
+    private int chatLockPreviousNavigationBarColor;
+    private int chatLockPreviousSystemUiVisibility;
     private boolean appLockPromptInProgress;
     private boolean appLockAutoPromptAttempted;
     private Boolean requestedAppLockState;
@@ -400,7 +404,7 @@ public final class MainActivity extends FragmentActivity {
         Window window = getWindow();
         View decorView = window.getDecorView();
         decorView.setBackgroundColor(Color.TRANSPARENT);
-        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setStatusBarColor(getAppCanvasColor());
         window.setNavigationBarColor(getAppCanvasColor());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.setStatusBarContrastEnforced(false);
@@ -408,8 +412,7 @@ public final class MainActivity extends FragmentActivity {
         }
 
         int flags = decorView.getSystemUiVisibility()
-                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
         int lightBarFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             lightBarFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
@@ -419,6 +422,39 @@ public final class MainActivity extends FragmentActivity {
 
     private int getAppCanvasColor() {
         return Color.parseColor(isAppDarkMode() ? "#111820" : "#f5f7f8");
+    }
+
+    private void setChatLockOverlayVisible(boolean visible) {
+        if (chatLockOverlayVisible == visible) return;
+        chatLockOverlayVisible = visible;
+
+        Window window = getWindow();
+        View decorView = window.getDecorView();
+        if (visible) {
+            chatLockPreviousStatusBarColor = window.getStatusBarColor();
+            chatLockPreviousNavigationBarColor = window.getNavigationBarColor();
+            chatLockPreviousSystemUiVisibility = decorView.getSystemUiVisibility();
+
+            int canvasColor = getAppCanvasColor();
+            float visibleBackground = 0.1f;
+            int dimmedColor = Color.rgb(
+                    Math.round(Color.red(canvasColor) * visibleBackground),
+                    Math.round(Color.green(canvasColor) * visibleBackground),
+                    Math.round(Color.blue(canvasColor) * visibleBackground));
+            window.setStatusBarColor(dimmedColor);
+            window.setNavigationBarColor(dimmedColor);
+
+            int lightBarFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                lightBarFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            decorView.setSystemUiVisibility(chatLockPreviousSystemUiVisibility & ~lightBarFlags);
+            return;
+        }
+
+        window.setStatusBarColor(chatLockPreviousStatusBarColor);
+        window.setNavigationBarColor(chatLockPreviousNavigationBarColor);
+        decorView.setSystemUiVisibility(chatLockPreviousSystemUiVisibility);
     }
 
     private boolean isAppDarkMode() {
@@ -951,6 +987,9 @@ public final class MainActivity extends FragmentActivity {
                         appLockPromptInProgress = false;
                         requestedAppLockState = null;
                         if (appLocked) showAppLockOverlay();
+                        if (webView != null && messagesPageLoaded) {
+                            webView.evaluateJavascript("window.dispatchEvent(new Event('cloeapplockauthfailed'))", null);
+                        }
                         notifyAppLockStateChanged();
                     }
                 });
@@ -1339,6 +1378,11 @@ public final class MainActivity extends FragmentActivity {
         @JavascriptInterface
         public void unlockAppLock() {
             runOnUiThread(() -> beginBiometricAuthentication(null));
+        }
+
+        @JavascriptInterface
+        public void setChatLockOverlayVisible(boolean visible) {
+            runOnUiThread(() -> MainActivity.this.setChatLockOverlayVisible(visible));
         }
 
         @JavascriptInterface

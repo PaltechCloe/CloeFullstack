@@ -403,9 +403,7 @@
   border-radius: 8px;
   color: white;
   z-index: 1000;
-  width: max-content;
-  min-width: 180px;
-  max-width: 220px;
+  width: 160px;
   overflow: hidden;
 }
 
@@ -414,7 +412,7 @@
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 14px 16px;
+  padding: 14px 12px;
   background: none;
   border: none;
   text-align: left;
@@ -579,6 +577,43 @@
   box-shadow: none;
 }
 
+.chatlock-modal-overlay.chat-list-lock-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.chatlock-modal.chat-list-lock-modal {
+  width: min(100%, 400px);
+  height: auto;
+  min-height: 0;
+  max-width: 400px;
+  max-height: calc(100dvh - 40px);
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #111b21;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
 .chatlock-modal-header {
   height: 44px;
   min-height: 44px;
@@ -608,6 +643,65 @@
   margin-left: auto;
   flex-shrink: 0;
   transform: translateY(-4px);
+}
+
+.chat-list-lock-modal .chatlock-modal-header {
+  height: auto;
+  min-height: 36px;
+  flex: 0 0 auto;
+  justify-content: center;
+  transform: none;
+}
+
+.chat-list-lock-modal .chatlock-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  transform: none;
+}
+
+.chat-list-lock-modal .chatlock-close-btn:hover {
+  background: transparent;
+  color: #fff;
+}
+
+.chat-list-lock-modal .chatlock-close-btn:focus-visible {
+  outline: 2px solid #25d366;
+  outline-offset: 2px;
+}
+
+.chat-list-lock-modal .chatlock-modal-header h3 {
+  min-width: 0;
+  flex: 1;
+  padding-right: 12px;
+  line-height: 1.25;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.chat-list-lock-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  color: #25d366;
+}
+
+.chat-list-lock-message {
+  margin: 0;
+  color: #cbd5da;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.chat-list-lock-highlight {
+  color: #25d366;
+  font-weight: 650;
 }
 
 .chatlock-pin-entry {
@@ -762,40 +856,6 @@
   .chatlock-pin-display {
     margin-bottom: 12px;
   }
-}
-
-/* Hide mobile bottom nav and FAB when chat lock is active */
-body.chatlock-active .mobile-bottom-navConnect,
-body.chatlock-active nav[aria-label="Main navigation"],
-body.chatlock-active .bottom-navigation,
-body.chatlock-active .bottom-nav,
-body.chatlock-active .mobile-tabConnect,
-body.chatlock-active [class*="bottom-nav"],
-body.chatlock-active [class*="mobile-bottom"] {
-  display: none !important;
-  visibility: hidden !important;
-  width: 0 !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-body.chatlock-active .fab-container,
-body.chatlock-active .fab-main,
-body.chatlock-active .chatme-fab,
-body.chatlock-active .chatme-fab-container,
-body.chatlock-active [class*="fab-container"],
-body.chatlock-active [class*="fab-main"],
-body.chatlock-active [class*="chatme-fab"] {
-  display: none !important;
-  visibility: hidden !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
 }
 
 body.chatlock-active {

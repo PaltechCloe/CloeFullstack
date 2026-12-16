@@ -430,7 +430,7 @@
   .chatHeader-header {
     padding: 8px 12px;
     height: 54px;
-    margin-top: 40px;
+    margin-top: 0;
   }
 
   .chatHeader-contactAvatar {

@@ -221,7 +221,7 @@ export const useHomeChatListActions = ({
 
   const toggleLock = async (chatIdOrUid) => {
     const chat = chats.find((item) => item.id === chatIdOrUid || item.uid === chatIdOrUid);
-    if (!chat || !currentUser?.uid) return;
+    if (!chat || !currentUser?.uid) return false;
 
     const nextLocked = !Boolean(chat.isLocked);
 
@@ -247,7 +247,8 @@ export const useHomeChatListActions = ({
     try {
       const docId = chat.id === yourselfChatId ? currentUser.uid : chat.id;
       const chatRef = doc(db, 'userChats', currentUser.uid, 'chats', docId);
-      await setDoc(chatRef, { isLocked: nextLocked }, { merge: true });
+      await updateDoc(chatRef, { isLocked: nextLocked });
+      return true;
     } catch (error) {
       setChats((previous) => previous.map((item) => (
         (item.id === chat.id || item.uid === chat.id)
@@ -255,6 +256,7 @@ export const useHomeChatListActions = ({
           : item
       )));
       console.error('ChatMe: Error toggling chat lock:', error);
+      return false;
     }
   };
 

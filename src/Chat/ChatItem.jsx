@@ -101,7 +101,7 @@ export const ChatItem = ({
   useLayoutEffect(() => {
     if (showOptions && optionsButtonRef.current) {
       const buttonRect = optionsButtonRef.current.getBoundingClientRect();
-      const menuWidth = 200;
+      const menuWidth = 160;
       const menuHeight = 220;
       let left = buttonRect.right - menuWidth;
       let top = buttonRect.bottom;

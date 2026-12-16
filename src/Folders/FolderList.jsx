@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { FiFolder, FiLock } from 'react-icons/fi';
 import { MdFingerprint } from 'react-icons/md';
 import { BiPin } from 'react-icons/bi';
-import { getChatSecurity, saveChatSecurity, verifyChatSecurity } from '../utils/chatSecurity';
+import { authenticateChatBiometrics, getChatSecurity, saveChatSecurity, verifyChatSecurity } from '../utils/chatSecurity';
 
 export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, searchQuery, onTogglePinFolder, onLockFolders, onUnlockFolders }) => {
   const [selectionMode, setSelectionMode] = useState(false);
@@ -178,8 +178,9 @@ export const FolderList = ({ folders, onOpen, onRename, onDelete, chatsMap, sear
   };
 
   const handleBiometricSetup = async () => {
-    if (!window.AndroidMessages?.unlockAppLock) {
-      setSecurityError('Biometric authentication is unavailable on this device.');
+    const authenticated = await authenticateChatBiometrics();
+    if (!authenticated) {
+      setSecurityError('Biometric authentication was not completed.');
       return;
     }
     await saveChatSecurity('biometric', '');
